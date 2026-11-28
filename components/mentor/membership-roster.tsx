@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useShowMore } from "@/components/ui/show-more";
 import { Badge } from "@/components/ui/badge";
 import { decideMembershipAction, listMembershipsAction, setMemberRoleAction, type MembershipRow } from "@/lib/admin/actions";
+import { attempt } from "@/lib/attempt";
 
 /** Membership approvals and the roster, for department and platform administrators. */
 export function MembershipRoster({ platform = false }: { platform?: boolean }) {
@@ -29,19 +30,25 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
   const changeRole = async (membershipId: string, role: string) => {
     setBusy(membershipId);
     setError(null);
-    const result = await setMemberRoleAction({ membershipId, role: role as "student" });
+    const result = await attempt(() => setMemberRoleAction({ membershipId, role: role as "student" }));
     if (!result.success) setError(result.error ?? "Could not change the role.");
-    setRows(await listMembershipsAction());
-    setBusy(null);
+    try {
+      setRows(await listMembershipsAction());
+    } finally {
+      setBusy(null);
+    }
   };
 
   const decide = async (membershipId: string, decision: "active" | "rejected") => {
     setBusy(membershipId);
     setError(null);
-    const result = await decideMembershipAction({ membershipId, decision });
+    const result = await attempt(() => decideMembershipAction({ membershipId, decision }));
     if (!result.success) setError(result.error ?? "Could not save the decision.");
-    setRows(await listMembershipsAction());
-    setBusy(null);
+    try {
+      setRows(await listMembershipsAction());
+    } finally {
+      setBusy(null);
+    }
   };
 
   const pending = rows?.filter((r) => r.status === "pending").length ?? 0;

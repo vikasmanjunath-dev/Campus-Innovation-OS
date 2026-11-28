@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Field, FormError } from "@/components/ui/field";
+import { attempt } from "@/lib/attempt";
 
 export default function ResetPasswordPage() {
   const [password, setPassword] = React.useState("");
@@ -19,7 +20,7 @@ export default function ResetPasswordPage() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const result = await updatePasswordAction(password);
+    const result = await attempt(() => updatePasswordAction(password));
     setBusy(false);
     if (result.success) setDone(true);
     else setError(result.error ?? "Could not change the password.");

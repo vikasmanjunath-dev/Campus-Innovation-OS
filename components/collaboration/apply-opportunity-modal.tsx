@@ -7,6 +7,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { X, Send, ShieldAlert, CheckCircle2, Sparkles } from "lucide-react";
+import { attempt } from "@/lib/attempt";
 
 interface ApplyOpportunityModalProps {
   opportunity: CollaborationOpportunity;
@@ -33,10 +34,10 @@ export function ApplyOpportunityModal({
     setLoading(true);
     setError(null);
 
-    const result = await applyForOpportunityAction({
+    const result = await attempt(() => applyForOpportunityAction({
       opportunityId: opportunity.id,
       statement: statement.trim(),
-    });
+    }));
 
     if (!result.success) {
       setError(result.error || "Failed to submit application.");
@@ -65,7 +66,7 @@ export function ApplyOpportunityModal({
               </CardDescription>
             </div>
           </div>
-          <Button variant="ghost" size="sm" onClick={onCancel} className="h-8 w-8 p-0">
+          <Button variant="ghost" size="sm" onClick={onCancel} aria-label="Close" className="h-8 w-8 p-0">
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -104,10 +105,10 @@ export function ApplyOpportunityModal({
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="space-y-1">
-            <label className="font-bold text-ink">
+            <label htmlFor="app-1" className="font-bold text-ink">
               Statement of Interest & Relevant Experience *
             </label>
-            <textarea
+            <textarea id="app-1"
               rows={4}
               placeholder="Highlight prior projects, relevant coursework, or tools you have used that match the required skills..."
               value={statement}

@@ -62,7 +62,7 @@ export function StageProgressTracker({
               className={cn(
                 "rounded-xl border p-3 text-center space-y-1.5 transition-all relative overflow-hidden",
                 isPassed && "border-success-line bg-success-soft text-success-ink",
-                isCurrent && "border-action/30 bg-action/10 shadow-xs ring-1 ring-action",
+                isCurrent && "border-action/30 bg-action/10 text-ink shadow-xs ring-1 ring-action",
                 isTarget && "border-warning-line bg-warning-soft shadow-xs",
                 isUpcoming && "border-hairline bg-fill text-ink-2"
               )}
@@ -85,7 +85,7 @@ export function StageProgressTracker({
                 <span className="text-xs font-bold truncate">{meta.label}</span>
               </div>
 
-              <p className="text-xs line-clamp-2 text-ink-2 leading-tight">
+              <p className={`text-xs line-clamp-2 leading-tight ${isCurrent ? "text-ink" : "text-ink-2"}`}>
                 {isPassed ? "Verified by Mentor" : isCurrent ? "Active Stage" : meta.description}
               </p>
             </div>

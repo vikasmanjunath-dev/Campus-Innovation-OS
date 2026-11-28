@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Search,
 } from "lucide-react";
+import { useShowMore } from "@/components/ui/show-more";
 
 
 export default function DepartmentVerifiedAchievementsPage() {
@@ -89,6 +90,9 @@ export default function DepartmentVerifiedAchievementsPage() {
       a.achievement_type.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  // Render a page at a time; filters still search everything.
+  const { visible, more } = useShowMore(filtered);
+
   return (
     <div className="space-y-8">
       {/* Header */}
@@ -132,7 +136,7 @@ export default function DepartmentVerifiedAchievementsPage() {
 
       {/* Cards list */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {filtered.map((item) => (
+        {visible.map((item) => (
           <Card key={item.id} className="border-hairline shadow-xs flex flex-col justify-between">
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between gap-2">
@@ -177,6 +181,7 @@ export default function DepartmentVerifiedAchievementsPage() {
           </Card>
         ))}
       </div>
+      {more}
     </div>
   );
 }

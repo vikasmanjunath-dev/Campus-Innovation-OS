@@ -73,8 +73,6 @@ export function FileDrop({
         <button
           type="button"
           disabled={disabled}
-          aria-labelledby={`${id}-l`}
-          aria-describedby={`${id}-h`}
           onClick={() => inputRef.current?.click()}
           onDragOver={(e) => {
             e.preventDefault();
@@ -94,9 +92,10 @@ export function FileDrop({
         >
           <Upload aria-hidden className="h-5 w-5 text-link" strokeWidth={1.75} />
           <span className="text-sm font-medium text-ink">Drop a file here or browse</span>
-          <span id={`${id}-h`} className="text-xs text-ink-2">
+          <span className="text-xs text-ink-2">
             {hint}
           </span>
+          <span className="sr-only">for {label}</span>
         </button>
       )}
 

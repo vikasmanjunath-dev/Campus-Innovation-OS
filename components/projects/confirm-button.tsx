@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Button } from "@/components/ui/button";
+import { attempt } from "@/lib/attempt";
 
 /** A destructive action behind a second click; shows the action's error in place. */
 export function ConfirmButton({
@@ -21,7 +22,7 @@ export function ConfirmButton({
 
   const run = async () => {
     setBusy(true);
-    const result = await action();
+    const result = await attempt(action);
     setBusy(false);
     setAsking(false);
     if (result.success) onDone();

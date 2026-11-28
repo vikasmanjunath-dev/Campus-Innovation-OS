@@ -40,7 +40,7 @@ export function PointsDisplay({
                 Level {Math.floor(totalPoints / 25) + 1}
               </Badge>
             </div>
-            <p className="text-xs text-ink-2">
+            <p className="text-xs text-ink">
               Verified contributions & approved stage milestones
             </p>
           </div>

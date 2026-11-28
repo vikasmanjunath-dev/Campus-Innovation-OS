@@ -24,7 +24,7 @@ flowchart LR
 | `landing/` | Vite + three.js source of the front page |
 
 ## Two modes
-`isDemoMode` (`lib/site.ts`) is true when the Supabase URL is unset, local or a placeholder (`NEXT_PUBLIC_DEMO_MODE` overrides). Demo mode uses in-memory sample data that resets on restart. Live mode never falls back to sample data in the collaboration, reporting, admin and profile paths.
+`isDemoMode` (`lib/site.ts`) is true when the Supabase URL is unset, local or a placeholder (`NEXT_PUBLIC_DEMO_MODE` overrides). Demo mode uses in-memory sample data that resets on restart. Live mode never falls back to sample data or placeholder links in the collaboration, reporting, admin, profile and evidence paths. `instrumentation.ts` logs server errors.
 
 ## Where permissions are enforced
 In the database. Pages are not role-gated by the proxy; `proxy.ts` only refreshes the session. Opening another role's page shows an empty view because row security and functions return nothing. See [SECURITY.md](SECURITY.md).

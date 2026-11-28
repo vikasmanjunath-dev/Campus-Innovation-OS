@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { submitDraftAction } from "@/lib/project/lifecycle";
+import { attempt } from "@/lib/attempt";
 
 export function DraftBanner({ projectId, onSubmitted }: { projectId: string; onSubmitted: () => void }) {
   const [busy, setBusy] = React.useState(false);
@@ -10,7 +11,7 @@ export function DraftBanner({ projectId, onSubmitted }: { projectId: string; onS
 
   const submit = async () => {
     setBusy(true);
-    const result = await submitDraftAction(projectId);
+    const result = await attempt(() => submitDraftAction(projectId));
     setBusy(false);
     if (result.success) onSubmitted();
     else setError(result.error ?? "Could not submit.");

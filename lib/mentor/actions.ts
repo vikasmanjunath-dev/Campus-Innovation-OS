@@ -241,35 +241,22 @@ export async function decideStageTransitionAction(
 export async function getAuthorizedPrivateEvidenceAction(
   storagePath: string
 ): Promise<{ signedUrl: string | null; error?: string }> {
+  // Demo mode stores no files, so it returns a placeholder link.
+  if (isDemoMode) {
+    return { signedUrl: `https://institution.storage.local/evidence/${encodeURIComponent(storagePath)}?token=mentor-verified-token` };
+  }
   try {
     const supabase = createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
+    if (!user) return { signedUrl: null, error: "Unauthorized evidence access" };
 
-    if (!user && process.env.NEXT_PUBLIC_SUPABASE_URL) {
-      return { signedUrl: null, error: "Unauthorized evidence access" };
-    }
-
-    const { data, error } = await supabase.storage
-      .from("evidence")
-      .createSignedUrl(storagePath, 3600); // 1 hour expiration
-
-    if (error || !data?.signedUrl) {
-      // Local development mock signed link
-      return {
-        signedUrl: `https://institution.storage.local/evidence/${encodeURIComponent(
-          storagePath
-        )}?token=mentor-verified-token`,
-      };
-    }
-
+    // Storage row security decides who may sign this path.
+    const { data, error } = await supabase.storage.from("evidence").createSignedUrl(storagePath, 60);
+    if (error || !data?.signedUrl) return { signedUrl: null, error: "You cannot open this file." };
     return { signedUrl: data.signedUrl };
   } catch {
-    return {
-      signedUrl: `https://institution.storage.local/evidence/${encodeURIComponent(
-        storagePath
-      )}?token=mentor-verified-token`,
-    };
+    return { signedUrl: null, error: "Could not open the file. Try again." };
   }
 }

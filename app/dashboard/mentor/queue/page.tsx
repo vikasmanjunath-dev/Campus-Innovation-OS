@@ -21,6 +21,7 @@ import {
   Search,
 } from "lucide-react";
 import { useLoad } from "@/lib/hooks";
+import { useShowMore } from "@/components/ui/show-more";
 
 export default function MentorQueuePage() {
   const [queue, setQueue] = React.useState<ReviewQueueItem[]>([]);
@@ -51,6 +52,9 @@ export default function MentorQueuePage() {
       item.department_name.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesStage && matchesSearch;
   });
+
+  // Render a page at a time; filters still search everything.
+  const { visible, more } = useShowMore(filtered);
 
   return (
     <div className="space-y-8">
@@ -144,8 +148,9 @@ export default function MentorQueuePage() {
           </p>
         </div>
       ) : (
+        <>
         <div className="space-y-4">
-          {filtered.map((item) => (
+          {visible.map((item) => (
             <Card key={item.id} className="border-hairline shadow-xs hover:border-action/30 transition-all">
               <CardHeader className="pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -193,6 +198,8 @@ export default function MentorQueuePage() {
             </Card>
           ))}
         </div>
+        {more}
+        </>
       )}
       <AchievementReviewList />
     </div>

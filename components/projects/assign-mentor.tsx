@@ -4,6 +4,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { assignMentorAction, getDepartmentMentorsAction } from "@/lib/project/actions";
+import { attempt } from "@/lib/attempt";
 
 /** Lets the team pick a mentor while the project has none; later changes need a department admin. */
 export function AssignMentor({ projectId, departmentId, onAssigned }: { projectId: string; departmentId: string; onAssigned?: () => void }) {
@@ -20,7 +21,7 @@ export function AssignMentor({ projectId, departmentId, onAssigned }: { projectI
   const assign = async () => {
     setBusy(true);
     setError(null);
-    const result = await assignMentorAction({ projectId, mentorId });
+    const result = await attempt(() => assignMentorAction({ projectId, mentorId }));
     setBusy(false);
     if (!result.success) return setError(result.error ?? "Could not assign the mentor.");
     router.refresh();

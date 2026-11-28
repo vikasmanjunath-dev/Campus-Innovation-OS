@@ -262,7 +262,7 @@ export default function CollaborationHubPage() {
                   <Button
                     size="sm"
                     onClick={() => handleRespondInvitation(inv.id, "accepted")}
-                    className="h-8 text-xs bg-success hover:bg-success text-on-action gap-1 font-semibold"
+                    className="h-8 text-xs bg-success hover:bg-success text-black gap-1 font-semibold"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>Accept & Join</span>

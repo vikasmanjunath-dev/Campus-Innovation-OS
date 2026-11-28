@@ -18,8 +18,11 @@ export function ApplicationsInbox({
 
   const decide = async (id: string, decision: "accepted" | "rejected") => {
     setBusy(id);
-    await onDecide(id, decision);
-    setBusy(null);
+    try {
+      await onDecide(id, decision);
+    } finally {
+      setBusy(null);
+    }
   };
 
   return (

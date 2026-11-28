@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { setProjectArchivedAction } from "@/lib/project/lifecycle";
+import { attempt } from "@/lib/attempt";
 
 /** Archive with a confirmation step; restoring is one click. */
 export function ArchiveButton({ projectId, archived, onChanged }: { projectId: string; archived: boolean; onChanged: () => void }) {
@@ -13,7 +14,7 @@ export function ArchiveButton({ projectId, archived, onChanged }: { projectId: s
   const apply = async () => {
     setBusy(true);
     setError(null);
-    const result = await setProjectArchivedAction({ projectId, archived: !archived });
+    const result = await attempt(() => setProjectArchivedAction({ projectId, archived: !archived }));
     setBusy(false);
     setConfirming(false);
     if (result.success) onChanged();

@@ -4,6 +4,7 @@ import * as React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { addProjectFeedbackAction, getProjectFeedbackAction, type FeedbackItem } from "@/lib/project/lifecycle";
+import { attempt } from "@/lib/attempt";
 
 /** General mentor feedback; `canWrite` shows the form (the database still decides who may post). */
 export function ProjectFeedback({ projectId, canWrite = false }: { projectId: string; canWrite?: boolean }) {
@@ -20,7 +21,7 @@ export function ProjectFeedback({ projectId, canWrite = false }: { projectId: st
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const result = await addProjectFeedbackAction({ projectId, body });
+    const result = await attempt(() => addProjectFeedbackAction({ projectId, body }));
     if (result.success) {
       setBody("");
       setItems(await getProjectFeedbackAction(projectId));

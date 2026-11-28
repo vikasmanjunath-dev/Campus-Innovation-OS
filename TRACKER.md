@@ -3,9 +3,9 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 10/13 · M4 0/4 · M5 0/1
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 17/19 · M4 0/4 · M5 0/1
 
-**Next 5:** T-019 (needs push), T-020 and T-021 hosted (needs your Supabase project), T-024 (needs a named sponsor)
+**Next 5:** T-020 and T-021 hosted (needs your Supabase project), T-024 (needs a named sponsor)
 
 ## Open tasks
 | ID | M | Task (files; check) | Type | Pri | Est h | Status | Deps | Acceptance | Traces |
@@ -16,7 +16,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-016 | M3 | keyboard and focus-order checks in `tests/flows/a11y.spec.ts` | a11y | P2 | 8 | ✅ | — | core journeys complete by keyboard | N6 |
 | T-017 | M3 | `instrumentation.ts` structured error log without PII | ops | P1 | 5 | ✅ | — | unit test: logged record has path, no email | N3 |
 | T-018 | M3 | seed 5,000 projects locally; time report and key actions | perf | P2 | 8 | ✅ | Docker | N1, N5 numbers recorded in TESTING | N1, N5 |
-| T-019 | M3 | CI green on GitHub | ops | P1 | 3 | 🟥 | B04 | Actions run passes | KR1.2, R-011 |
+| T-019 | M3 | CI green on GitHub | ops | P1 | 3 | ✅ | B04 | Actions run passes | KR1.2, R-011 |
 | T-020 | M3 | staging project and deploy; run live suite | ops | P1 | 8 | 🟥 | B03 | 19/19 on a staging project only, never production data | KR1.1, R-001 |
 | T-021 | M3 | backup and restore drill | ops | P1 | 4 | 🟥 | T-020 | restored copy passes smoke; time ≤8 h | N4, R-006 |
 | T-022 | M3 | deletion procedure, consent and retention text | privacy | P1 | 8 | ✅ | B01 | SQL scenario anonymises one user; records stay | KR1.3, R-002 |
@@ -28,6 +28,14 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-026 | M4 | trust survey (n≥15) and timed HOD report | research | P1 | 4 | ⬜ | T-025 | results recorded | KR3.3, KR4.1 |
 | T-027 | M4 | second-person permission review | security | P1 | 6 | 🟥 | reviewer | findings closed | R-004 |
 | T-028 | M5 | continue, pivot or stop | decision | P0 | 4 | ⬜ | T-026 | written against kill criteria | goals |
+
+| T-031 | M3 | axe checks on open dialogs and inline forms | a11y | P2 | 4 | ✅ | — | `dialogs-a11y.spec.ts` passes | N6 |
+| T-032 | M3 | page mentor and department lists | perf | P3 | 2 | ✅ | — | lists reveal 20 at a time | N5 |
+| T-033 | M3 | failed calls never leave controls busy | reliability | P2 | 3 | ✅ | — | unit test; handlers wrapped | N3 |
+
+| T-034 | M3 | rerun real-backend suite after UI changes | test | P2 | 1 | ✅ | — | 19 live journeys pass | KR1.1 |
+| T-035 | M3 | audit server actions for fallbacks and unbounded input | security | P1 | 3 | ✅ | — | unit test for BG11 | R-004 |
+| T-036 | M3 | correct stale technical docs | docs | P3 | 1 | ✅ | — | TRD, ARCHITECTURE match code | — |
 
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
@@ -45,6 +53,9 @@ D-001…D-005: blueprint §14.
 Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010, R-011. Accepted for the pilot: R-008 (type and size limits only).
 
 ## Changelog
+- 2026-11-28: T-034 to T-036 done; BG11 fixed.
+- 2026-11-28: audit pass added and closed T-031 to T-033.
+- 2026-11-28: T-019 done; CI passed on GitHub from a one-commit snapshot branch `ci/snapshot` (history not published).
 - 2026-11-28: owner asked to unblock; planning defaults adopted for Q1, Q2, Q5 (confirm with the institution). T-022 done (consent text is a draft, not shown in the app). T-021 drilled locally only. CI steps pass from a clean clone (macOS, Node 24).
 - 2026-11-28: T-029, T-030, T-018, T-023 done. All unblocked M3 tasks are finished.
 - 2026-11-28: T-016 done; keyboard journeys passed with no app change.
@@ -69,7 +80,7 @@ Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010, 
 | B01 | Carry out account deletion | P1 | BLOCKED | Which records must be kept, and for how long? | 2026-11-28 |
 | B02 | Email notifications | P2 | BLOCKED | Which email provider, and its credentials? | 2026-11-28 |
 | B03 | Test on hosted Supabase and deploy | P1 | BLOCKED | Which Supabase project and host? | 2026-11-28 |
-| B04 | Run CI on GitHub | P1 | BLOCKED | CI runs only after a push; pushing follows your batch plan. | 2026-11-28 |
+| B04 | Run CI on GitHub | P1 | VERIFIED | CI green on GitHub (branch ci/snapshot). | 2026-11-28 |
 | B05 | Upgrade Next.js and Zod (major versions) | P1 | VERIFIED | Approved 2026-11-28. Next 16, React 19, Zod 4, ESLint 9; production audit shows 0 vulnerabilities. | 2026-11-28 |
 | T10 | Resolve React Compiler lint warnings (29) | P3 | VERIFIED | set to warn in eslint.config.mjs | 2026-11-28 |
 | T11 | Upgrade Vitest (dev-only advisories) | P2 | VERIFIED | `npm audit` 0; all suites exit 0 | 2026-11-28 |

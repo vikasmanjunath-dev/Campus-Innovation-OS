@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Field, FormError } from "@/components/ui/field";
+import { attempt } from "@/lib/attempt";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = React.useState("");
@@ -19,7 +20,7 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
     setBusy(true);
     setError(null);
-    const result = await requestPasswordResetAction(email);
+    const result = await attempt(() => requestPasswordResetAction(email));
     setBusy(false);
     if (result.success) setSent(true);
     else setError(result.error ?? "Could not send the link.");

@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Plus, X, Sparkles, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { attempt } from "@/lib/attempt";
 
 interface PublishOpportunityModalProps {
   onCancel: () => void;
@@ -59,14 +60,14 @@ export function PublishOpportunityModal({
     setLoading(true);
     setError(null);
 
-    const result = await publishOpportunityAction({
+    const result = await attempt(() => publishOpportunityAction({
       projectId,
       title: title.trim(),
       description: description.trim(),
       requiredSkills: skills,
       spotsAvailable: Number(spotsAvailable),
       expectedContribution: expectedContribution.trim(),
-    });
+    }));
 
     if (!result.success) {
       setError(result.error || "Failed to publish opportunity.");
@@ -95,7 +96,7 @@ export function PublishOpportunityModal({
               </CardDescription>
             </div>
           </div>
-          <Button variant="ghost" size="sm" onClick={onCancel} className="h-8 w-8 p-0">
+          <Button variant="ghost" size="sm" onClick={onCancel} aria-label="Close" className="h-8 w-8 p-0">
             <X className="h-4 w-4" />
           </Button>
         </div>
@@ -112,8 +113,8 @@ export function PublishOpportunityModal({
 
           {/* Project selector */}
           <div className="space-y-1">
-            <label className="font-bold text-ink">Select Project *</label>
-            <select
+            <label htmlFor="pub-1" className="font-bold text-ink">Select Project *</label>
+            <select id="pub-1"
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
               className="w-full rounded-lg border border-hairline bg-surface p-2 text-xs"
@@ -128,8 +129,8 @@ export function PublishOpportunityModal({
 
           {/* Title */}
           <div className="space-y-1">
-            <label className="font-bold text-ink">Opportunity Role Title *</label>
-            <Input
+            <label htmlFor="pub-2" className="font-bold text-ink">Opportunity Role Title *</label>
+            <Input id="pub-2"
               placeholder="e.g., Computer Vision Model Optimization Lead"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -142,8 +143,8 @@ export function PublishOpportunityModal({
 
           {/* Description */}
           <div className="space-y-1">
-            <label className="font-bold text-ink">Opportunity Description *</label>
-            <textarea
+            <label htmlFor="pub-3" className="font-bold text-ink">Opportunity Description *</label>
+            <textarea id="pub-3"
               rows={3}
               placeholder="Describe the technical challenges, goals, and what the student will build..."
               value={description}
@@ -156,9 +157,9 @@ export function PublishOpportunityModal({
 
           {/* Skills Required */}
           <div className="space-y-1.5">
-            <label className="font-bold text-ink">Required Skills *</label>
+            <label htmlFor="pub-4" className="font-bold text-ink">Required Skills *</label>
             <div className="flex gap-2">
-              <Input
+              <Input id="pub-4"
                 placeholder="Add skill tag (e.g. PyTorch, React, CAD)..."
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
@@ -198,8 +199,8 @@ export function PublishOpportunityModal({
           {/* Grid: Spots & Commitment */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="font-bold text-ink">Open Collaborator Spots *</label>
-              <Input
+              <label htmlFor="pub-5" className="font-bold text-ink">Open Collaborator Spots *</label>
+              <Input id="pub-5"
                 type="number"
                 min={1}
                 max={10}
@@ -211,8 +212,8 @@ export function PublishOpportunityModal({
             </div>
 
             <div className="space-y-1">
-              <label className="font-bold text-ink">Expected Weekly Contribution *</label>
-              <Input
+              <label htmlFor="pub-6" className="font-bold text-ink">Expected Weekly Contribution *</label>
+              <Input id="pub-6"
                 placeholder="e.g., 4-6 hours/week for 6 weeks"
                 value={expectedContribution}
                 onChange={(e) => setExpectedContribution(e.target.value)}

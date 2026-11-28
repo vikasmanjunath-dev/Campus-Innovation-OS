@@ -7,6 +7,7 @@ import { Field, FormError } from "@/components/ui/field";
 import { Input, Textarea } from "@/components/ui/input";
 import { updateProjectDetailsAction } from "@/lib/project/lifecycle";
 import type { Project } from "@/types";
+import { attempt } from "@/lib/attempt";
 
 export function EditDetails({ project, onSaved }: { project: Project; onSaved: () => void }) {
   const [open, setOpen] = React.useState(false);
@@ -23,7 +24,7 @@ export function EditDetails({ project, onSaved }: { project: Project; onSaved: (
 
   const save = async () => {
     setBusy(true);
-    const result = await updateProjectDetailsAction({ projectId: project.id, ...form });
+    const result = await attempt(() => updateProjectDetailsAction({ projectId: project.id, ...form }));
     setBusy(false);
     if (!result.success) return setError(result.error ?? "Could not save.");
     setOpen(false);
