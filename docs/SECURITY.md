@@ -50,6 +50,7 @@ Fixed in `20261128000014`: the four items in the changelog. Remaining by design 
 - Public profiles, verified public achievements and active public projects are visible to anyone.
 
 ## Open risks
+- HSTS is sent with `includeSubDomains; preload`: confirm every subdomain of the real domain serves HTTPS before submitting it for preload. `X-XSS-Protection` is a legacy header with no effect in current browsers.
 - Server errors are also written as one JSON line without emails, ids or query strings (`lib/error-record.ts`), but Next.js still prints its own raw error to the same log, so logs must be treated as personal data.
 - `npm audit` reports no known vulnerabilities (dev and production).
 - Verified on local PostgreSQL and a local Supabase stack, not on a hosted project. No independent review.
