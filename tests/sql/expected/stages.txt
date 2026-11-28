@@ -1,0 +1,91 @@
+T1_signup_profiles_memberships
+       slug       |  role   | status  
+------------------+---------+---------
+ men-one          | mentor  | pending
+ men-two          | mentor  | pending
+ stu-one          | student | active
+ stu-one-33333333 | student | active
+(4 rows)
+T2_admin_role_signup_must_fail
+ERROR:  Invalid sign-up role
+T3_mentor_list
+ display_name 
+--------------
+ men-one
+ men-two
+(2 rows)
+T4_self_as_mentor_must_fail
+ERROR:  Mentor must be an active mentor of this department and not on the team
+T5_create_private_project_returning
+T6_change_mentor_by_student_must_fail
+ERROR:  Only a department admin may change the mentor or department
+T7_direct_request_insert_must_fail
+ERROR:  new row violates row-level security policy for table "stage_requests"
+T8_no_upload_must_fail
+ERROR:  Evidence file was not uploaded
+T9_skip_stage_must_fail
+ERROR:  Invalid stage progression
+T10_submit_ok
+T11_self_approve_must_fail
+ERROR:  Unauthorized: only the assigned mentor or department admin may decide
+T12_self_points_must_fail
+ERROR:  new row violates row-level security policy for table "project_points"
+T13_outsider_reads_0_and_cannot_decide
+ count 
+-------
+     0
+(1 row)
+ERROR:  Unauthorized: only the assigned mentor or department admin may decide
+T14_unassigned_mentor_reads_0
+ count 
+-------
+     0
+(1 row)
+T15_mentor_sees_request_file_student
+  status   | file_name | display_name | files 
+-----------+-----------+--------------+-------
+ submitted | a.pdf     | stu-one      |     1
+(1 row)
+T16_approve
+                       decide_stage_transition                       
+---------------------------------------------------------------------
+ {"success": true, "decision": "approved", "new_stage": "prototype"}
+(1 row)
+T17_second_decision_must_fail
+ERROR:  Stage request has already been resolved
+T18_student_result
+ current_stage | pts | hist |          fb          
+---------------+-----+------+----------------------
+ prototype     |  25 |    1 | Evidence checks out.
+(1 row)
+A1_self_verified_insert_must_fail
+ERROR:  Only a faculty reviewer can verify an achievement
+A2_draft_then_self_verify_must_fail
+ERROR:  Only a faculty reviewer can verify an achievement
+A3_owner_rpc_must_fail
+ERROR:  You cannot review your own achievement
+A4_peer_must_fail
+ERROR:  Unauthorized: only faculty of this department may review
+A5_fake_review_must_fail
+ERROR:  new row violates row-level security policy for table "reviews"
+A6_mentor_sees_and_verifies
+ title | display_name 
+-------+--------------
+ Award | stu-one
+(1 row)
+ decide_achievement 
+--------------------
+ 
+(1 row)
+A7_twice_must_fail
+ERROR:  Achievement is not awaiting review
+A8_student_sees
+ verification_status |    reviewer_feedback    
+---------------------+-------------------------
+ verified            | Certificate checks out.
+(1 row)
+S1 approval made the project active
+ status 
+--------
+ active
+(1 row)

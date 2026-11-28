@@ -116,7 +116,7 @@ campus-innovation-os/
 ## Setup & Deployment Instructions
 
 ### 1. Local Development
-1. Install Node.js 20+ LTS and Git.
+1. Install Node.js 22.12+ LTS and Git.
 2. Install dependencies:
    ```bash
    npm install

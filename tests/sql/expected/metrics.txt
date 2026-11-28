@@ -1,0 +1,11 @@
+                metric                 | value | target 
+---------------------------------------+-------+--------
+ north_star verified progress events   |     1 | track
+ KR2.1 activation % of invited         |  50.0 | >=60
+ KR2.2 projects submitted              |     1 | >=8
+ KR2.2 stage requests                  |     2 | >=20
+ KR2.3 complete profiles % of students |  50.0 | >=70
+ KR3.1 median days to first decision   |   3.0 | <=7
+ KR3.2 submissions decided %           |  66.7 | >=90
+ guardrail self-reviews                |     0 | 0
+(8 rows)

@@ -1,0 +1,38 @@
+import "@/lib/validation/zod-config";
+import { z } from "zod";
+
+export const userRoleSchema = z.enum([
+  "student",
+  "mentor",
+  "department_admin",
+  "platform_admin",
+] as const);
+
+export const loginSchema = z.object({
+  email: z.string().email("Valid institutional or registered email required"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+});
+
+export const signupSchema = z.object({
+  email: z.string().email("Valid institutional or registered email required"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  displayName: z.string().min(2, "Full name must be at least 2 characters").max(60),
+  role: z.enum(["student", "mentor"], {
+    error: "Only student or faculty mentor roles can be requested during signup",
+  }),
+  institutionId: z.guid("Please select a valid institution"),
+  departmentId: z.guid("Please select a valid academic department"),
+  slug: z
+    .string()
+    .min(3, "Slug must be at least 3 characters")
+    .max(30)
+    .regex(/^[a-z0-9-]+$/, "Slug must only contain lowercase letters, numbers, and hyphens"),
+});
+
+export const membershipReviewSchema = z.object({
+  membershipId: z.guid(),
+  status: z.enum(["active", "rejected"]),
+});
+
+export type LoginInput = z.infer<typeof loginSchema>;
+export type SignupInput = z.infer<typeof signupSchema>;
