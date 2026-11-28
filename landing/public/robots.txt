@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://campus-innovation-os.example/sitemap.xml

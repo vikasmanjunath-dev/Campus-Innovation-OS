@@ -1,0 +1,213 @@
+# Changelog
+
+All notable changes to Campus Innovation OS are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0-rc] - 2026-11-27
+
+### Fixed
+- The unit test run exited with an error even though every test passed.
+
+### Security
+- Test tooling upgraded (Vitest 5, Vite 8, jest-dom 8); `npm audit` reports no known vulnerabilities. Tests need Node 22.12+.
+
+### Changed
+- Owner-run `anonymise_user` carries out deletion requests (`20261128000021`); draft privacy notice.
+- Optional sign-up email-domain list (`20261128000020`); report of unreferenced uploads; the department pipeline shows 50 projects at a time.
+- One structured log line per server error; hosting is a single Mumbai region and installs use `npm ci`.
+- Student search waits for a pause in typing and is limited to 300 an hour; the waitlist accepts 200 sign-ups an hour (`20261128000019`).
+- All React Compiler lint findings are fixed and those rules are errors again.
+
+### Changed
+- Next.js 16, React 19, Zod 4, framer-motion 12, ESLint 9; `middleware.ts` renamed to `proxy.ts`.
+
+### Added
+- Account deletion requests: users ask or withdraw, department admins see them; nothing is deleted automatically (`20261128000018`).
+- Notifications page; "Explore projects" for the department; public projects on public profiles; mentors see milestones; loading state.
+- Platform admins can delete an empty department (`20261128000012`).
+- Department mentors are notified of new achievement submissions (`20261128000011`).
+- Department admins can reassign a project's mentor from the pipeline (`20261128000010`).
+- Audit log CSV export (latest 5000 events).
+- Departments can set the evidence required for each stage (`20261128000009`).
+- Six-month trend on Department Pulse; search and status filter on the member roster.
+- Withdraw a pending achievement, revise and resubmit, delete an unused draft project (`20261128000008`).
+- Password reset by email; awaiting-approval notice; real names and departments in dashboard headers.
+- Cancel invitation, close opportunity, leave or remove team member, withdraw stage request (`20261128000007`).
+- Department choice at sign-up (`20261128000006`), `NEXT_PUBLIC_DEMO_MODE`, real-backend test.
+- Collaboration loop on real data: student search, invitations, application review.
+- Membership approval screen, mentor assignment for existing projects.
+- Live department figures, lists and CSV; live admin roster and audit log.
+- In-app notifications.
+- Project archive and restore, general mentor feedback, department creation, created/updated counts (`20261128000001`).
+- Stage submission, evidence upload, achievement review (migrations `20261127000000`, `…0001`) and `20261128000000`.
+- Documentation set listed in `INDEX.md`; `db:consolidate` and `docs:api` scripts.
+
+- Up to 5 evidence files per achievement; project editing and milestones; paged lists (`20261128000002`, `…0003`).
+- SQL scenarios, demo journeys and a CI workflow in the repository.
+
+- Draft projects, role changes, department renaming, "Download my data", database-written audit events (`20261128000004`).
+
+- Report-only Content-Security-Policy, error screens, hourly submission limits, cleanup of failed uploads (`20261128000005`), live-mode action tests.
+
+### Fixed
+- Image optimizer endpoint disabled (published RCE advisories); narrow-screen sideways scrolling; unvalidated action IDs; role lookup callable from the browser; unbounded policy-report body; failed loads shown as empty lists; safe content-policy rules now enforced.
+- The member roster, department reports and the audit CSV stopped silently at the 1000-row API limit.
+- No project ever became "active", so public projects were never publicly visible; the first approved stage now activates it (`20261128000017`).
+- Free-text length limits are now enforced by the database, not only the forms (`20261128000016`).
+- Accessibility: unnamed inputs and icon buttons, missing main headings on sign-in pages, duplicate logo IDs.
+- Profile links accepted `javascript:` addresses, which could run script on a public profile (`20261128000015`; existing unsafe values are cleared).
+- Read access tightened: unapproved accounts could read institution-only profiles and collaboration postings; inviting someone revealed a private profile; drafts were visible beyond the team; permission helpers could be called anonymously (`20261128000014`).
+- Direct database calls could create a project already at "launched", mark a stage request approved without the approval function, add anyone to a team without consent, or move an opportunity to another project (`20261128000013`).
+- Deleting a department through the database API would have cascaded to its members, projects and achievements.
+- The achievements page briefly showed sample records on real accounts.
+- Evidence could be blocked from opening in a new tab by browser popup rules.
+- Found by testing on a local Supabase: publishing an opportunity failed if the project list loaded after the form opened. Large sessions could be redirected to login.
+- Live writes without a session used a placeholder user; new records were filed under the pilot department instead of the user's own.
+- Team members could rewrite a project's owner; files could be added to a verified achievement.
+- Security findings 1 to 8 (see `docs/SECURITY.md`).
+- Live accounts no longer see or save the sample profile, projects or figures.
+- Members who joined a project now see it in their list.
+- Demo flows, landing scroll spacing.
+
+### Not verified
+- Anything against a hosted Supabase project.
+
+## [0.9.0] - Milestone 8: Deployment & Pilot Readiness - 2026-11-13
+
+### Added
+- Auth callback route (`app/auth/callback/route.ts`) implementing server-side session exchange via `@supabase/ssr` for email verification and magic link authentication.
+- Configured dynamic `emailRedirectTo` in `signUpAction` (`lib/auth/actions.ts`) pointing to canonical production/local callback endpoint.
+- Consolidated production database migration (`supabase/production_schema_consolidated.sql`):
+  - Self-contained, idempotent SQL migration defining all 14 core tables with constraints and foreign keys.
+  - Row Level Security (RLS) policies for all 14 tables.
+  - Private `evidence` storage bucket insertion with 10MB file limit and restricted MIME types.
+  - Storage bucket RLS policies for owner uploads and authorized mentor/admin signed access.
+  - Database trigger `trg_guard_project_stage` guarding `projects.current_stage` against client mutations.
+  - Atomic `decide_stage_transition` PostgreSQL RPC function with points awarding (+25) and audit logging.
+- Production Vercel deployment configuration (`vercel.json`) with multi-region routing (`bom1`, `iad1`), clean URLs, and institutional security headers.
+- Production security headers in `next.config.js` (`HSTS`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`).
+- Department Pilot Onboarding Runbook (`docs/PILOT_ONBOARDING.md`) detailing:
+  - Scope: Department of Computer Science & Engineering, Apex Institute of Technology.
+  - Institutional role matrix: HOD, 2 Faculty Mentors, and Student Builder Cohort.
+  - 4-week rollout timeline from Builder Profiles to Stage Transitions and Accreditation Reporting.
+  - Testing checklists and evaluation rubrics for all 3 key personas.
+- Setup and deployment instructions in `README.md`.
+
+### Verified
+- Full Vitest unit test suite: 69/69 passed across 9 test files.
+- Playwright browser E2E test suite: 7/7 passed in Chromium headless mode.
+- Strict TypeScript compile check: 0 errors.
+- ESLint verification: 0 warnings, 0 errors.
+- Next.js production build: successfully compiled all 20 static and server-rendered routes without errors.
+
+## [0.8.0] - Milestone 7: Security, QA & Testing - 2026-11-13
+
+### Added
+- Comprehensive institutional security test suite (`tests/unit/security-audit.test.ts`):
+  - Strict prevention of client-side role escalation attempts during registration.
+  - Zero-trust multi-role validation (`userRoleSchema`) across all 4 institutional personas.
+  - State machine lifecycle transition validation strictly barring non-sequential stage skipping.
+  - Private storage signed URL token expiration constraints (900-second window, isolated evidence prefix).
+  - Gamification points ledger integrity checks forbidding negative point increments and invalid event sources.
+  - Department reporting data sanitization ensuring student authentication tokens and private credentials are excluded from CSV exports.
+- Playwright End-to-End browser test suite:
+  - `playwright.config.ts`: Configured headless browser testing with automated Next.js production server startup on port 3000.
+  - `tests/e2e/home.spec.ts`: Landing page responsiveness and login/registration triggers.
+  - `tests/e2e/student-workflows.spec.ts`: Student profile editor, public profile rendering, projects pipeline, project workspace inspection, and Open Collaboration Hub filtering.
+  - `tests/e2e/mentor-department-workflows.spec.ts`: Faculty mentor dashboard, review queue inspection, HOD department analytics with interactive Recharts, and verified achievements gallery with faculty signatures.
+- Exported `userRoleSchema` in `lib/validation/auth.ts` for consistent system-wide role checking.
+
+### Verified
+- Full Vitest unit & regression suite: 69/69 tests passing across 9 test files.
+- Full Playwright E2E browser suite: 7/7 tests passing in Chromium headless mode.
+- Strict TypeScript compile check: 0 errors.
+- ESLint verification: 0 warnings, 0 errors.
+- Production build: successfully compiled 19 static and server-rendered routes.
+
+## [0.7.0] - Milestone 6: Department Pulse & Analytics - 2026-11-13
+
+### Added
+- Date range filtering schema (`lib/validation/department.ts`) supporting 4 reporting horizons (`30d`, `semester`, `academic_year`, `all`).
+- Analytics engine (`lib/department/actions.ts`) calculating active projects, active student builders, approved stage promotions, and median faculty review turnaround times while strictly excluding unverified student claims.
+- RFC-4180 compliant CSV export generator (`exportDepartmentPulseCSVAction`) with structured tables for stage distributions, verified student credentials, and faculty mentor workload SLA metrics.
+- Interactive Recharts components:
+  - `components/department/stage-distribution-chart.tsx`: BarChart rendering project counts and conversion baselines across all 5 sequential stages.
+  - `components/department/achievement-category-chart.tsx`: Donut PieChart visualizing faculty-verified credentials across Hackathons, Papers, Patents, and Competitions.
+  - `components/department/mentor-activity-table.tsx`: Workload table tracking faculty reviews, approval rates, and average decision times.
+- Department routes:
+  - `/dashboard/department`: HOD executive dashboard with live KPIs, interactive charts, date range selector, and CSV export.
+  - `/dashboard/department/pipeline`: Department project directory with stage filter pills and live search.
+  - `/dashboard/department/achievements`: Verified student credentials gallery.
+  - `/dashboard/department/reports`: Institutional accreditation export hub.
+- Unit and regression test suite (`tests/unit/department-analytics.test.ts`) bringing test count to 61/61 passing.
+
+## [0.6.0] - Milestone 5: Mentor Workspace & Reviews - 2026-11-13
+
+### Added
+- Mentor validation schemas (`lib/validation/mentor.ts`) enforcing structured feedback guidelines (min 10 characters) and validated decisions (`approved`, `changes_requested`, `rejected`).
+- Server actions (`lib/mentor/actions.ts`) executing atomic `decide_stage_transition` PostgreSQL RPC decisions with trigger guard session elevation, automatic +25 Project Points awarding upon approval, tamper-evident audit logging, and authorized private signed URLs for evidence files.
+- Interactive Review Decision modal (`components/mentor/review-decision-modal.tsx`) with student evidence inspection, narrative review, and atomic action triggers.
+- Dedicated Mentor Workspace routes:
+  - `/dashboard/mentor`: Live dashboard with pending review turnaround KPIs and assigned team breakdown.
+  - `/dashboard/mentor/queue`: Full stage promotion queue with stage filters and search.
+  - `/dashboard/mentor/projects`: Assigned student projects directory.
+  - `/dashboard/mentor/history`: Tamper-evident review decision audit log.
+- Unit and regression test suite (`tests/unit/mentor-review.test.ts`) bringing test count to 55/55 passing.
+
+## [0.5.0] - Additive Feature Enhancements - 2026-11-13
+
+### Added
+- Schema migration (`supabase/migrations/20261113000001_enhancements_schema.sql`) introducing `project_points`, `collaboration_invitations`, `collaboration_opportunities`, and `collaboration_applications` with strict unique constraints preventing duplicate points awards and comprehensive Row Level Security policies.
+- Project Points light gamification engine (`lib/validation/points.ts`, `lib/points/actions.ts`) awarding verified points for project creation (+10), approved stage progression (+25), verified achievements (+15), and collaborator onboarding (+5).
+- Project Points UI (`components/projects/points-display.tsx`) with dynamic level badges and an expandable transparent ledger history.
+- Tips & Guidance engine (`lib/project/tips.ts`) and interactive UI (`components/projects/project-tips.tsx`) rendering stage-specific checklists, pitfalls, and polish recommendations across all 5 sequential stages.
+- Team & Collaborators component (`components/projects/team-collaborators.tsx`, `lib/collaboration/actions.ts`) with real-time student discovery by skills/department, customized invitation dispatch, and automatic project membership registration upon acceptance.
+- Open Collaboration Hub discovery board (`app/dashboard/student/collaborate/page.tsx`, `components/collaboration/opportunity-card.tsx`, `components/collaboration/publish-opportunity-modal.tsx`, `components/collaboration/apply-opportunity-modal.tsx`) with cross-department filtering by stage and skill tags.
+- Unit and regression test suite (`tests/unit/enhancements.test.ts`) bringing test count to 49/49 passing.
+
+## [0.4.0] - Milestone 4: Idea-to-Impact Tracker - 2026-11-13
+
+### Added
+- Schema migration (`supabase/migrations/20261113000000_project_enhancements.sql`) adding `expected_outcome` to `projects`, `progress_description` to `stage_requests`, and the PostgreSQL trigger `trg_guard_project_stage` strictly preventing direct client updates to `projects.current_stage`.
+- Sequential 5-stage lifecycle state machine (`lib/validation/project.ts`) enforcing `Idea` → `Prototype` → `Validation` → `Pilot` → `Launched` and rejecting illegal non-sequential stage skips.
+- Server actions (`lib/project/actions.ts`) for project initialization with lead membership assignment, evidence-backed stage transition requests, and workspace detail querying.
+- Visual stage progress tracker (`components/projects/stage-progress-tracker.tsx`) with active stage badge, pending review state, and step definitions.
+- Stage transition request modal (`components/projects/stage-transition-modal.tsx`) with required evidence guidelines and file upload checks.
+- Project creation modal (`components/projects/create-project-modal.tsx`) with problem statement, architecture solution, expected outcome, and tech tags.
+- Immutable stage history timeline (`components/projects/project-history-timeline.tsx`).
+- Dedicated project workspace page at `/dashboard/student/projects/[id]`.
+- Student projects pipeline listing page at `/dashboard/student/projects`.
+- Unit and security tests (`tests/unit/project-tracker.test.ts`).
+
+## [0.3.0] - Milestone 3: Campus Builders Profile - 2026-11-12
+
+### Added
+- Schema migration (`supabase/migrations/20261112000000_profile_links_and_evidence.sql`) for external profile links and private `evidence` storage bucket.
+- Profile and achievement validation schemas (`lib/validation/profile.ts`).
+- Server actions (`lib/profile/actions.ts`).
+- Interactive profile editor (`components/profiles/profile-editor.tsx`).
+- Evidence-backed achievement modal (`components/profiles/achievement-modal.tsx`).
+- Achievement card component (`components/profiles/achievement-card.tsx`).
+- Dynamic server-rendered public profile (`app/u/[slug]/page.tsx`).
+- Unit and security test suite (`tests/unit/profile-achievements.test.ts`).
+
+## [0.2.0] - Milestone 2: Database, Authentication & Authorization - 2026-11-11
+
+### Added
+- PostgreSQL schema migration (`supabase/migrations/20261111000000_core_schema.sql`).
+- Row Level Security policies (`supabase/migrations/20261111000001_rls_policies.sql`).
+- Transactional PostgreSQL functions (`supabase/migrations/20261111000002_stage_transition_rpc.sql`).
+- Database seed configuration (`supabase/seed.sql`).
+- Server-side authentication actions in `lib/auth/actions.ts`.
+- Route guard and session refresh in `middleware.ts`.
+- Institutional authentication interfaces: `/login`, `/signup`, and `/verify-email`.
+
+## [0.1.0] - Milestone 1: Project Foundation & Design System - 2026-11-11
+
+### Added
+- Next.js App Router scaffolding with TypeScript strict configuration.
+- Tailwind CSS configuration with institutional brand tokens, color palette, and stage badges.
+- Core UI component library.
+- Responsive institutional application shell.

@@ -1,0 +1,24 @@
+"use client";
+
+import * as React from "react";
+import { listDeletionRequestsAction } from "@/lib/profile/deletion";
+
+/** Account deletion requests awaiting a manual decision. */
+export function DeletionRequests() {
+  const [rows, setRows] = React.useState<{ name: string; created_at: string }[]>([]);
+  React.useEffect(() => {
+    listDeletionRequestsAction().then(setRows);
+  }, []);
+  if (!rows.length) return null;
+  return (
+    <section aria-labelledby="del-req" className="rounded-xl border border-hairline bg-surface p-4">
+      <h2 id="del-req" className="text-sm font-semibold text-ink">Account deletion requests ({rows.length})</h2>
+      <p className="text-xs text-ink-2">Handle these under your retention rules; see the runbook.</p>
+      <ul className="mt-2 divide-y divide-hairline text-sm text-ink">
+        {rows.map((r) => (
+          <li key={`${r.name}-${r.created_at}`} className="py-1.5">{r.name} <span className="text-ink-2">· {r.created_at.slice(0, 10)}</span></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
