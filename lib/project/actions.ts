@@ -115,12 +115,14 @@ export async function createProjectAction(
   }
 
   // Register creator as project team lead
-  await supabase.from("project_members").insert({
+  const { error: leadError } = await supabase.from("project_members").insert({
     project_id: newProject.id,
     user_id: userId,
     membership_role: "lead",
     contribution_summary: "Project initiator & technical lead",
   });
+  // The project exists at this point, so failing here would invite a duplicate on retry.
+  if (leadError) console.error("project lead not recorded:", leadError.message);
 
   revalidatePath("/dashboard/student/projects");
   revalidatePath("/dashboard/student");
@@ -264,11 +266,11 @@ export async function getProjectWorkspaceDetails(projectId: string): Promise<{
 
   const supabase = createClient();
 
-  const { data: project } = await supabase
+  const project = orThrow(await supabase
     .from("projects")
     .select("*")
     .eq("id", projectId)
-    .maybeSingle();
+    .maybeSingle());
 
   if (!project) {
     return {
@@ -281,40 +283,40 @@ export async function getProjectWorkspaceDetails(projectId: string): Promise<{
   }
 
   // Fetch team members
-  const { data: members } = await supabase
+  const members = orThrow(await supabase
     .from("project_members")
     .select("*, profiles:user_id(display_name)")
-    .eq("project_id", projectId);
+    .eq("project_id", projectId));
 
   // Fetch stage history
-  const { data: history } = await supabase
+  const history = orThrow(await supabase
     .from("project_stage_history")
     .select("*")
     .eq("project_id", projectId)
-    .order("created_at", { ascending: true });
+    .order("created_at", { ascending: true }));
 
   // Fetch active pending request
-  const { data: activeRequest } = await supabase
+  const activeRequest = orThrow(await supabase
     .from("stage_requests")
     .select("*")
     .eq("project_id", projectId)
     .in("status", ["submitted", "under_review"])
-    .maybeSingle();
+    .maybeSingle());
 
   // Most recent mentor decision, so the student can read the feedback
-  const { data: decided } = await supabase
+  const decided = orThrow(await supabase
     .from("stage_requests")
     .select("*")
     .eq("project_id", projectId)
     .in("status", ["verified", "changes_requested", "rejected"])
     .order("reviewed_at", { ascending: false })
-    .limit(1);
+    .limit(1));
 
   // Fetch evidence files
-  const { data: evidenceFiles } = await supabase
+  const evidenceFiles = orThrow(await supabase
     .from("evidence_files")
     .select("*")
-    .eq("project_id", projectId);
+    .eq("project_id", projectId));
 
   return {
     project,
@@ -329,14 +331,12 @@ export async function getProjectWorkspaceDetails(projectId: string): Promise<{
 /** Active mentors of a department, for the project form. */
 export async function getDepartmentMentorsAction(departmentId: string): Promise<{ id: string; display_name: string }[]> {
   if (isDemoMode) return DEMO_MENTORS;
-  const { data, error } = await createClient().rpc("list_department_mentors", { p_department_id: departmentId });
-  if (error) console.error("list_department_mentors:", error.message);
-  return data || [];
+  return orThrow(await createClient().rpc("list_department_mentors", { p_department_id: departmentId })) || [];
 }
 
 /** Projects the student created or joined through an invitation or application. */
 async function myProjectsFilter(supabase: ReturnType<typeof createClient>, userId: string) {
-  const { data } = await supabase.from("project_members").select("project_id").eq("user_id", userId);
+  const data = orThrow(await supabase.from("project_members").select("project_id").eq("user_id", userId));
   const ids = (data ?? []).map((m: { project_id: string }) => m.project_id);
   return ids.length ? `created_by.eq.${userId},id.in.(${ids.join(",")})` : `created_by.eq.${userId}`;
 }

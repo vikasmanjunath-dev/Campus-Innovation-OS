@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
+import { orThrow } from "@/lib/supabase/or-throw";
 
 const g = globalThis as unknown as { __ciosDeletion?: { requested: string | null } };
 const demoState = () => (g.__ciosDeletion ??= { requested: null });
@@ -42,6 +43,6 @@ export async function setDeletionRequestAction(wanted: boolean): Promise<{ succe
 /** Pending requests the caller may see, with names. */
 export async function listDeletionRequestsAction(): Promise<{ name: string; created_at: string }[]> {
   if (isDemoMode) return demoState().requested ? [{ name: "Aarav Sharma", created_at: demoState().requested! }] : [];
-  const { data } = await createClient().from("deletion_requests").select("created_at, profile:user_id(display_name)").order("created_at");
+  const data = orThrow(await createClient().from("deletion_requests").select("created_at, profile:user_id(display_name)").order("created_at"));
   return (data ?? []).map((r: any) => ({ name: r.profile?.display_name ?? "Unnamed", created_at: r.created_at }));
 }

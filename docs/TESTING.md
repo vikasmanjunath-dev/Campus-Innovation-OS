@@ -4,7 +4,7 @@
 |---|---|---|
 | Types | `npm run typecheck` | clean |
 | Lint | `npm run lint` | clean |
-| Unit | `npm test` | 160 passed |
+| Unit | `npm test` | 161 passed |
 | Build | `npm run build` | compiles |
 | Browser | `npm run test:e2e` | 115 passed |
 | Demo journeys (after build) | `npm run test:flows` | 31 passed |

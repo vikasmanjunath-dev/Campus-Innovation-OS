@@ -47,7 +47,7 @@ export async function publicProjectsAction(slug: string): Promise<ExploreProject
     return demo.projects.filter((p) => p.created_by === DEMO_USER && p.visibility === "public" && p.status === "active");
   }
   const supabase = createClient();
-  const { data: profile } = await supabase.from("profiles").select("id").eq("slug", slug).eq("visibility", "public").maybeSingle();
+  const profile = orThrow(await supabase.from("profiles").select("id").eq("slug", slug).eq("visibility", "public").maybeSingle());
   if (!profile) return [];
   const data = orThrow(await supabase
     .from("projects")
