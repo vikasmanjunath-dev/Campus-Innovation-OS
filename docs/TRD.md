@@ -27,4 +27,4 @@ Next.js 16 (App Router, server actions), React 19, Zod 4, TypeScript, Tailwind, 
 - Types are partly `any` around Supabase joins; generated database types are not used.
 - Roster and hub paging happens in the browser after loading everything; notifications and student search are capped at 20; mentor and department lists load every row and reveal 20 at a time.
 - Department reports load all department rows per request and filter in memory; fine for one pilot department, not for an institution.
-- `landing/` has no lock file, so a rebuild may pick newer packages. A rebuild on 28 Nov 2026 matched the committed output apart from asset hashes.
+- Rebuilding the landing from its lock file on 28 Nov 2026 matched the committed output apart from asset hashes.
