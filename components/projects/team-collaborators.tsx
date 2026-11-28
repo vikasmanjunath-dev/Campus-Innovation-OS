@@ -26,6 +26,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { attempt } from "@/lib/attempt";
 
 interface TeamCollaboratorsProps {
   projectId: string;
@@ -93,15 +94,16 @@ export function TeamCollaborators({
       return;
     }
 
+    const inviteeId = selectedStudent.id;
     setSubmitting(true);
     setFeedback(null);
 
-    const result = await inviteCollaboratorAction({
+    const result = await attempt(() => inviteCollaboratorAction({
       projectId,
-      inviteeId: selectedStudent.id,
+      inviteeId,
       contributionRole: roleInput.trim(),
       message: messageInput.trim(),
-    });
+    }));
 
     if (!result.success) {
       setFeedback({ error: result.error || "Failed to dispatch invitation." });
@@ -265,7 +267,7 @@ export function TeamCollaborators({
                   setShowInviteModal(false);
                   setSelectedStudent(null);
                 }}
-                className="h-6 text-xs text-ink-2 hover:text-ink"
+                className="h-6 text-xs text-ink"
               >
                 Close
               </Button>

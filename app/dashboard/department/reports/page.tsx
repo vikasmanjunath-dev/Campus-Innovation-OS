@@ -27,13 +27,16 @@ export default function DepartmentReportsPage() {
 
   const handleDownload = async (range: DepartmentFilterInput["dateRange"]) => {
     setExporting(true);
-    const { filename, csvContent } = await exportDepartmentPulseCSVAction({
-      dateRange: range,
-    });
-
-    downloadText(filename, csvContent, "text/csv;charset=utf-8");
-
-    setExporting(false);
+    let filename: string;
+    try {
+      const file = await exportDepartmentPulseCSVAction({
+        dateRange: range,
+      });
+      filename = file.filename;
+      downloadText(filename, file.csvContent, "text/csv;charset=utf-8");
+    } finally {
+      setExporting(false);
+    }
     setSuccessBanner(`Downloaded ${filename} successfully.`);
     setTimeout(() => setSuccessBanner(null), 4000);
   };

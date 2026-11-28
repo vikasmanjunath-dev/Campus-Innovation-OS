@@ -9,6 +9,12 @@ const PAGES = [
   "/dashboard/student/projects",
   "/dashboard/mentor",
   "/dashboard/department",
+  "/forgot-password",
+  "/reset-password",
+  "/u/aarav-sharma",
+  ...["student/projects/mock-project-aeromesh", "student/achievements", "student/collaborate", "student/explore", "student/settings",
+    "notifications", "mentor/queue", "mentor/projects", "mentor/history", "department/pipeline", "department/achievements",
+    "department/reports", "department/members", "admin", "admin/users", "admin/audit"].map((p) => `/dashboard/${p}`),
 ];
 
 test.describe("Accessibility (axe, WCAG 2.1 A/AA)", () => {

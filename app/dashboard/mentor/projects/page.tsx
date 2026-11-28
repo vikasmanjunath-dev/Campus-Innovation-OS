@@ -18,6 +18,7 @@ import {
   Layers,
   Sparkles,
 } from "lucide-react";
+import { useShowMore } from "@/components/ui/show-more";
 
 export default function MentorProjectsPage() {
   const [projects, setProjects] = React.useState<Project[]>([]);
@@ -44,6 +45,9 @@ export default function MentorProjectsPage() {
       p.problem_statement.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.technology_stack.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
   );
+
+  // Render a page at a time; filters still search everything.
+  const { visible, more } = useShowMore(filtered);
 
   return (
     <div className="space-y-8">
@@ -91,8 +95,9 @@ export default function MentorProjectsPage() {
           </p>
         </div>
       ) : (
+        <>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {filtered.map((proj) => (
+          {visible.map((proj) => (
             <Card key={proj.id} className="hover:border-action/30 transition-all shadow-xs flex flex-col justify-between">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between gap-2">
@@ -148,6 +153,8 @@ export default function MentorProjectsPage() {
             </Card>
           ))}
         </div>
+        {more}
+        </>
       )}
     </div>
   );

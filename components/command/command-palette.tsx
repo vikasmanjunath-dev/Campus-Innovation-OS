@@ -124,7 +124,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
                 autoComplete="off"
                 spellCheck={false}
               />
-              <kbd className="hidden rounded-md bg-fill-2 px-2 py-1 text-xs font-medium text-ink-2 sm:block">esc</kbd>
+              <kbd className="hidden rounded-md bg-fill-2 px-2 py-1 text-xs font-medium text-ink sm:block">esc</kbd>
             </div>
             <ul id={`${uid}-list`} ref={listRef} role="listbox" aria-label="Results" className="max-h-[50svh] overflow-y-auto p-2">
               {results.length === 0 && (
@@ -152,9 +152,9 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
                     <Icon aria-hidden className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-medium">{item.title}</span>
-                      {item.subtitle && <span className={cn("block truncate text-xs", selected ? "text-on-action" : "text-ink-2")}>{item.subtitle}</span>}
+                      {item.subtitle && <span className={cn("block truncate text-xs", selected ? "text-on-action" : "text-ink")}>{item.subtitle}</span>}
                     </span>
-                    <span className={cn("text-xs", selected ? "text-on-action" : "text-ink-2")}>{item.kind}</span>
+                    <span className={cn("text-xs", selected ? "text-on-action" : "text-ink")}>{item.kind}</span>
                     {selected && <CornerDownLeft aria-hidden className="h-3.5 w-3.5" strokeWidth={1.75} />}
                   </li>
                 );

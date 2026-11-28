@@ -57,10 +57,12 @@ export default function DepartmentPulsePage() {
 
   const handleExportCSV = async () => {
     setExporting(true);
-    const { filename, csvContent } = await exportDepartmentPulseCSVAction({ dateRange });
-
-    downloadText(filename, csvContent, "text/csv;charset=utf-8");
-    setExporting(false);
+    try {
+      const { filename, csvContent } = await exportDepartmentPulseCSVAction({ dateRange });
+      downloadText(filename, csvContent, "text/csv;charset=utf-8");
+    } finally {
+      setExporting(false);
+    }
   };
 
   return (

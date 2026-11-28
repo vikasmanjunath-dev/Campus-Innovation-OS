@@ -65,7 +65,7 @@ export function Topbar() {
         >
           <Search aria-hidden className="h-[18px] w-[18px]" strokeWidth={1.75} />
           <span className="hidden xl:inline">Search</span>
-          <kbd className="hidden rounded-md bg-fill-2 px-1.5 py-0.5 text-xs font-medium xl:inline">⌘K</kbd>
+          <kbd className="hidden rounded-md bg-fill-2 px-1.5 py-0.5 text-xs font-medium text-ink xl:inline">⌘K</kbd>
         </button>
         <NotificationBell />
         <ThemeToggle className="hidden sm:flex" />

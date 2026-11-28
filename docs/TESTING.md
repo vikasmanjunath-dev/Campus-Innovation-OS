@@ -4,9 +4,9 @@
 |---|---|---|
 | Types | `npm run typecheck` | clean |
 | Lint | `npm run lint` | clean |
-| Unit | `npm test` | 157 passed |
+| Unit | `npm test` | 159 passed |
 | Build | `npm run build` | compiles |
-| Browser | `npm run test:e2e` | 29 passed |
+| Browser | `npm run test:e2e` | 83 passed |
 | Demo journeys (after build) | `npm run test:flows` | 31 passed |
 | Real backend (local Supabase) | `npm run test:live` | 19 passed |
 | Database scenarios (needs local PostgreSQL tools on PATH) | `npm run test:sql` | pass; also applies the consolidated schema to a fresh database |
@@ -15,7 +15,7 @@ Browser tests need Playwright's Chromium (`npx playwright install chromium`) or 
 
 `tests/sql/expected/` holds the approved output. Lines starting `ERROR` there are attacks that must keep failing. After an intended change run `sh tests/sql/run.sh --update` and review the diff.
 
-CI (`.github/workflows/ci.yml`) runs all of the above and checks the generated files. It has never run on GitHub (TRACKER B04).
+CI (`.github/workflows/ci.yml`) runs all of the above and checks the generated files. First GitHub run passed on 28 Nov 2026.
 
 The landing page has its own suite: build it, run `npm run preview` in `landing/`, then `npm test` there (12 passed on 28 Nov 2026).
 
@@ -39,7 +39,7 @@ It creates accounts and data each run; use only a throwaway database.
 `tests/live/confirm.spec.ts` covers sign-up with email confirmation: set `enable_confirmations` to true in the Supabase config, then run it alone with `LIVE_CONFIRM=1` and `LIVE_MAIL_URL` (1 passed on 27 Nov 2026).
 
 ## Not covered
-- Accessibility is checked for control names, image text, one main heading, unique IDs and keyboard-only completion of create → request → approve; no screen-reader, in-app contrast or visible-focus pass.
+- Accessibility is checked for control names, image text, one main heading, unique IDs and keyboard-only completion of create → request → approve; axe (including contrast) runs on every page in both themes in their initial state, and on the open dialogs and inline forms; no screen-reader or visible-focus pass.
 - No run against a hosted Supabase project; real email delivery is untested (confirmation was tested with the local mail catcher).
 - The SQL scenarios use a stub of Supabase auth and storage; the real-backend test covers the main journeys only.
 - Live-mode tests use a stand-in client and cover only some actions; queries and joins are unchecked.

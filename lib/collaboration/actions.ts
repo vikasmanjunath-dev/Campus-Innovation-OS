@@ -189,7 +189,7 @@ const now = () => new Date().toISOString();
 
 /** Searches students by name, programme or skill. */
 export async function searchStudentsAction(searchQuery: string): Promise<Partial<Profile>[]> {
-  const query = searchQuery.trim().toLowerCase();
+  const query = searchQuery.slice(0, 100).trim().toLowerCase();
   if (!isDemoMode) {
     const data = orThrow(await createClient().rpc("search_students", { p_query: query }));
     return (data ?? []) as Partial<Profile>[];

@@ -1,0 +1,48 @@
+import { test, expect, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+const button = (page: Page, name: string | RegExp) => page.getByRole("button", { name }).first();
+const AEROMESH = "/dashboard/student/projects/mock-project-aeromesh";
+
+/** The sample projects already await review, so make one that can request a stage. */
+async function newProjectThenRequest(page: Page) {
+  const d = page.getByRole("dialog");
+  await d.getByLabel(/Project title/).fill("Dialog audit project");
+  await d.getByLabel(/Problem you are solving/).fill("A project that exists to open the stage request form.");
+  await d.getByRole("button", { name: "Continue" }).click();
+  await d.getByLabel(/Your solution/).fill("Create it, then open the request dialog and check it.");
+  await d.getByRole("button", { name: "Continue" }).click();
+  await d.getByLabel(/Faculty mentor/).selectOption("mock-mentor-id");
+  await d.getByRole("button", { name: "Create project" }).click();
+  await button(page, "Request Stage Transition").click();
+}
+// Invite, publish and apply open in the page rather than in a dialog, so the whole page is checked.
+const INLINE = ["invite", "publish opportunity", "apply"];
+const DIALOGS: [string, string, (page: Page) => Promise<void>][] = [
+  ["new project", "/dashboard/student/projects?new=1", async () => {}],
+  ["stage request", "/dashboard/student/projects?new=1", newProjectThenRequest],
+  ["achievement", "/dashboard/student", (p) => p.getByRole("button", { name: "Submit", exact: true }).click()],
+  ["invite", AEROMESH, (p) => button(p, "Invite Collaborator").click()],
+  ["publish opportunity", "/dashboard/student/collaborate", (p) => button(p, "Publish Opportunity").click()],
+  ["apply", "/dashboard/student/collaborate", (p) => button(p, /Apply to Collaborate/).click()],
+  ["mentor review", "/dashboard/mentor/queue", (p) => button(p, /Open Review & Decide/).click()],
+  ["command palette", "/dashboard/student", (p) => p.keyboard.press("ControlOrMeta+k")],
+];
+
+for (const scheme of ["light", "dark"] as const) {
+  for (const [name, path, open] of DIALOGS) {
+    test(`${name} form has no violations (${scheme})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+      await page.goto(path);
+      await page.waitForTimeout(1200);
+      await open(page);
+      const inline = INLINE.includes(name);
+      if (!inline) await expect(page.getByRole("dialog")).toBeVisible();
+      await page.waitForTimeout(500);
+      let axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
+      if (!inline) axe = axe.include('[role="dialog"]');
+      const res = await axe.analyze();
+      expect(res.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 100)} | ${v.nodes[0].any[0]?.message.slice(0, 100)}`)).toEqual([]);
+    });
+  }
+}

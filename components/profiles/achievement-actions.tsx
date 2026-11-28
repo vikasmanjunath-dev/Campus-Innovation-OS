@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { ConfirmButton } from "@/components/projects/confirm-button";
 import { resubmitAchievementAction, withdrawAchievementAction } from "@/lib/profile/lifecycle";
+import { attempt } from "@/lib/attempt";
 
 /** Withdraw while pending; revise and resubmit a draft or one sent back. */
 export function AchievementActions({ id, status, description, onChanged }: { id: string; status: string; description: string; onChanged: () => void }) {
@@ -24,7 +25,7 @@ export function AchievementActions({ id, status, description, onChanged }: { id:
 
   const resubmit = async () => {
     setBusy(true);
-    const result = await resubmitAchievementAction({ id, description: text });
+    const result = await attempt(() => resubmitAchievementAction({ id, description: text }));
     setBusy(false);
     if (!result.success) return setError(result.error ?? "Could not resubmit.");
     setEditing(false);

@@ -28,3 +28,11 @@ Append-only: date, change, test result, commit.
 - 2026-11-28 18:01 | T-029/030/018/023 recheck: e2e 29/29 (34s). Flows: last full run 30/31, the failure (a11y) passed alone in 24s; no single clean 31/31 run. Failing tests differ per run and match machine load (swap ~17/18GB); cause not proven.
 - 2026-11-28 18:10 | Clean run: test:flows 31/31, exit 0, 1.4m, no code change; with e2e 29/29 this closes the recheck of T-029/030/018/023.
 - 2026-11-28 18:15 | T-022 anonymise_user + privacy draft; local restore drill; clean-clone CI steps: unit 157, e2e 29, flows 31, SQL, generated files all pass | commit 1e89ed5
+- 2026-11-28 18:25 | T-019 CI green (app, database): run 46146670333, pushed 78794d1 to origin ci/snapshot; main untouched | commit 9576b17
+- 2026-11-28 18:47 | BG08 contrast; 157 unit, 67 e2e, 31 flows pass | commit 3b0f21d
+- 2026-11-28 19:01 | T-031 form accessibility (BG09); 157 unit, 83 e2e, 31 flows pass | commit 1c5f65e
+- 2026-11-28 19:04 | T-032 paged mentor queue/history/projects and department achievements; all suites pass | commit e6c951b
+- 2026-11-28 19:07 | T-033 (BG10); 158 unit, 83 e2e, 31 flows pass | commit 419d00f
+- 2026-11-28 19:07 | STATUS done: M3 14/16 | in progress: none | blocked: T-020/021 (Supabase project), T-024 (sponsor) | bugs open: 0 | next: audit server actions and docs drift
+- 2026-11-28 19:56 | T-034 real-backend 19 passed; T-035 action audit, BG11 fixed; 159 unit, 83 e2e, 31 flows | commit ffd65dc
+- 2026-11-28 19:56 | T-036 docs drift | commit 547abbc

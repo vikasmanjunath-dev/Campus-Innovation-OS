@@ -8,12 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0-rc] - 2026-11-27
 
 ### Fixed
+- A refused evidence request no longer returns a placeholder link outside demo mode; search text is capped at 100 characters.
+- Forms and buttons recover with a message when the server cannot be reached; opportunity, file and palette controls are labelled and readable.
+- Three low-contrast texts in the light theme, including white on the green Accept button.
 - The unit test run exited with an error even though every test passed.
 
 ### Security
 - Test tooling upgraded (Vitest 5, Vite 8, jest-dom 8); `npm audit` reports no known vulnerabilities. Tests need Node 22.12+.
 
 ### Changed
+- Mentor and department lists show a page at a time.
 - Owner-run `anonymise_user` carries out deletion requests (`20261128000021`); draft privacy notice.
 - Optional sign-up email-domain list (`20261128000020`); report of unreferenced uploads; the department pipeline shows 50 projects at a time.
 - One structured log line per server error; hosting is a single Mumbai region and installs use `npm ci`.

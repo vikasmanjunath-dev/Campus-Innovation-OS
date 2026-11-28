@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   Search,
 } from "lucide-react";
+import { useShowMore } from "@/components/ui/show-more";
 
 export default function MentorHistoryPage() {
   const [history, setHistory] = React.useState<MentorReviewHistoryItem[]>([]);
@@ -42,6 +43,9 @@ export default function MentorHistoryPage() {
       item.student_name?.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesDecision && matchesSearch;
   });
+
+  // Render a page at a time; filters still search everything.
+  const { visible, more } = useShowMore(filtered);
 
   return (
     <div className="space-y-8">
@@ -114,8 +118,9 @@ export default function MentorHistoryPage() {
           </p>
         </div>
       ) : (
+        <>
         <div className="space-y-3">
-          {filtered.map((item) => (
+          {visible.map((item) => (
             <Card key={item.id} className="border-hairline shadow-xs">
               <CardHeader className="pb-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -166,6 +171,8 @@ export default function MentorHistoryPage() {
             </Card>
           ))}
         </div>
+        {more}
+        </>
       )}
     </div>
   );
