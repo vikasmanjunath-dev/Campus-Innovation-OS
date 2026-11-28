@@ -195,13 +195,13 @@ export async function getPublicProfile(slug: string): Promise<{
   }
 
   // Fetch only public and verified achievements
-  const { data: achievements } = await supabase
+  const achievements = orThrow(await supabase
     .from("achievements")
     .select("id, title, achievement_type, description, achieved_on, verification_status, visibility")
     .eq("user_id", profile.id)
     .eq("visibility", "public")
     .eq("verification_status", "verified")
-    .order("achieved_on", { ascending: false });
+    .order("achieved_on", { ascending: false }));
 
   return {
     profile,

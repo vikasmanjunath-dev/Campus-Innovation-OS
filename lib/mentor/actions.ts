@@ -14,6 +14,7 @@ import { awardProjectPointsAction } from "@/lib/points/actions";
 import { POINT_VALUES } from "@/lib/validation/points";
 import { StageRequest, Project, EvidenceFile, LifecycleStage } from "@/types";
 import { revalidatePath } from "next/cache";
+import { orThrow } from "@/lib/supabase/or-throw";
 
 export interface MentorActionResult {
   success: boolean;
@@ -119,10 +120,10 @@ export async function getMentorAssignedProjectsAction(): Promise<Project[]> {
 
   const mentorId = user?.id;
   if (!mentorId) return [];
-  const { data: projects } = await supabase
+  const projects = orThrow(await supabase
     .from("projects")
     .select("*")
-    .eq("mentor_id", mentorId);
+    .eq("mentor_id", mentorId));
 
   if (!projects) return [];
   return projects as Project[];

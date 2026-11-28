@@ -6,6 +6,7 @@ import { z } from "zod";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { activeMembership } from "@/lib/auth/membership";
+import { orThrow } from "@/lib/supabase/or-throw";
 
 export type Requirements = Partial<Record<"prototype" | "validation" | "pilot" | "launched", string>>;
 
@@ -15,7 +16,7 @@ const demoStore = () => (g.__ciosRequirements ??= {});
 /** The caller's department, or the department of a given project. */
 async function departmentOf(supabase: ReturnType<typeof createClient>, projectId?: string) {
   if (projectId) {
-    const { data } = await supabase.from("projects").select("department_id").eq("id", projectId).maybeSingle();
+    const data = orThrow(await supabase.from("projects").select("department_id").eq("id", projectId).maybeSingle());
     return (data?.department_id as string | undefined) ?? null;
   }
   const {
@@ -30,7 +31,7 @@ export async function getStageRequirementsAction(projectId?: string): Promise<Re
   const supabase = createClient();
   const department = await departmentOf(supabase, projectId);
   if (!department) return {};
-  const { data } = await supabase.from("stage_requirements").select("stage, requirement").eq("department_id", department);
+  const data = orThrow(await supabase.from("stage_requirements").select("stage, requirement").eq("department_id", department));
   return Object.fromEntries((data ?? []).map((r: { stage: string; requirement: string }) => [r.stage, r.requirement]));
 }
 
