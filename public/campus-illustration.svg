@@ -1,6 +1,0 @@
-<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-  <rect width="400" height="300" fill="hsl(var(--color-surface-champagne))" />
-  <polygon points="200,30 250,120 150,120" fill="hsl(var(--color-primary-gold))" />
-  <rect x="120" y="120" width="160" height="150" fill="hsl(var(--color-surface-ivory))" stroke="hsl(var(--color-primary-amber))" stroke-width="2" />
-  <line x1="200" y1="120" x2="200" y2="270" stroke="hsl(var(--color-primary-orange))" stroke-width="4" />
-</svg>
