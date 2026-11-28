@@ -18,7 +18,7 @@
     "test:flows": "playwright test -c playwright.flows.config.ts",
     "test:live": "playwright test -c playwright.live.config.ts",
     "test:sql": "sh tests/sql/run.sh",
-    "build:landing": "cd landing && npm install --no-audit --no-fund && VITE_FORM_ENDPOINT=/api/waitlist npm run build && rm -rf ../public/landing && mkdir -p ../public/landing && cp -R dist/. ../public/landing/"
+    "build:landing": "cd landing && npm ci --no-audit --no-fund && VITE_FORM_ENDPOINT=/api/waitlist npm run build && rm -rf ../public/landing && mkdir -p ../public/landing && cp -R dist/. ../public/landing/"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

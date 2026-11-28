@@ -36,3 +36,4 @@ Append-only: date, change, test result, commit.
 - 2026-11-28 19:07 | STATUS done: M3 14/16 | in progress: none | blocked: T-020/021 (Supabase project), T-024 (sponsor) | bugs open: 0 | next: audit server actions and docs drift
 - 2026-11-28 19:56 | T-034 real-backend 19 passed; T-035 action audit, BG11 fixed; 159 unit, 83 e2e, 31 flows | commit ffd65dc
 - 2026-11-28 19:56 | T-036 docs drift | commit 547abbc
+- 2026-11-28 20:10 | pushed ci/snapshot 8434de8, CI run 46154959417 success | T-037 landing lock file, audit 0, rebuild identical | commit 82d13eb

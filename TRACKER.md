@@ -3,7 +3,7 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 17/19 · M4 0/4 · M5 0/1
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 18/20 · M4 0/4 · M5 0/1
 
 **Next 5:** T-020 and T-021 hosted (needs your Supabase project), T-024 (needs a named sponsor)
 
@@ -37,6 +37,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-035 | M3 | audit server actions for fallbacks and unbounded input | security | P1 | 3 | ✅ | — | unit test for BG11 | R-004 |
 | T-036 | M3 | correct stale technical docs | docs | P3 | 1 | ✅ | — | TRD, ARCHITECTURE match code | — |
 
+| T-037 | M3 | lock the landing page dependencies | ops | P3 | 1 | ✅ | — | `npm ci` builds identical output; audit 0 | R-006 |
+
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
 |---|---|---|---|
@@ -53,6 +55,7 @@ D-001…D-005: blueprint §14.
 Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010, R-011. Accepted for the pilot: R-008 (type and size limits only).
 
 ## Changelog
+- 2026-11-28: ci/snapshot updated (CI green); T-037 done.
 - 2026-11-28: T-034 to T-036 done; BG11 fixed.
 - 2026-11-28: audit pass added and closed T-031 to T-033.
 - 2026-11-28: T-019 done; CI passed on GitHub from a one-commit snapshot branch `ci/snapshot` (history not published).
