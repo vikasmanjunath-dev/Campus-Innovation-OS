@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { readCapped } from "@/lib/read-capped";
 import { WaitlistSchema, rateLimited, saveSignup } from "@/lib/waitlist";
 
 export const dynamic = "force-dynamic";
@@ -8,9 +9,13 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "Too many tries. Wait a few minutes." }, { status: 429 });
 
+  // The largest valid form is well under this.
+  const text = await readCapped(req, 4096);
+  if (text === null) return NextResponse.json({ ok: false, error: "Request too large." }, { status: 413 });
+
   let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(text);
   } catch {
     return NextResponse.json({ ok: false, error: "Bad request." }, { status: 400 });
   }

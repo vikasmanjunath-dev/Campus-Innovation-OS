@@ -46,3 +46,24 @@ for (const scheme of ["light", "dark"] as const) {
     });
   }
 }
+
+for (const [name, path, open] of DIALOGS) {
+  test(`${name} form fits a 375px screen`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 740 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(path);
+    await page.waitForTimeout(1200);
+    await open(page);
+    await page.waitForTimeout(500);
+    const wide = await page.evaluate(() => {
+      const w = window.innerWidth;
+      return Array.from(document.querySelectorAll("input, select, textarea, button, [role='dialog']"))
+        .filter((e) => {
+          const r = e.getBoundingClientRect();
+          return r.width > 0 && !e.closest(".overflow-x-auto") && !e.classList.contains("sr-only") && (r.right > w + 1 || r.left < -1);
+        })
+        .map((e) => e.outerHTML.slice(0, 100));
+    });
+    expect(wide).toEqual([]);
+  });
+}

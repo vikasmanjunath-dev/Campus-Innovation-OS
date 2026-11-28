@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0-rc] - 2026-11-27
 
 ### Fixed
+- The waitlist route refuses request bodies over 4 KB.
 - A refused evidence request no longer returns a placeholder link outside demo mode; search text is capped at 100 characters.
 - Forms and buttons recover with a message when the server cannot be reached; opportunity, file and palette controls are labelled and readable.
 - Three low-contrast texts in the light theme, including white on the green Accept button.

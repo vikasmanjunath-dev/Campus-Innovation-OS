@@ -37,3 +37,6 @@ Append-only: date, change, test result, commit.
 - 2026-11-28 19:56 | T-034 real-backend 19 passed; T-035 action audit, BG11 fixed; 159 unit, 83 e2e, 31 flows | commit ffd65dc
 - 2026-11-28 19:56 | T-036 docs drift | commit 547abbc
 - 2026-11-28 20:10 | pushed ci/snapshot 8434de8, CI run 46154959417 success | T-037 landing lock file, audit 0, rebuild identical | commit 82d13eb
+- 2026-11-28 20:21 | CI run 46155901466 success for ci/snapshot 4e3879b
+- 2026-11-29 00:39 | T-038 T-039; 159 unit, 115 e2e, 31 flows pass; no defects | commit 05ac445
+- 2026-11-29 00:43 | T-040 BG12; 160 unit, 115 e2e, 31 flows pass | commit 5aab985
