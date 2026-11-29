@@ -42,3 +42,5 @@ Append-only: date, change, test result, commit.
 - 2026-11-29 00:43 | T-040 BG12; 160 unit, 115 e2e, 31 flows pass | commit 5aab985
 - 2026-11-29 00:59 | pushed ci/snapshot 2858e7f, CI run 46180684528 success
 - 2026-11-29 01:16 | T-041 BG13; 161 unit, 115 e2e, 31 flows, 19 real-backend pass (local stack moved to ports 553xx; another project holds the defaults) | commit 2875738
+- 2026-11-29 01:31 | pushed ci/snapshot d40ed55, CI run 46183480481 success
+- 2026-11-29 01:50 | T-042, BG14; 163 unit, 115 e2e, 32 flows, 19 real-backend, SQL pass | commit 90d8d4a

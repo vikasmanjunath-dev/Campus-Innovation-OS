@@ -4,10 +4,10 @@
 |---|---|---|
 | Types | `npm run typecheck` | clean |
 | Lint | `npm run lint` | clean |
-| Unit | `npm test` | 161 passed |
+| Unit | `npm test` | 163 passed |
 | Build | `npm run build` | compiles |
 | Browser | `npm run test:e2e` | 115 passed |
-| Demo journeys (after build) | `npm run test:flows` | 31 passed |
+| Demo journeys (after build) | `npm run test:flows` | 32 passed |
 | Real backend (local Supabase) | `npm run test:live` | 19 passed |
 | Database scenarios (needs local PostgreSQL tools on PATH) | `npm run test:sql` | pass; also applies the consolidated schema to a fresh database |
 

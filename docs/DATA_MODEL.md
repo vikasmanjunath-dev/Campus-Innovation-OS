@@ -168,6 +168,8 @@ Row security policies:
 - Institutions manageable only by platform admin (ALL)
 - Institutions viewable by authenticated users (SELECT)
 
+Triggers: trg_audit_institution
+
 ## memberships
 
 | Column | Type | Null | Default |
@@ -425,6 +427,7 @@ Triggers: trg_limit_waitlist
 | `anonymise_user(p_user_id uuid)` | definer |
 | `audit_created()` | definer |
 | `audit_deletion_request()` | definer |
+| `audit_institution_update()` | definer |
 | `can_advise_project(p_user uuid, p_project uuid)` | definer |
 | `cancel_invitation(p_invitation_id uuid)` | definer |
 | `check_signup_domain()` | definer |

@@ -2,6 +2,8 @@ import { listAuditAction, listDepartmentsAction, listMembershipsAction } from "@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { DepartmentList } from "@/components/mentor/department-list";
+import { InstitutionSettings } from "@/components/mentor/institution-settings";
+import { listInstitutionsAction } from "@/lib/admin/institutions";
 import { AddDepartment } from "@/components/mentor/add-department";
 import {
   ShieldAlert,
@@ -15,6 +17,7 @@ export default async function PlatformAdminPage() {
   const [events, members] = await Promise.all([listAuditAction(5), listMembershipsAction()]);
   const active = members.filter((m) => m.status === "active");
   const departmentRows = await listDepartmentsAction();
+  const institutions = await listInstitutionsAction();
   const departments = departmentRows.map((d) => d.name);
   const count = (role: string) => active.filter((m) => m.role === role).length;
 
@@ -88,6 +91,8 @@ export default async function PlatformAdminPage() {
           </CardContent>
         </Card>
       </div>
+
+      <InstitutionSettings institutions={institutions} />
 
       <DepartmentList departments={departmentRows} />
 
