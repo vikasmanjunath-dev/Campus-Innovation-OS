@@ -308,3 +308,13 @@ SELECT display_name, bio IS NULL, visibility FROM profiles WHERE id=:'stu';
 SELECT count(*) AS verified_after, bool_and(visibility='private') FROM achievements WHERE user_id=:'stu';
 SELECT count(*) AS active_memberships FROM memberships WHERE user_id=:'stu' AND status='active';
 SELECT count(*) AS requests_left FROM deletion_requests WHERE user_id=:'stu';
+\echo P1 only a platform admin edits an institution, and the change is audited
+RESET ROLE; SET test.uid = '';
+UPDATE memberships SET role='platform_admin', status='active' WHERE user_id=:'hod';
+SET ROLE authenticated; SET test.uid = :'men';
+UPDATE institutions SET name='Hijacked' WHERE id=:'inst';
+SET test.uid = :'hod';
+UPDATE institutions SET name='Renamed Institute', allowed_email_domains='{college.edu}' WHERE id=:'inst';
+RESET ROLE; SET test.uid = '';
+SELECT name FROM institutions WHERE id=:'inst';
+SELECT count(*) AS audited FROM audit_events WHERE action='INSTITUTION_UPDATED' AND actor_user_id=:'hod';

@@ -32,7 +32,7 @@ psql "$DATABASE_URL" -v dept=<department uuid> -v start=2027-01-11 -v end=2027-0
 The survey (KR3.3) and report timing (KR4.1) are collected by hand.
 
 ## Limit sign-up to college email
-Empty means any address. Applies to new sign-ups only; users can still change their email later in Auth.
+Set at `/dashboard/admin` (platform administrator) or with SQL. Empty means any address. Applies to new sign-ups only; users can still change their email later in Auth.
 
 ```sql
 update public.institutions set allowed_email_domains = '{college.edu}' where slug = '<institution slug>';

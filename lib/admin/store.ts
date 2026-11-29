@@ -5,8 +5,9 @@ const row = (id: string, display_name: string, role: string, status: string, dep
   id, user_id: `u-${id}`, display_name, role, status, department, created_at: "2025-09-10T10:00:00Z",
 });
 
-const g = globalThis as unknown as { __ciosAdmin?: { members: MembershipRow[]; audit: AuditRow[]; department: { id: string; name: string; code: string } } };
+const g = globalThis as unknown as { __ciosAdmin?: { members: MembershipRow[]; audit: AuditRow[]; department: { id: string; name: string; code: string }; institution: { id: string; name: string; allowed_email_domains: string[] | null } } };
 export const adminDemo = (g.__ciosAdmin ??= {
+  institution: { id: "a0000000-0000-0000-0000-000000000001", name: "Apex Institute of Technology", allowed_email_domains: [] },
   department: { id: "demo-department", name: "Computer Science & Engineering", code: "CSE" },
   members: [
     row("usr-6", "Nisha Rao", "student", "pending"),

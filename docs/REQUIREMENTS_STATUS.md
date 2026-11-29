@@ -22,6 +22,6 @@ Done = built and tested in demo mode and/or local SQL. Main journeys also pass o
 | DASH-07 | Done | Funnel, charts, six-month trend |
 | NOTIF-01 to 03 | Done | Demo shows sample notices |
 | NOTIF-04 | Not built | Needs an email provider |
-| ADMIN-01 | Partial | Add, rename and delete empty departments; no institution management |
+| ADMIN-01 | Partial | Add, rename and delete empty departments; rename the institution and set sign-up domains; no adding institutions |
 | ADMIN-02, 03 | Done | Approve, reject, change role |
 | ADMIN-04 | Partial | Per-stage evidence text; visibility policy not configurable |

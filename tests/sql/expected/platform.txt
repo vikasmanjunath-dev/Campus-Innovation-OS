@@ -153,3 +153,6 @@ Deleted user|t|private
 1|t
 0
 0
+P1 only a platform admin edits an institution, and the change is audited
+Renamed Institute
+1

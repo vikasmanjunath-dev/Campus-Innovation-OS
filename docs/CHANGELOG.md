@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0-rc] - 2026-11-27
 
 ### Fixed
+- The publish-opportunity button waits for your projects to load.
 - More failed loads now show a loading error instead of looking empty.
 - The waitlist route refuses request bodies over 4 KB.
 - A refused evidence request no longer returns a placeholder link outside demo mode; search text is capped at 100 characters.
@@ -19,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Test tooling upgraded (Vitest 5, Vite 8, jest-dom 8); `npm audit` reports no known vulnerabilities. Tests need Node 22.12+.
 
 ### Changed
+- Platform administrators can rename the institution and set allowed sign-up domains; changes are audited (`20261129000022`).
 - Mentor and department lists show a page at a time.
 - Owner-run `anonymise_user` carries out deletion requests (`20261128000021`); draft privacy notice.
 - Optional sign-up email-domain list (`20261128000020`); report of unreferenced uploads; the department pipeline shows 50 projects at a time.

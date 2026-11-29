@@ -150,6 +150,7 @@ export default function CollaborationHubPage() {
 
         <Button
           onClick={() => setShowPublishModal(true)}
+                    disabled={loading}
           className="bg-action hover:bg-action-hover text-on-action font-semibold text-xs h-9 gap-1.5 shadow-xs"
         >
           <PlusCircle className="h-4 w-4" />

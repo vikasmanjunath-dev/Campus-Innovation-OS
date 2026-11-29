@@ -3,7 +3,7 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 22/24 · M4 0/4 · M5 0/1
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 23/25 · M4 0/4 · M5 0/1
 
 **Next 5:** T-020 and T-021 hosted (needs your Supabase project), T-024 (needs a named sponsor)
 
@@ -46,6 +46,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
 | T-041 | M3 | find database errors that were ignored | reliability | P2 | 2 | ✅ | — | unit test; 19 live journeys pass | N3 |
 
+| T-042 | M3 | institution settings for platform admins (ADMIN-01) | feature | P2 | 4 | ✅ | — | unit, SQL and walkthrough tests | R-003 |
+
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
 |---|---|---|---|
@@ -62,6 +64,7 @@ D-001…D-005: blueprint §14.
 Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010, R-011. Accepted for the pilot: R-008 (type and size limits only).
 
 ## Changelog
+- 2026-11-29: T-042 done; BG14 fixed.
 - 2026-11-29: T-041 done; BG13 fixed.
 - 2026-11-29: T-040 done; BG12 fixed.
 - 2026-11-29: T-038, T-039 done; no defects found.
