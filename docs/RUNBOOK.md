@@ -51,13 +51,23 @@ select * from public.anonymise_user('<user id>');
 Then, by hand: remove the returned files in Storage → `evidence`; in Authentication, change the user's email to a placeholder and ban the account (do not delete it: project history refers to it). Verified records stay private for 3 years (assumed; see [PRIVACY.md](PRIVACY.md)). Names typed into free text (project descriptions, feedback) are not rewritten.
 
 ### Restore drill (28 Nov 2026, local)
-`pg_dump -Fc`, then `pg_restore` as `supabase_admin` into an empty database: no errors, row, policy, trigger and function counts matched, 1 s on seed-sized data. Restoring as `postgres` fails on Supabase's system objects. Evidence file contents are in Storage, not in this dump: back them up separately. Not yet done on a hosted project.
+`pg_dump -Fc`, then `pg_restore` as `supabase_admin` into an empty database: no errors, row, policy, trigger and function counts matched, 1 s on seed-sized data. Restoring as `postgres` fails on Supabase's system objects. Evidence file contents are in Storage, not in this dump: see Evidence files below. Not yet done on a hosted project.
 
 ## Health and alerts
 Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
 
 ## Backup
-`DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. Evidence files need a separate Storage backup.
+`DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. Evidence files are not in the dump: copy them too (below).
+
+### Evidence files
+With `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set for the project (never commit the key):
+
+```sh
+node scripts/backup-evidence.mjs <dir>            # copy new files; run with the daily dump
+node scripts/backup-evidence.mjs <dir> --restore  # upload only the ones Storage has lost
+```
+
+Exit 1 lists files that could not be copied; treat a missing file as a guardrail breach. The directory holds personal data: keep it encrypted and apply deletion requests to it. Local drill, 30 Nov 2026: 153 files copied, one deleted and restored with the same checksum and type. Not yet done on a hosted project.
 
 ## Enforcing the script policy
 `CSP_ENFORCE=true` at build and run time. All walkthroughs pass with it (30 Nov 2026).
