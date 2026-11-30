@@ -3,7 +3,7 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 42/45 · M4 0/4 · M5 1/3
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 45/48 · M4 0/4 · M5 1/3
 
 **Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024
 
@@ -77,6 +77,9 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-062 | M3 | demo CSV and department screens share records and the live formatter (`lib/department/sample.ts`) | refactor | P3 | 1 | ✅ | — | unit test: demo CSV lists every project the screen shows | KR4.1 |
 | T-063 | M3 | mentor test ready to run: five sample requests with `DEMO_MENTOR_TEST=true`, relative dates (`lib/demo/mentor-test.ts`, `docs/MENTOR_TEST.md`) | research | P1 | 2 | ✅ | — | unit test; five seen in the browser queue | A-004, R-009 |
 | T-064 | M3 | back up and restore evidence files (`scripts/backup-evidence.mjs`, RUNBOOK) | security | P1 | 2 | ✅ | — | unit test; local drill restored a deleted file with the same checksum | N4, guardrail: lost evidence files 0 |
+| T-065 | M3 | backup copies of deleted files can be removed (`--prune`) | security | P2 | 1 | ✅ | T-064 | unit test; local drill removed one copy with no record | R-002 |
+| T-066 | M3 | six save actions say so when the server cannot be reached | bug | P1 | 1 | ✅ | — | `write-failure.test.tsx` | BG19 |
+| T-067 | M3 | failed page loads show the error screen (`lib/hooks.ts`) | bug | P1 | 1 | ✅ | — | `hooks.test.tsx` | BG21 |
 
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

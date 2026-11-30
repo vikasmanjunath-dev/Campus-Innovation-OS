@@ -66,3 +66,7 @@ Append-only: date, change, test result, commit.
 - 2026-11-30 19:47 | STATUS done: T-058..T-063 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer), T-046 (pilot traffic) | bugs open: 0 | next: owner runs mentor test
 - 2026-11-30 21:01 | pushed ci/snapshot 315081f (through T-063); CI run 46449455197: app and database jobs success
 - 2026-11-30 21:38 | T-064; 177 unit, 118 e2e, 36 flows, SQL, real backend 19 pass (2 skipped); local restore drill matched checksum | commit f47be2d
+- 2026-11-30 22:21 | pushed ci/snapshot 58d5c29 (through T-064); CI run 46464684906: app and database success (177 unit, 118 e2e, 36 flows)
+- 2026-11-30 22:50 | T-065, T-066; 179 unit, 36 flows, real backend 19 pass (2 skipped); e2e 116/118 once at load 55, then 118/118 three times (BG20) | commit b680ece
+- 2026-11-30 22:56 | T-067; 180 unit, 118 e2e, 36 flows pass | commit e45ef4a
+- 2026-11-30 22:56 | combined backup drilled locally (156 files; pg_dump 17 taken from the db container, local 16 is too old) | commit 3aead48

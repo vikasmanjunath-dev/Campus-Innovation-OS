@@ -1,9 +1,9 @@
 // @vitest-environment node
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
-import { backup, restore } from "../../scripts/backup-evidence.mjs";
+import { backup, prune, restore, unreferenced } from "../../scripts/backup-evidence.mjs";
 
 const dir = mkdtempSync(join(tmpdir(), "evidence-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
@@ -36,6 +36,15 @@ describe("evidence backup", () => {
     expect((await restore(fakeBucket(objects), [records[0]], dir)).copied).toBe(1);
     expect(objects.get("u1/a.txt")).toBe("hello");
     expect(readFileSync(join(dir, "u1/a.txt"), "utf8")).toBe("hello");
+  });
+
+  it("prunes only copies without a record, and nothing when there are no records", () => {
+    writeFileSync(join(dir, "u1/deleted.txt"), "bye");
+    expect(() => prune(dir, [])).toThrow("refusing");
+    expect(unreferenced(dir, [record("evidence/u1/a.txt")])).toEqual([join("u1", "deleted.txt")]);
+    expect(prune(dir, [record("evidence/u1/a.txt")])).toBe(1);
+    expect(existsSync(join(dir, "u1/deleted.txt"))).toBe(false);
+    expect(existsSync(join(dir, "u1/a.txt"))).toBe(true);
   });
 
   it("refuses a stored path that points outside the directory", async () => {

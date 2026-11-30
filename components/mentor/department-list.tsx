@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
+import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ConfirmButton } from "@/components/projects/confirm-button";
@@ -16,7 +17,7 @@ function Row({ department }: { department: DepartmentRow }) {
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await renameDepartmentAction({ id: department.id, name, code });
+    const result = await attempt(() => renameDepartmentAction({ id: department.id, name, code }));
     if (!result.success) return setError(result.error ?? "Could not save.");
     setError(null);
     setEditing(false);

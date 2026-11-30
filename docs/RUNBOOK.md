@@ -57,17 +57,18 @@ Then, by hand: remove the returned files in Storage → `evidence`; in Authentic
 Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
 
 ## Backup
-`DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. Evidence files are not in the dump: copy them too (below).
+`DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. `pg_dump` must be at least the server's major version (Supabase runs 17). With the service key set the script also copies evidence files to `<dir>/evidence`; without it, it warns that they are not backed up.
 
 ### Evidence files
 With `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` set for the project (never commit the key):
 
 ```sh
-node scripts/backup-evidence.mjs <dir>            # copy new files; run with the daily dump
+node scripts/backup-evidence.mjs <dir>            # copy new files (backup.sh runs this)
 node scripts/backup-evidence.mjs <dir> --restore  # upload only the ones Storage has lost
+node scripts/backup-evidence.mjs <dir> --prune    # also delete copies no record refers to
 ```
 
-Exit 1 lists files that could not be copied; treat a missing file as a guardrail breach. The directory holds personal data: keep it encrypted and apply deletion requests to it. Local drill, 30 Nov 2026: 153 files copied, one deleted and restored with the same checksum and type. Not yet done on a hosted project.
+Exit 1 lists files that could not be copied; treat a missing file as a guardrail breach. The directory holds personal data: keep it encrypted, and run `--prune` after an account deletion. Use an empty directory made for this: `--prune` deletes every other file in it. Local drill, 30 Nov 2026: 153 files copied, one deleted and restored with the same checksum and type. Not yet done on a hosted project.
 
 ## Enforcing the script policy
 `CSP_ENFORCE=true` at build and run time. All walkthroughs pass with it (30 Nov 2026).

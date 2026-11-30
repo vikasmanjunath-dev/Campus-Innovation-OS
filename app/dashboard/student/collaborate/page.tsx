@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { attempt } from "@/lib/attempt";
 import { CollaborationOpportunity, CollaborationInvitation, CollaborationApplication, LifecycleStage } from "@/types";
 import {
   getOpportunitiesAction,
@@ -88,7 +89,7 @@ export default function CollaborationHubPage() {
     invitationId: string,
     decision: "accepted" | "declined"
   ) => {
-    const result = await respondToInvitationAction({ invitationId, decision });
+    const result = await attempt(() => respondToInvitationAction({ invitationId, decision }));
     if (!result.success) {
       setFeedback(result.error || "Could not record your response.");
       return;
@@ -103,7 +104,7 @@ export default function CollaborationHubPage() {
   };
 
   const handleApplication = async (applicationId: string, decision: "accepted" | "rejected") => {
-    const result = await respondToApplicationAction({ applicationId, decision });
+    const result = await attempt(() => respondToApplicationAction({ applicationId, decision }));
     setFeedback(
       result.success
         ? decision === "accepted" ? "Applicant added to your team." : "Application rejected."

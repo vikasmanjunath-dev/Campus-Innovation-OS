@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { attempt } from "@/lib/attempt";
 import { reassignMentorAction } from "@/lib/department/actions";
 
 /** Picks a new mentor for one project; the database checks eligibility. */
@@ -9,7 +10,7 @@ export function ReassignMentor({ projectId, title, current, mentors }: { project
   const [error, setError] = React.useState<string | null>(null);
 
   const change = async (mentorId: string) => {
-    const result = await reassignMentorAction({ projectId, mentorId });
+    const result = await attempt(() => reassignMentorAction({ projectId, mentorId }));
     setError(result.success ? null : result.error ?? "Could not reassign.");
     if (result.success) setName(mentors.find((m) => m.id === mentorId)?.display_name ?? name);
   };
