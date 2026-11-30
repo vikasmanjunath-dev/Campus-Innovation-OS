@@ -64,3 +64,5 @@ Append-only: date, change, test result, commit.
 - 2026-11-30 19:40 | T-062; 174 unit, 118 e2e, 36 flows pass (real backend not rerun: demo path only) | commit be519a9
 - 2026-11-30 19:47 | T-063; 175 unit, 118 e2e, 36 flows pass; 5-request queue and one decision seen in browser | commit 6654007
 - 2026-11-30 19:47 | STATUS done: T-058..T-063 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer), T-046 (pilot traffic) | bugs open: 0 | next: owner runs mentor test
+- 2026-11-30 21:01 | pushed ci/snapshot 315081f (through T-063); CI run 46449455197: app and database jobs success
+- 2026-11-30 21:38 | T-064; 177 unit, 118 e2e, 36 flows, SQL, real backend 19 pass (2 skipped); local restore drill matched checksum | commit f47be2d
