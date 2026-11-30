@@ -6,6 +6,7 @@ import type { ReviewQueueItem, MentorReviewHistoryItem } from "@/lib/mentor/acti
 import type { Achievement, Project, ProjectMember, ProjectPoint, ProjectStageHistory } from "@/types";
 import type { ProfileEditInput } from "@/lib/validation/profile";
 import { POINT_VALUES } from "@/lib/validation/points";
+import { addMentorTestCases } from "./mentor-test";
 
 export const DEMO_USER = "mock-student-id";
 export const DEMO_MENTOR = "mock-mentor-id";
@@ -15,6 +16,9 @@ export const DEMO_MENTORS = [
   { id: "mock-mentor-id-3", display_name: "Dr. Anand Joshi" },
   { id: "mock-mentor-id-4", display_name: "Prof. Sunita Rao" },
 ];
+
+// Relative, so sample submissions never look months overdue.
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 
 function seed() {
   const aero: { project: Project; members: ProjectMember[]; history: ProjectStageHistory[] } = {
@@ -121,7 +125,7 @@ function seed() {
     current_stage: stage,
   });
 
-  return {
+  const data = {
     projects: [
       aero.project,
       biosync,
@@ -149,7 +153,7 @@ function seed() {
     reviewer_id: "mock-mentor-id",
     reviewer_feedback: null,
     reviewed_at: null,
-    created_at: "2026-02-12T09:15:00Z",
+    created_at: daysAgo(9),
     project_title: "AeroMesh: Decentralized Drone Telemetry Network",
     department_name: "Computer Science & Engineering",
     student_name: "Aarav Sharma",
@@ -164,7 +168,7 @@ function seed() {
         mime_type: "application/pdf",
         file_size: 2450000,
         storage_path: "evidence/projects/snr_field_test_log.pdf",
-        created_at: "2026-02-12T09:10:00Z",
+        created_at: daysAgo(9),
       },
     ],
   },
@@ -182,7 +186,7 @@ function seed() {
     reviewer_id: "mock-mentor-id",
     reviewer_feedback: null,
     reviewed_at: null,
-    created_at: "2026-02-13T08:00:00Z",
+    created_at: daysAgo(2),
     project_title: "BioSync: Optical Muscle Activation Sensor",
     department_name: "Computer Science & Engineering",
     student_name: "Aarav Sharma",
@@ -197,7 +201,7 @@ function seed() {
         mime_type: "application/pdf",
         file_size: 1820000,
         storage_path: "evidence/projects/nir_optical_sensor_schematic.pdf",
-        created_at: "2026-02-13T07:50:00Z",
+        created_at: daysAgo(2),
       },
     ],
   },
@@ -279,6 +283,8 @@ function seed() {
     achievements: [] as (Partial<Achievement> & { evidenceFileName?: string; submitted_at?: string; files?: { id?: string; name: string }[] })[],
     profile: null as ProfileEditInput | null,
   };
+  if (process.env.DEMO_MENTOR_TEST === "true") addMentorTestCases(data.projects, data.requests, biosync, DEMO_MENTOR, daysAgo);
+  return data;
 }
 
 // globalThis: Next can load a module once per bundle, and every copy must see the same data

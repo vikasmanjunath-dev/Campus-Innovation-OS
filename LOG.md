@@ -59,3 +59,8 @@ Append-only: date, change, test result, commit.
 - 2026-11-30 18:15 | T-059 BG18; 173 unit, 118 e2e, 36 flows, 19 real-backend pass | commit c929838
 - 2026-11-30 18:41 | pushed ci/snapshot 562d218; CI run 46424368041 success (app, database) | main untouched
 - 2026-11-30 18:55 | T-060; 174 unit, 118 e2e, 36 flows pass; queue seen in browser (real backend not rerun) | commit ad0e78f
+- 2026-11-30 19:15 | pushed ci/snapshot 27cc74b; CI run 46430121084 success | main untouched
+- 2026-11-30 19:35 | T-061; 174 unit, 118 e2e, 36 flows, 19 real-backend pass (then one blank CSV row removed; report tests and types rerun) | commit 8d9f1bb
+- 2026-11-30 19:40 | T-062; 174 unit, 118 e2e, 36 flows pass (real backend not rerun: demo path only) | commit be519a9
+- 2026-11-30 19:47 | T-063; 175 unit, 118 e2e, 36 flows pass; 5-request queue and one decision seen in browser | commit 6654007
+- 2026-11-30 19:47 | STATUS done: T-058..T-063 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer), T-046 (pilot traffic) | bugs open: 0 | next: owner runs mentor test

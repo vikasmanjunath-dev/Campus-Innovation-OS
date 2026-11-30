@@ -11,6 +11,7 @@ import {
   DATE_RANGE_LABELS,
 } from "@/lib/validation/department";
 import { LifecycleStage } from "@/types";
+import { SAMPLE_ACHIEVEMENTS, SAMPLE_PROJECTS } from "./sample";
 import { buildReport, reportCsv, type DepartmentReport, type ReportRows } from "./metrics";
 
 export interface DepartmentMetrics {
@@ -216,47 +217,10 @@ export async function exportDepartmentPulseCSVAction(
     };
   }
 
-  const rows: string[] = [];
-
-  // Header Metadata
-  rows.push(`"CAMPUS INNOVATION OS - OFFICIAL DEPARTMENT PULSE REPORT"`);
-  rows.push(`"Department","Computer Science & Engineering"`);
-  rows.push(`"Institution","Apex Institute of Technology"`);
-  rows.push(`"Reporting Period","${label}"`);
-  rows.push(`"Export Timestamp","${new Date().toISOString()}"`);
-  rows.push(`"Integrity Standard","Strict separation enforced: unreviewed student drafts excluded"`);
-  rows.push("");
-
-  // Section 1: Project Pipeline
-  rows.push(`"SECTION 1: IDEA-TO-IMPACT PROJECT PIPELINE"`);
-  rows.push(`"Project Title","Current Stage","Status","Faculty Mentor","Team Size","Last Transition Approved"`);
-  rows.push(`"AeroMesh: Decentralized Drone Telemetry Network","Prototype","Active","Dr. Radhika Nair","3","2025-11-20"`);
-  rows.push(`"BioSync: Optical Muscle Activation Sensor","Idea","Active","Prof. K. Verma","1","2026-01-05"`);
-  rows.push(`"Campus Food Waste Intelligence","Pilot","Active","Dr. Anand Joshi","4","2026-02-01"`);
-  rows.push(`"Autonomous Solar Micro-Inverter","Launched","Operational","Prof. Sunita Rao","2","2025-12-18"`);
-  rows.push(`"Smart Library Occupancy Predictor","Validation","Active","Dr. Radhika Nair","2","2026-01-22"`);
-  rows.push("");
-
-  // Section 2: Verified Student Achievements
-  rows.push(`"SECTION 2: VERIFIED STUDENT CREDENTIALS (AUDITED EVIDENCE)"`);
-  rows.push(`"Student Name","Achievement Category","Title","Achieved Date","Verification Status","Reviewing Faculty"`);
-  rows.push(`"Aarav Sharma","Hackathon","Smart India Hackathon Finalist","2025-10-15","Verified","Dr. Radhika Nair"`);
-  rows.push(`"Sneha Patel","Research Paper","IEEE Drone Telemetry Mesh Resilience","2025-12-04","Verified","Prof. K. Verma"`);
-  rows.push(`"Vikram Rathi","Patent","Low-Power RF Dynamic Antenna Mesh","2026-01-14","Verified","Dr. Anand Joshi"`);
-  rows.push(`"Priya Mehra","Competition","State Innovation Summit First Prize","2025-11-28","Verified","Dr. Radhika Nair"`);
-  rows.push("");
-
-  // Section 3: Faculty Mentor Workload & Turnaround
-  rows.push(`"SECTION 3: FACULTY MENTOR THROUGHPUT & WORKLOAD"`);
-  rows.push(`"Faculty Mentor","Supervised Projects","Reviews Decided","Approval Rate (%)","Median Turnaround (Days)"`);
-  rows.push(`"Dr. Radhika Nair","8","12","91.6%","2.4"`);
-  rows.push(`"Prof. K. Verma","6","7","85.7%","3.1"`);
-  rows.push(`"Dr. Anand Joshi","5","6","100.0%","2.9"`);
-  rows.push(`"Prof. Sunita Rao","5","5","80.0%","3.8"`);
-
+  const report = { metrics: await getDepartmentAnalyticsAction({ dateRange: range }), projects: SAMPLE_PROJECTS, achievements: SAMPLE_ACHIEVEMENTS };
   return {
     filename,
-    csvContent: rows.join("\r\n"),
+    csvContent: reportCsv(report, { department: "Computer Science & Engineering", period: label, exportedAt: new Date().toISOString() }),
   };
 }
 

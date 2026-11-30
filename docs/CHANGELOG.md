@@ -8,12 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0-rc] - 2026-11-27
 
 ### Added
+- `DEMO_MENTOR_TEST=true` loads five sample requests for the mentor review test; sample submission dates are now relative to today.
 - Review queues show how long each submission has waited and flag those past 7 days.
 - Students see which profile steps are left (bio, programme and year, skills, first project or evidence).
 - Pilot metrics report submissions left undecided over 7 days, records verified without an approval, and missing evidence files.
 - Survey questions, report-timing method and weekly note template for the pilot.
 
 ### Fixed
+- The department CSV says which parts the reporting period limits, groups projects by stage with the student lead, and shows when each achievement was verified.
 - Command palette footer and empty-result text meet contrast over the translucent panel.
 - The architecture page draws its diagrams with a bundled library instead of a public CDN, and both views now render.
 - Department and mentor lists show the newest work first; review queues show the longest waiting first.

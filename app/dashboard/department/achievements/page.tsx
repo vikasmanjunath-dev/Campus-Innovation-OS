@@ -19,68 +19,18 @@ import {
   Search,
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
+import { SAMPLE_ACHIEVEMENTS } from "@/lib/department/sample";
 
 
 export default function DepartmentVerifiedAchievementsPage() {
   const [searchQuery, setSearchQuery] = React.useState("");
-
-  const sample: VerifiedAchievementItem[] = [
-    {
-      id: "ach-1",
-      student_name: "Aarav Sharma",
-      programme: "B.Tech Computer Science & Engineering",
-      study_year: 3,
-      title: "Smart India Hackathon Finalist",
-      achievement_type: "Hackathon",
-      description: "National round finalist in IoT & Hardware track for low-power mesh sensor deployment.",
-      achieved_on: "2025-10-15",
-      verified_by: "Dr. Radhika Nair (Associate Professor)",
-      evidence_file: "sih_finalist_certificate.pdf",
-    },
-    {
-      id: "ach-2",
-      student_name: "Sneha Patel",
-      programme: "B.Tech Computer Science & Engineering",
-      study_year: 3,
-      title: "IEEE Conference Paper Acceptance",
-      achievement_type: "Research Paper",
-      description: "Peer-reviewed paper on LoRa telemetry packet recovery algorithms accepted at IEEE ANTS 2025.",
-      achieved_on: "2025-12-04",
-      verified_by: "Prof. K. Verma (Assistant Professor)",
-      evidence_file: "ieee_paper_acceptance.pdf",
-    },
-    {
-      id: "ach-3",
-      student_name: "Vikram Rathi",
-      programme: "B.Tech Electronics & Communication",
-      study_year: 4,
-      title: "Indian Patent Filing Published",
-      achievement_type: "Patent",
-      description: "Provisional patent application filed for dynamic reconfigurable antenna matching network.",
-      achieved_on: "2026-01-14",
-      verified_by: "Dr. Anand Joshi (Professor)",
-      evidence_file: "cbr_patent_filing_receipt.pdf",
-    },
-    {
-      id: "ach-4",
-      student_name: "Priya Mehra",
-      programme: "B.Tech Computer Science & Engineering",
-      study_year: 4,
-      title: "State Innovation Summit First Prize",
-      achievement_type: "Competition",
-      description: "First place in State Sustainability Hackathon for campus automated food waste intelligence.",
-      achieved_on: "2025-11-28",
-      verified_by: "Dr. Radhika Nair (Associate Professor)",
-      evidence_file: "state_summit_winner_cert.pdf",
-    },
-  ];
 
   const [live, setLive] = React.useState<VerifiedAchievementItem[]>([]);
   const fail = useThrowAsync();
   React.useEffect(() => {
     if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.achievements)).catch(fail);
   }, [fail]);
-  const achievements = isDemoMode ? sample : live;
+  const achievements = isDemoMode ? SAMPLE_ACHIEVEMENTS : live;
 
   const filtered = achievements.filter(
     (a) =>
