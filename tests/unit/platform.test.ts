@@ -71,6 +71,10 @@ describe("department report", () => {
     const csv = reportCsv(report, { department: "CSE", period: "AY", exportedAt: "now" });
     expect(csv).toContain(`"'=HYPERLINK(""x"")"`);
     expect(csv).not.toContain('"Draft"');
+    // Projects are grouped by stage, and the report says what the period does not limit.
+    expect(csv.indexOf('"Two"')).toBeLessThan(csv.indexOf("HYPERLINK"));
+    expect(csv).toContain("everything to date");
+    expect(csv).toContain('"Win","2026-10-01","Mentor","2026-11-01"');
   });
 });
 

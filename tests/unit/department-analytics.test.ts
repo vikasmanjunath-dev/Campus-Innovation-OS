@@ -7,6 +7,7 @@ import {
   getDepartmentAnalyticsAction,
   exportDepartmentPulseCSVAction,
 } from "@/lib/department/actions";
+import { SAMPLE_PROJECTS } from "@/lib/department/sample";
 
 describe("Milestone 6: Department Pulse & Analytics", () => {
   describe("Filter Validation", () => {
@@ -86,6 +87,10 @@ describe("Milestone 6: Department Pulse & Analytics", () => {
 
       // Verify unverified data exclusion statement
       expect(csvContent).toContain("unreviewed student drafts excluded");
+
+      // Demo export uses the same formatter and records as the screens.
+      expect(csvContent).toContain("everything to date");
+      for (const p of SAMPLE_PROJECTS) expect(csvContent).toContain(p.title);
     });
   });
 });

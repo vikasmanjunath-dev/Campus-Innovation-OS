@@ -34,6 +34,7 @@ export interface VerifiedAchievementItem {
   description: string;
   achieved_on: string;
   verified_by: string;
+  verified_on?: string;
   evidence_file: string;
 }
 
@@ -50,6 +51,7 @@ const STAGES: [LifecycleStage, string, string][] = [
   ["pilot", "4. Pilot", "#059669"],
   ["launched", "5. Launched", "#ea580c"],
 ];
+const stageIndex = (stage: LifecycleStage) => STAGES.findIndex(([s]) => s === stage);
 const CATEGORY_COLORS = ["#4338ca", "#059669", "#d97706", "#7c3aed", "#0891b2", "#be185d"];
 const DAY = 86_400_000;
 
@@ -109,7 +111,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     stageAdvancements: decided.filter((r) => r.status === "verified").length,
     medianTurnaroundDays: round1(median(decided.map(days))),
     stageDistribution: STAGES.map(([stage, label, color], i) => {
-      const reached = rows.projects.filter((p) => STAGES.findIndex(([s]) => s === p.current_stage) >= i).length;
+      const reached = rows.projects.filter((p) => stageIndex(p.current_stage) >= i).length;
       return {
         stage,
         name: label,
@@ -151,6 +153,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
       description: a.description,
       achieved_on: a.achieved_on,
       verified_by: review ? name(review.reviewer_id) : "Faculty",
+      verified_on: review?.created_at.slice(0, 10) ?? "",
       evidence_file: rows.evidence.find((e) => e.achievement_id === a.id)?.file_name ?? "",
     };
   });
@@ -184,18 +187,21 @@ export function reportCsv(report: DepartmentReport, meta: { department: string; 
     row("Reporting Period", meta.period),
     row("Export Timestamp", meta.exportedAt),
     row("Integrity Standard", "Strict separation enforced: unreviewed student drafts excluded"),
+    row("Note", "Sections 1 and 2 list everything to date. The period applies to the three counts below and the review figures in section 3."),
     "",
     row("Projects created in period", report.metrics.projectsCreated),
     row("Projects updated in period", report.metrics.projectsUpdated),
     row("Stage advancements in period", report.metrics.stageAdvancements),
     "",
     row("SECTION 1: IDEA-TO-IMPACT PROJECT PIPELINE"),
-    row("Project Title", "Current Stage", "Status", "Faculty Mentor", "Team Size"),
-    ...report.projects.map((p) => row(p.title, p.current_stage, p.status, p.mentor_name, p.team_size)),
+    row("Project Title", "Current Stage", "Status", "Faculty Mentor", "Team Size", "Student Lead"),
+    ...[...report.projects]
+      .sort((a, b) => stageIndex(a.current_stage) - stageIndex(b.current_stage))
+      .map((p) => row(p.title, p.current_stage, p.status, p.mentor_name, p.team_size, p.student_lead)),
     "",
     row("SECTION 2: VERIFIED STUDENT CREDENTIALS (AUDITED EVIDENCE)"),
-    row("Student Name", "Achievement Category", "Title", "Achieved Date", "Reviewing Faculty"),
-    ...report.achievements.map((a) => row(a.student_name, a.achievement_type, a.title, a.achieved_on, a.verified_by)),
+    row("Student Name", "Achievement Category", "Title", "Achieved Date", "Reviewing Faculty", "Verified On"),
+    ...report.achievements.map((a) => row(a.student_name, a.achievement_type, a.title, a.achieved_on, a.verified_by, a.verified_on ?? "")),
     "",
     row("SECTION 3: FACULTY MENTOR THROUGHPUT & WORKLOAD"),
     row("Faculty Mentor", "Supervised Projects", "Reviews Decided", "Approval Rate (%)", "Median Turnaround (Days)"),

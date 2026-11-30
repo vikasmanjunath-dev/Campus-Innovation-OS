@@ -20,64 +20,12 @@ import {
   Filter,
 } from "lucide-react";
 import { LifecycleStage } from "@/types";
+import { SAMPLE_PROJECTS } from "@/lib/department/sample";
 
 
 export default function DepartmentPipelinePage() {
   const [filterStage, setFilterStage] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
-
-  const sample: PipelineProject[] = [
-    {
-      id: "mock-project-aeromesh",
-      title: "AeroMesh: Decentralized Drone Telemetry Network",
-      current_stage: "prototype",
-      mentor_name: "Dr. Radhika Nair",
-      student_lead: "Aarav Sharma",
-      team_size: 3,
-      status: "Active",
-      technology_stack: ["Embedded C++", "LoRaWAN", "Next.js"],
-    },
-    {
-      id: "mock-project-biosync",
-      title: "BioSync: Optical Muscle Activation Sensor",
-      current_stage: "idea",
-      mentor_name: "Prof. K. Verma",
-      student_lead: "Aarav Sharma",
-      team_size: 1,
-      status: "Active",
-      technology_stack: ["Analog Circuits", "Python", "ARM Cortex"],
-    },
-    {
-      id: "proj-waste-mgmt",
-      title: "Campus Food Waste Intelligence",
-      current_stage: "pilot",
-      mentor_name: "Dr. Anand Joshi",
-      student_lead: "Priya Mehra",
-      team_size: 4,
-      status: "Active",
-      technology_stack: ["Computer Vision", "Python", "Raspberry Pi"],
-    },
-    {
-      id: "proj-micro-inverter",
-      title: "Autonomous Solar Micro-Inverter",
-      current_stage: "launched",
-      mentor_name: "Prof. Sunita Rao",
-      student_lead: "Karan Mehta",
-      team_size: 2,
-      status: "Operational",
-      technology_stack: ["Power Electronics", "MATLAB", "STM32"],
-    },
-    {
-      id: "proj-lib-occ",
-      title: "Smart Library Occupancy Predictor",
-      current_stage: "validation",
-      mentor_name: "Dr. Radhika Nair",
-      student_lead: "Sneha Patel",
-      team_size: 2,
-      status: "Active",
-      technology_stack: ["FastAPI", "Next.js", "PostgreSQL"],
-    },
-  ];
 
   const [live, setLive] = React.useState<PipelineProject[]>([]);
   const fail = useThrowAsync();
@@ -88,7 +36,7 @@ export default function DepartmentPipelinePage() {
   React.useEffect(() => {
     if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.projects)).catch(fail);
   }, [fail]);
-  const projects = isDemoMode ? sample : live;
+  const projects = isDemoMode ? SAMPLE_PROJECTS : live;
 
   const filtered = projects.filter((p) => {
     const matchesStage = filterStage === "all" || p.current_stage === filterStage;
