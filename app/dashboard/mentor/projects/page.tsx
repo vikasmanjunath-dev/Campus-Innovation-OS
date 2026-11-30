@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
+import { useLoad } from "@/lib/hooks";
 
 export default function MentorProjectsPage() {
   const [projects, setProjects] = React.useState<Project[]>([]);
@@ -28,15 +29,11 @@ export default function MentorProjectsPage() {
   const setMilestonesFor = (id: string) => setMilestones((all) => (all.includes(id) ? all : [...all, id]));
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  React.useEffect(() => {
-    async function load() {
-      setLoading(true);
-      const data = await getMentorAssignedProjectsAction();
-      setProjects(data);
-      setLoading(false);
-    }
-    load();
-  }, []);
+  useLoad(React.useCallback(async () => {
+    setLoading(true);
+    setProjects(await getMentorAssignedProjectsAction());
+    setLoading(false);
+  }, []));
 
   const filtered = projects.filter(
     (p) =>

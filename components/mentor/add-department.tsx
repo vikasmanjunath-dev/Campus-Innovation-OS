@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
+import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createDepartmentAction } from "@/lib/admin/actions";
@@ -16,7 +17,7 @@ export function AddDepartment() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await createDepartmentAction({ name, code });
+    const result = await attempt(() => createDepartmentAction({ name, code }));
     setMessage(result.success ? "Department added." : result.error ?? "Could not add the department.");
     if (result.success) {
       setName("");

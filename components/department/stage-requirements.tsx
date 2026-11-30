@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { STAGE_META } from "@/lib/stages";
@@ -17,7 +18,7 @@ export function StageRequirements() {
   }, []);
 
   const save = async (stage: (typeof STAGES)[number]) => {
-    const result = await setStageRequirementAction({ stage, requirement: values?.[stage] ?? "" });
+    const result = await attempt(() => setStageRequirementAction({ stage, requirement: values?.[stage] ?? "" }));
     setMessage(result.success ? `${STAGE_META[stage].label} saved.` : result.error ?? "Could not save.");
   };
 

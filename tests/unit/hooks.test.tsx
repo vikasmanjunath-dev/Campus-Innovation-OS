@@ -18,4 +18,22 @@ describe("page hooks", () => {
     await waitFor(() => expect(second).toHaveBeenCalledTimes(1));
     expect(first).toHaveBeenCalledTimes(1);
   });
+
+  it("useLoad hands a rejected load to the error screen", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const load = () => Promise.reject(new Error("Could not load your data."));
+    const seen = vi.fn();
+    class Boundary extends React.Component<{ children: React.ReactNode }, { failed: boolean }> {
+      state = { failed: false };
+      static getDerivedStateFromError(error: Error) {
+        seen(error.message);
+        return { failed: true };
+      }
+      render() {
+        return this.state.failed ? null : this.props.children;
+      }
+    }
+    renderHook(() => useLoad(load), { wrapper: Boundary });
+    await waitFor(() => expect(seen).toHaveBeenCalledWith("Could not load your data."));
+  });
 });

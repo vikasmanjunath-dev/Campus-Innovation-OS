@@ -17,6 +17,7 @@ import {
   Search,
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
+import { useLoad } from "@/lib/hooks";
 
 export default function MentorHistoryPage() {
   const [history, setHistory] = React.useState<MentorReviewHistoryItem[]>([]);
@@ -24,15 +25,11 @@ export default function MentorHistoryPage() {
   const [decisionFilter, setDecisionFilter] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  React.useEffect(() => {
-    async function load() {
-      setLoading(true);
-      const data = await getMentorHistoryAction();
-      setHistory(data);
-      setLoading(false);
-    }
-    load();
-  }, []);
+  useLoad(React.useCallback(async () => {
+    setLoading(true);
+    setHistory(await getMentorHistoryAction());
+    setLoading(false);
+  }, []));
 
   const filtered = history.filter((item) => {
     const matchesDecision = decisionFilter === "all" || item.decision === decisionFilter;

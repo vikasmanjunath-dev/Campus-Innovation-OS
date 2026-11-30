@@ -8,7 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0-rc] - 2026-11-27
 
 ### Added
-- `scripts/backup-evidence.mjs` copies evidence files out of Storage and restores lost ones.
+- `scripts/backup.sh` also copies evidence files when the service key is set, and warns when it cannot.
+- `scripts/backup-evidence.mjs` copies evidence files out of Storage, restores lost ones and can prune copies of deleted files.
+- Fixed: a page whose data fails to load now shows the error screen instead of loading forever.
+- Fixed: department, mentor-reassignment and collaboration saves now say when the server cannot be reached.
 - `DEMO_MENTOR_TEST=true` loads five sample requests for the mentor review test; sample submission dates are now relative to today.
 - Review queues show how long each submission has waited and flag those past 7 days.
 - Students see which profile steps are left (bio, programme and year, skills, first project or evidence).
