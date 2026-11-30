@@ -1,5 +1,6 @@
 "use server";
 
+import { adminDemo } from "@/lib/admin/store";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { activeMembership } from "@/lib/auth/membership";
 import { isDemoMode } from "@/lib/site";
@@ -117,6 +118,7 @@ export async function getPublicProfile(slug: string): Promise<{
   isPrivate: boolean;
 }> {
   if (isDemoMode) {
+    if (!adminDemo.institution.public_profiles_allowed) return { profile: null, achievements: [], isPrivate: true };
     const saved = demo.profile;
     const handle = saved?.slug ?? "aarav-sharma";
     if (slug !== handle) return { profile: null, achievements: [], isPrivate: false };
@@ -226,7 +228,7 @@ export async function submitAchievementAction(
 
   if (isDemoMode) {
     const d = parseResult.data;
-    demo.achievements.unshift({ id: demoId("ach"), title: d.title, achievement_type: d.achievementType, description: d.description, achieved_on: d.achievedOn, verification_status: "submitted", visibility: d.visibility, evidenceFileName: d.evidenceFileName, files: [d.evidenceFileName, ...(d.extraEvidence ?? []).map((f) => f.name)].filter(Boolean).map((name) => ({ name: name as string })) });
+    demo.achievements.unshift({ id: demoId("ach"), title: d.title, achievement_type: d.achievementType, description: d.description, achieved_on: d.achievedOn, verification_status: "submitted", submitted_at: new Date().toISOString(), visibility: d.visibility, evidenceFileName: d.evidenceFileName, files: [d.evidenceFileName, ...(d.extraEvidence ?? []).map((f) => f.name)].filter(Boolean).map((name) => ({ name: name as string })) });
     return { success: true };
   }
 

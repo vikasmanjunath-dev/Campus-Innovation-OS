@@ -11,6 +11,7 @@ export function parseDomains(value: string): string[] {
 
 export const institutionSchema = z.object({
   id: idSchema("Invalid institution"),
+  publicAllowed: z.boolean().default(true),
   name: z.string().trim().min(2, "Name is too short").max(120, "Name is too long"),
   domains: z
     .string()

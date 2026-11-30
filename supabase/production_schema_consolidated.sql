@@ -2469,3 +2469,81 @@ $$;
 DROP TRIGGER IF EXISTS trg_audit_institution ON public.institutions;
 CREATE TRIGGER trg_audit_institution AFTER UPDATE ON public.institutions
   FOR EACH ROW EXECUTE FUNCTION public.audit_institution_update();
+
+-- ===== 20261129000023_public_visibility_policy.sql =====
+-- ADMIN-04: an institution may stop signed-out visitors from seeing anything marked public.
+-- Nothing is changed or deleted, each person's own setting is kept, and signed-in users are unaffected.
+ALTER TABLE public.institutions ADD COLUMN IF NOT EXISTS public_profiles_allowed BOOLEAN NOT NULL DEFAULT true;
+
+CREATE OR REPLACE FUNCTION public.institution_allows_public(p_institution UUID)
+RETURNS BOOLEAN LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT COALESCE((SELECT public_profiles_allowed FROM public.institutions WHERE id = p_institution), true);
+$$;
+
+-- Hidden if any membership, current or past, is in an institution that forbids it.
+CREATE OR REPLACE FUNCTION public.person_allows_public(p_user UUID)
+RETURNS BOOLEAN LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT NOT EXISTS (
+    SELECT 1 FROM public.memberships m JOIN public.institutions i ON i.id = m.institution_id
+    WHERE m.user_id = p_user AND NOT i.public_profiles_allowed);
+$$;
+
+DROP POLICY IF EXISTS "Institution may close public profiles" ON public.profiles;
+CREATE POLICY "Institution may close public profiles" ON public.profiles AS RESTRICTIVE FOR SELECT TO anon
+  USING (public.person_allows_public(id));
+DROP POLICY IF EXISTS "Institution may close public achievements" ON public.achievements;
+CREATE POLICY "Institution may close public achievements" ON public.achievements AS RESTRICTIVE FOR SELECT TO anon
+  USING (public.institution_allows_public(institution_id));
+DROP POLICY IF EXISTS "Institution may close public projects" ON public.projects;
+CREATE POLICY "Institution may close public projects" ON public.projects AS RESTRICTIVE FOR SELECT TO anon
+  USING (public.institution_allows_public(institution_id));
+
+CREATE OR REPLACE FUNCTION public.audit_institution_update()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+BEGIN
+  IF (NEW.name, NEW.allowed_email_domains, NEW.public_profiles_allowed)
+     IS DISTINCT FROM (OLD.name, OLD.allowed_email_domains, OLD.public_profiles_allowed) THEN
+    INSERT INTO public.audit_events (actor_user_id, action, target_type, target_id, metadata)
+    VALUES (auth.uid(), 'INSTITUTION_UPDATED', 'institution', NEW.id,
+            jsonb_build_object('title', NEW.name, 'public_profiles_allowed', NEW.public_profiles_allowed));
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+-- ===== 20261129000024_achievement_submitted_at.sql =====
+-- When an achievement was handed in for review. created_at is only when it was drafted.
+-- first_submitted_at never changes (review turnaround); submitted_at is the latest hand-in (overdue list).
+ALTER TABLE public.achievements ADD COLUMN IF NOT EXISTS submitted_at TIMESTAMPTZ;
+ALTER TABLE public.achievements ADD COLUMN IF NOT EXISTS first_submitted_at TIMESTAMPTZ;
+-- Best available value for rows that already exist.
+UPDATE public.achievements SET submitted_at = created_at, first_submitted_at = created_at
+  WHERE verification_status <> 'draft' AND submitted_at IS NULL;
+
+CREATE OR REPLACE FUNCTION public.stamp_achievement_submission()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+  -- App users cannot choose these times; database jobs and seeds may.
+  IF auth.uid() IS NOT NULL THEN
+    IF TG_OP = 'INSERT' THEN
+      NEW.submitted_at := NULL;
+      NEW.first_submitted_at := NULL;
+    ELSE
+      NEW.submitted_at := OLD.submitted_at;
+      NEW.first_submitted_at := OLD.first_submitted_at;
+    END IF;
+  END IF;
+  IF NEW.verification_status = 'submitted' THEN
+    IF TG_OP = 'INSERT' THEN
+      NEW.submitted_at := COALESCE(NEW.submitted_at, now());
+    ELSIF OLD.verification_status IS DISTINCT FROM 'submitted' THEN
+      NEW.submitted_at := now();
+    END IF;
+    NEW.first_submitted_at := COALESCE(NEW.first_submitted_at, NEW.submitted_at);
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS trg_stamp_submission ON public.achievements;
+CREATE TRIGGER trg_stamp_submission BEFORE INSERT OR UPDATE ON public.achievements
+  FOR EACH ROW EXECUTE FUNCTION public.stamp_achievement_submission();

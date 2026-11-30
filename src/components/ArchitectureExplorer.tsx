@@ -1,7 +1,6 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 
-declare global { interface Window { mermaid: any; } }
 
 /**
  * Interactive System Architecture Explorer – Sunrise Gold visual identity.
@@ -133,29 +132,24 @@ Platform Foundation (Technical view only):
 
 export default function ArchitectureExplorer() {
   const [view, setView] = useState<'simple' | 'technical'>('simple');
-  const [mermaidLoaded, setMermaidLoaded] = useState(() => typeof window !== 'undefined' && !!window.mermaid);
+  const [svg, setSvg] = useState('');
   const [mermaidError, setMermaidError] = useState(false);
-
-  useEffect(() => {
-    // Prevent loading the script multiple times.
-    if (window.mermaid) return;
-    const script = document.createElement('script');
-    script.src = 'https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js';
-    script.async = true;
-    script.onload = () => {
-      window.mermaid.initialize({ startOnLoad: true });
-      setMermaidLoaded(true);
-    };
-    script.onerror = () => {
-      console.error('Failed to load Mermaid CDN');
-      setMermaidError(true);
-      setMermaidLoaded(false);
-    };
-    document.body.appendChild(script);
-    return () => { if (script.parentNode) script.parentNode.removeChild(script); };
-  }, []);
-
   const diagram = view === 'simple' ? simpleDiagram : technicalDiagram;
+
+  // The library ships with the app and loads only on this page.
+  useEffect(() => {
+    let cancelled = false;
+    import('mermaid')
+      .then(async ({ default: mermaid }) => {
+        mermaid.initialize({ startOnLoad: false, securityLevel: 'strict' });
+        const rendered = await mermaid.render(`arch-${view}`, diagram.trim());
+        if (!cancelled) setSvg(rendered.svg);
+      })
+      .catch(() => !cancelled && setMermaidError(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [view, diagram]);
 
   return (
     <div className="p-4 max-w-7xl mx-auto" role="region" aria-labelledby="arch-explorer-heading">
@@ -207,10 +201,10 @@ export default function ArchitectureExplorer() {
 
       {/* Diagram container */}
       {mermaidError && (
-        <div className="text-danger-ink mb-2" role="alert">Failed to load Mermaid. Showing fallback.</div>
+        <div className="text-danger-ink mb-2" role="alert">The diagram could not be drawn. Showing a text version.</div>
       )}
-      {mermaidLoaded && !mermaidError ? (
-        <div className="mermaid" dangerouslySetInnerHTML={{ __html: diagram }} />
+      {svg && !mermaidError ? (
+        <div className="overflow-x-auto" role="img" aria-label={`${view === 'simple' ? 'Simple' : 'Technical'} architecture diagram`} dangerouslySetInnerHTML={{ __html: svg }} />
       ) : (
         <pre className="whitespace-pre-wrap" aria-label="Diagram fallback text">{textFallback}</pre>
       )}

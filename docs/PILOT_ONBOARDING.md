@@ -91,26 +91,34 @@ Week 4: Review, Analytics & Sign-off
 
 ---
 
-## 5. Structured Feedback & Bug Report Rubric
+## 5. Measurement
 
-Feedback from participants will be collected via weekly 5-minute surveys rating:
-1. **Clarity of Stage Requirements**: 1 (Ambiguous) to 5 (Crystal Clear).
-2. **Review Turnaround Speed**: Did feedback arrive within 72 hours?
-3. **Collaboration Friction**: Was discovering and joining team projects intuitive?
-4. **Data Privacy Confidence**: Do students feel their unapproved ideas and draft projects are protected?
+Targets live in [goals.md](../goals.md); numbers come from `scripts/pilot-metrics.sql` ([RUNBOOK.md](RUNBOOK.md)).
 
-Critical issues will be logged with severity:
-- **Blocker**: Stage transition transaction failure, unauthorized data exposure, auth lockout.
-- **Major**: Evidence upload failure, notification latency, incorrect KPI calculations.
-- **Minor**: Layout misalignment, copy clarity, cosmetic badge formatting.
+**Trust survey (KR3.3)**, once in week 4, anonymous, at least 15 answers. Rate 1 (strongly disagree) to 5 (strongly agree):
+1. I know who can see each thing I put on the platform. (Mentors: each thing I review.)
+2. I can tell what has been verified by faculty and what is self-reported.
+3. Optional, free text: what would stop you using it next term?
+
+Positive means 4 or 5 on **both** 1 and 2. Report positive ÷ answers.
+
+**Report timing (KR4.1)**, same person both times. Baseline before 2027-01-11 with the current method, repeat in week 4 with the CSV export. Task: "list projects by stage and verified achievements for this term, ready to send". Start the clock at the request, stop when the HOD would send it. Record minutes and what was used.
+
+**Weekly note** (one per week, to the sponsor):
+
+```
+Week _ (dates)
+Numbers: paste the pilot-metrics output
+Guardrails: all zero? uptime? spend?
+Kill criteria (goals.md): any triggered or close?
+Problems: blocker / major / minor
+Next week:
+```
+
+Severity: **Blocker** = stage decision fails, data exposed, sign-in locked out · **Major** = upload fails, wrong KPI, late notification · **Minor** = layout or wording.
 
 ---
 
-## 6. Pilot Completion & Expansion Sign-Off
+## 6. Pilot Completion
 
-Criteria to graduate from single-department pilot to campus-wide deployment:
-- [ ] 100% of pilot stage transitions executed without atomic database errors.
-- [ ] Zero unauthorized access incidents across student projects and private storage.
-- [ ] Median faculty review turnaround maintained under 3.0 calendar days.
-- [ ] At least 80% student and faculty satisfaction score on weekly rubrics.
-- [ ] Successful HOD sign-off on exported department accreditation reports.
+Continue, pivot or stop is decided against the success and kill criteria in [goals.md](../goals.md), recorded as T-028.

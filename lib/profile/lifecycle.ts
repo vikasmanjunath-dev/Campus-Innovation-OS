@@ -45,7 +45,7 @@ export async function resubmitAchievementAction(input: z.input<typeof resubmitSc
   if (isDemoMode) {
     const item = demoItem(id);
     if (!item || !open.includes(item.verification_status ?? "")) return { success: false, error: "This achievement cannot be resubmitted" };
-    Object.assign(item, { description, verification_status: "submitted" });
+    Object.assign(item, { description, verification_status: "submitted", submitted_at: new Date().toISOString() });
   } else {
     // Row security limits this to the owner; the trigger forbids touching review fields.
     const { data, error } = await createClient()

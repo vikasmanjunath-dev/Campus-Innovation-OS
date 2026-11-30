@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.0-rc] - 2026-11-27
 
+### Added
+- Students see which profile steps are left (bio, programme and year, skills, first project or evidence).
+- Pilot metrics report submissions left undecided over 7 days, records verified without an approval, and missing evidence files.
+- Survey questions, report-timing method and weekly note template for the pilot.
+
 ### Fixed
+- Command palette footer and empty-result text meet contrast over the translucent panel.
+- The architecture page draws its diagrams with a bundled library instead of a public CDN, and both views now render.
+- Department and mentor lists show the newest work first.
+- Mentor picker and student search no longer say "none" while loading.
 - The publish-opportunity button waits for your projects to load.
 - More failed loads now show a loading error instead of looking empty.
 - The waitlist route refuses request bodies over 4 KB.
@@ -20,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Test tooling upgraded (Vitest 5, Vite 8, jest-dom 8); `npm audit` reports no known vulnerabilities. Tests need Node 22.12+.
 
 ### Changed
+- `/api/health` for uptime monitors, `scripts/backup.sh`, and an opt-in `CSP_ENFORCE` switch.
+- Department Pulse lists stage requests and achievements waiting over 7 days, with who should act; achievement hand-in times are recorded (`20261129000024`).
+- Draft privacy notice at `/privacy`, linked from sign-up and settings.
+- Institutions can hide public pages from signed-out visitors (`20261129000023`).
 - Platform administrators can rename the institution and set allowed sign-up domains; changes are audited (`20261129000022`).
 - Mentor and department lists show a page at a time.
 - Owner-run `anonymise_user` carries out deletion requests (`20261128000021`); draft privacy notice.

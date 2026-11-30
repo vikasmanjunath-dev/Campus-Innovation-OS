@@ -23,8 +23,8 @@ Inputs: activated students · submissions per active student · % decided · med
 |---|---|---|---|
 | **O1 Safe to pilot** | | | |
 | KR1.1 live journeys on hosted staging | 0 → 19/19 | 2026-12-18 | `npm run test:live` |
-| KR1.2 CI green on GitHub | never run → green | 2026-12-11 | Actions |
-| KR1.3 retention rule agreed, deletion rehearsed | 0 → 1 | 2026-12-18 | signed note, runbook log |
+| KR1.2 CI green on GitHub | never run → green · **met 2026-11-28** [F] | 2026-12-11 | Actions |
+| KR1.3 retention rule agreed, deletion rehearsed, users shown the notice | rehearsed in SQL [F]; rule and notice pending | 2026-12-18 | signed note, runbook log, sign-up page |
 | **O2 Students use it** | | | |
 | KR2.1 activation (profile saved) of invited | 0 → ≥60% | 2027-01-24 | `profiles` |
 | KR2.2 projects / stage requests | 0 → ≥8 / ≥20 | 2027-02-07 | `projects`, `stage_requests` |

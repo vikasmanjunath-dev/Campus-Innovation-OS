@@ -318,3 +318,29 @@ UPDATE institutions SET name='Renamed Institute', allowed_email_domains='{colleg
 RESET ROLE; SET test.uid = '';
 SELECT name FROM institutions WHERE id=:'inst';
 SELECT count(*) AS audited FROM audit_events WHERE action='INSTITUTION_UPDATED' AND actor_user_id=:'hod';
+\echo Q1 signed-out visitors see public rows until the institution closes them
+UPDATE profiles SET visibility='public' WHERE id=:'two';
+UPDATE projects SET visibility='public', status='active' WHERE id=:'pid';
+SET ROLE anon; SET test.uid = '';
+SELECT (SELECT count(*) FROM profiles WHERE id=:'two') AS profile, (SELECT count(*) FROM projects WHERE id=:'pid') AS project;
+RESET ROLE;
+UPDATE institutions SET public_profiles_allowed=false WHERE id=:'inst';
+SET ROLE anon;
+SELECT (SELECT count(*) FROM profiles) AS profiles, (SELECT count(*) FROM projects) AS projects, (SELECT count(*) FROM achievements) AS achievements;
+\echo Q2 signed-in users are unaffected and settings are kept
+SET ROLE authenticated; SET test.uid = :'two';
+SELECT visibility FROM profiles WHERE id=:'two';
+RESET ROLE; SET test.uid = '';
+SELECT visibility FROM projects WHERE id=:'pid';
+UPDATE institutions SET public_profiles_allowed=true WHERE id=:'inst';
+\echo S1 hand-in times are set by the database and cannot be forged
+UPDATE memberships SET status='active' WHERE user_id=:'two';
+SET ROLE authenticated; SET test.uid = :'two';
+INSERT INTO achievements(id,user_id,institution_id,department_id,title,achievement_type,description,achieved_on,verification_status,submitted_at,first_submitted_at)
+VALUES('aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc',:'two',:'inst',:'dept','Draft first','hackathon','d','2026-01-01','draft','2000-01-01','2000-01-01');
+SELECT submitted_at IS NULL, first_submitted_at IS NULL FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
+UPDATE achievements SET verification_status='submitted', submitted_at='2000-01-01' WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
+SELECT submitted_at > now() - interval '1 minute', first_submitted_at = submitted_at FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
+UPDATE achievements SET submitted_at='2000-01-01' WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
+SELECT submitted_at > now() - interval '1 minute' AS still_recent FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
+RESET ROLE; SET test.uid = '';

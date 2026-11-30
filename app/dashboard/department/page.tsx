@@ -32,6 +32,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import { OverdueReviews } from "@/components/department/overdue-reviews";
 import { DepartmentFilterInput, DATE_RANGE_LABELS } from "@/lib/validation/department";
 import { useLoad } from "@/lib/hooks";
 
@@ -102,6 +103,8 @@ export default function DepartmentPulsePage() {
           </Button>
         </div>
       </div>
+
+      <OverdueReviews />
 
       {/* Aggregate Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">

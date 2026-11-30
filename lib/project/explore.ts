@@ -1,5 +1,6 @@
 "use server";
 
+import { adminDemo } from "@/lib/admin/store";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -43,7 +44,7 @@ export async function exploreProjectsAction(): Promise<ExploreProject[]> {
 /** A person's public, mentor-approved projects, for their public profile. */
 export async function publicProjectsAction(slug: string): Promise<ExploreProject[]> {
   if (isDemoMode) {
-    if (slug !== "aarav-sharma") return [];
+    if (slug !== "aarav-sharma" || !adminDemo.institution.public_profiles_allowed) return [];
     return demo.projects.filter((p) => p.created_by === DEMO_USER && p.visibility === "public" && p.status === "active");
   }
   const supabase = createClient();

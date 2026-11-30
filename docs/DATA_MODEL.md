@@ -20,15 +20,18 @@ Generated from a fresh database built with `supabase/production_schema_consolida
 | reviewer_id | uuid | yes |  |
 | reviewer_feedback | text | yes |  |
 | reviewed_at | timestamp with time zone | yes |  |
+| submitted_at | timestamp with time zone | yes |  |
+| first_submitted_at | timestamp with time zone | yes |  |
 
 Row security policies:
 - Students insert own achievements (INSERT)
 - Faculty and HOD view department achievements (SELECT)
+- Institution may close public achievements (SELECT)
 - Public verified achievements viewable by anyone (SELECT)
 - Users view own achievements (SELECT)
 - Students update own unverified achievements (UPDATE)
 
-Triggers: trg_audit_created, trg_guard_achievement_review, trg_notify, trg_notify_submitted, trg_rate_limit
+Triggers: trg_audit_created, trg_guard_achievement_review, trg_notify, trg_notify_submitted, trg_rate_limit, trg_stamp_submission
 
 ## audit_events
 
@@ -163,6 +166,7 @@ Row security policies:
 | is_demo | boolean | no | false |
 | created_at | timestamp with time zone | no | timezone('utc'::text, now()) |
 | allowed_email_domains | text[] | yes |  |
+| public_profiles_allowed | boolean | no | true |
 
 Row security policies:
 - Institutions manageable only by platform admin (ALL)
@@ -228,6 +232,7 @@ Row security policies:
 - Users can insert their own profile (INSERT)
 - Collaborators view each other (SELECT)
 - Department admins view department profiles (SELECT)
+- Institution may close public profiles (SELECT)
 - Institution profiles viewable by institution members (SELECT)
 - Mentors view mentee profiles (SELECT)
 - Public profiles viewable by anyone (SELECT)
@@ -339,6 +344,7 @@ Row security policies:
 - Active students can create projects (INSERT)
 - Creators view own projects (SELECT)
 - Department members view department projects (SELECT)
+- Institution may close public projects (SELECT)
 - Invitees view invited projects (SELECT)
 - Project team and mentor can always view project (SELECT)
 - Public projects viewable by anyone (SELECT)
@@ -449,6 +455,7 @@ Triggers: trg_limit_waitlist
 | `guard_project_stage_modification()` | caller |
 | `handle_new_user()` | definer |
 | `has_pending_invitation(p_user uuid, p_project uuid)` | definer |
+| `institution_allows_public(p_institution uuid)` | definer |
 | `is_active_in_institution(p_user uuid, p_institution uuid)` | definer |
 | `is_assigned_mentor(p_user_id uuid, p_project_id uuid)` | definer |
 | `is_department_admin(p_user_id uuid, p_dept_id uuid)` | definer |
@@ -464,6 +471,7 @@ Triggers: trg_limit_waitlist
 | `notify_achievement_submitted()` | definer |
 | `notify_event()` | definer |
 | `notify_feedback()` | definer |
+| `person_allows_public(p_user uuid)` | definer |
 | `project_institution(p_project uuid)` | definer |
 | `reassign_mentor(p_project_id uuid, p_mentor_id uuid)` | definer |
 | `remove_member(p_project_id uuid, p_user_id uuid)` | definer |
@@ -473,6 +481,7 @@ Triggers: trg_limit_waitlist
 | `set_member_role(p_membership_id uuid, p_role text)` | definer |
 | `shares_collaboration(p_a uuid, p_b uuid)` | definer |
 | `shares_institution(p_viewer uuid, p_subject uuid)` | definer |
+| `stamp_achievement_submission()` | caller |
 | `submit_stage_request(p_project_id uuid, p_from text, p_to text, p_progress text, p_notes text, p_file_name text, p_storage_path text, p_mime text, p_size bigint)` | definer |
 | `withdraw_achievement(p_achievement_id uuid)` | definer |
 | `withdraw_stage_request(p_request_id uuid)` | definer |

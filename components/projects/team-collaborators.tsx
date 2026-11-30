@@ -48,7 +48,8 @@ export function TeamCollaborators({
   const [invitations, setInvitations] = React.useState<CollaborationInvitation[]>([]);
   const [showInviteModal, setShowInviteModal] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState("");
-  const [searchResults, setSearchResults] = React.useState<Partial<Profile>[]>([]);
+  const [found, setSearchResults] = React.useState<Partial<Profile>[] | null>(null);
+  const searchResults = found ?? [];
   const [selectedStudent, setSelectedStudent] = React.useState<Partial<Profile> | null>(null);
   const [roleInput, setRoleInput] = React.useState("");
   const [messageInput, setMessageInput] = React.useState("");
@@ -300,7 +301,7 @@ export function TeamCollaborators({
                 </div>
 
                 <div className="space-y-1.5 max-h-48 overflow-y-auto">
-                  {searchResults.length === 0 && (
+                  {found?.length === 0 && (
                     <p className="py-3 text-center text-xs text-ink-2">No matching students.</p>
                   )}
                   {searchResults.map((student) => (

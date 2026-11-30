@@ -4,10 +4,10 @@
 |---|---|---|
 | Types | `npm run typecheck` | clean |
 | Lint | `npm run lint` | clean |
-| Unit | `npm test` | 163 passed |
+| Unit | `npm test` | 173 passed |
 | Build | `npm run build` | compiles |
-| Browser | `npm run test:e2e` | 115 passed |
-| Demo journeys (after build) | `npm run test:flows` | 32 passed |
+| Browser | `npm run test:e2e` | 118 passed |
+| Demo journeys (after build) | `npm run test:flows` | 36 passed |
 | Real backend (local Supabase) | `npm run test:live` | 19 passed |
 | Database scenarios (needs local PostgreSQL tools on PATH) | `npm run test:sql` | pass; also applies the consolidated schema to a fresh database |
 
@@ -39,6 +39,7 @@ It creates accounts and data each run; use only a throwaway database.
 `tests/live/confirm.spec.ts` covers sign-up with email confirmation: set `enable_confirmations` to true in the Supabase config, then run it alone with `LIVE_CONFIRM=1` and `LIVE_MAIL_URL` (1 passed on 27 Nov 2026).
 
 ## Not covered
+- Unit coverage of `lib/` is low for live-database paths (measured 30 Nov 2026); those rest on the live journeys and SQL scenarios.
 - Accessibility is checked for control names, image text, one main heading, unique IDs and keyboard-only completion of create → request → approve; axe (including contrast) runs on every page in both themes in their initial state, and on the open dialogs and inline forms; visible focus is checked on the first 60 Tab stops of each page and open forms are checked at 375px; no screen-reader pass.
 - No run against a hosted Supabase project; real email delivery is untested (confirmation was tested with the local mail catcher).
 - The SQL scenarios use a stub of Supabase auth and storage; the real-backend test covers the main journeys only.

@@ -52,7 +52,7 @@ export async function getAchievementQueueAction(): Promise<PendingAchievement[]>
     .in("department_id", roles.map((r) => r.department_id))
     .in("verification_status", ["submitted", "under_review"])
     .neq("user_id", user.id)
-    .order("created_at", { ascending: true });
+    .order("submitted_at", { ascending: true });
   if (error) {
     console.error("getAchievementQueue:", error.message);
     throw new Error("Could not load achievements.");

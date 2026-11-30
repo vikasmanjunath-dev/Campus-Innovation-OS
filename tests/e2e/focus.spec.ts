@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const PAGES = [
-  "/login", "/signup", "/forgot-password", "/u/aarav-sharma",
+  "/login", "/signup", "/forgot-password", "/privacy", "/u/aarav-sharma",
   ...["student", "student/projects", "student/projects/mock-project-aeromesh", "student/achievements", "student/collaborate",
     "student/explore", "student/settings", "notifications", "mentor", "mentor/queue", "mentor/projects", "mentor/history",
     "department", "department/pipeline", "department/achievements", "department/reports", "department/members",
