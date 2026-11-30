@@ -3,7 +3,7 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 37/40 · M4 0/4 · M5 1/3
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 38/41 · M4 0/4 · M5 1/3
 
 **Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024
 
@@ -72,6 +72,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-057 | M3 | unit tests that refused changes are not reported as success | test | P3 | 2 | ✅ | — | `lifecycle-live.test.ts` | R-004 |
 | T-058 | M3 | pilot metrics: overdue-undecided and two guardrail counts; survey, report timing and weekly note in PILOT_ONBOARDING §5 | data | P1 | 2 | ✅ | — | SQL scenario shows each new count catching a seeded case | KR3.1, KR3.3, KR4.1 |
 | T-059 | M3 | student next-steps card matching the complete-profile measure (`lib/profile/next-steps*`, `components/profiles/next-steps-card.tsx`) | feature | P2 | 3 | ✅ | — | unit test; live journey shows 0 of 4 then 1 of 4 | KR2.1, KR2.3 |
+| T-060 | M3 | review queues: longest waiting first, with days waiting and an overdue flag (`components/mentor/waiting-badge.tsx`) | ux | P2 | 2 | ✅ | — | unit test; walkthrough picks the new request from the end of the queue | KR3.1, KR3.2, R-009 |
 
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

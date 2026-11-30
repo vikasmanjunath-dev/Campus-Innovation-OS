@@ -57,3 +57,5 @@ Append-only: date, change, test result, commit.
 - 2026-11-30 14:42 | T-055 T-056 T-057 BG17; 170 unit, 118 e2e, 36 flows pass | commit 350ee83
 - 2026-11-30 16:58 | T-058; SQL scenarios pass (app suites not rerun: no app code changed) | commit 1de1799
 - 2026-11-30 18:15 | T-059 BG18; 173 unit, 118 e2e, 36 flows, 19 real-backend pass | commit c929838
+- 2026-11-30 18:41 | pushed ci/snapshot 562d218; CI run 46424368041 success (app, database) | main untouched
+- 2026-11-30 18:55 | T-060; 174 unit, 118 e2e, 36 flows pass; queue seen in browser (real backend not rerun) | commit ad0e78f

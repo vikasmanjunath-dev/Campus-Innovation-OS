@@ -50,10 +50,13 @@ export interface MentorReviewHistoryItem {
  */
 export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
   if (isDemoMode) {
-    return demo.requests.filter(isPending).map((r) => ({
-      ...r,
-      project_current_stage: demoProject(r.project_id)?.current_stage ?? r.from_stage,
-    }));
+    return demo.requests
+      .filter(isPending)
+      .sort((a, b) => a.created_at.localeCompare(b.created_at))
+      .map((r) => ({
+        ...r,
+        project_current_stage: demoProject(r.project_id)?.current_stage ?? r.from_stage,
+      }));
   }
 
   // Live mode never substitutes sample data: an empty queue means an empty queue
@@ -77,7 +80,8 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
       evidence_files(*)
     `)
     .in("status", ["submitted", "under_review"])
-    .order("created_at", { ascending: false });
+    // Longest waiting first, so old requests do not sink behind new ones.
+    .order("created_at", { ascending: true });
 
   if (error) {
     console.error("getMentorQueue:", error.message);

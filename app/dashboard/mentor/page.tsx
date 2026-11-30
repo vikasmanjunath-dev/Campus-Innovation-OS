@@ -19,7 +19,6 @@ import { StageBadge } from "@/components/ui/stage-badge";
 import { Project } from "@/types";
 import {
   ClipboardCheck,
-  Clock,
   CheckCircle2,
   FileText,
   ExternalLink,
@@ -30,6 +29,7 @@ import {
   History,
 } from "lucide-react";
 import { useLoad } from "@/lib/hooks";
+import { WaitingBadge } from "@/components/mentor/waiting-badge";
 
 export default function MentorDashboardPage() {
   const [queue, setQueue] = React.useState<ReviewQueueItem[]>([]);
@@ -165,10 +165,7 @@ export default function MentorDashboardPage() {
                       <span className="text-xs font-bold text-ink-2">→</span>
                       <StageBadge stage={item.to_stage} />
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-warning-ink bg-warning-soft px-2.5 py-0.5 rounded-full font-medium">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>Submitted for Review</span>
-                    </div>
+                    <WaitingBadge since={item.created_at} />
                   </div>
 
                   <CardTitle className="text-base font-bold text-ink mt-2">

@@ -6,6 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { Field, FormError } from "@/components/ui/field";
+import { WaitingBadge } from "@/components/mentor/waiting-badge";
 
 type Decision = "verified" | "changes_requested" | "rejected";
 
@@ -35,6 +36,9 @@ function Item({ item, onDone }: { item: PendingAchievement; onDone: (message: st
         <CardDescription>
           {item.student_name} · {item.achievement_type.replace("_", " ")} · {item.achieved_on}
         </CardDescription>
+        <div>
+          <WaitingBadge since={item.submitted_at} />
+        </div>
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm text-ink">{item.description}</p>

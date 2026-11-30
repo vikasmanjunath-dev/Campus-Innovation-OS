@@ -21,7 +21,7 @@ test("B2 B5 B8: create, request, approve, student sees result", async ({ page })
   await expect(page.getByText("Review In Progress")).toBeVisible();
 
   await page.goto("/dashboard/mentor/queue");
-  await page.getByRole("button", { name: /Open Review & Decide/ }).first().click(); // newest first
+  await page.getByRole("button", { name: /Open Review & Decide/ }).last().click(); // longest waiting first, so the new request is last
   await expect(dlg(page).getByRole("heading", { name: "Flow Test Rover" })).toBeVisible();
   await dlg(page).getByLabel(/Your feedback/).fill("Chassis evidence is convincing.");
   await dlg(page).getByRole("button", { name: "Approve" }).click();
