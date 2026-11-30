@@ -6,6 +6,9 @@
  KR2.2 stage requests                  |     2 | >=20
  KR2.3 complete profiles % of students |  50.0 | >=70
  KR3.1 median days to first decision   |   3.0 | <=7
+ KR3.1 undecided over 7 days at end    |     1 | 0
  KR3.2 submissions decided %           |  66.7 | >=90
  guardrail self-reviews                |     0 | 0
-(8 rows)
+ guardrail verified without approval   |     1 | 0
+ guardrail lost evidence files         |     1 | 0
+(11 rows)

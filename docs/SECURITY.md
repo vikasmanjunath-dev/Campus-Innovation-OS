@@ -47,7 +47,8 @@ Fixed in `20261128000014`: the four items in the changelog. Remaining by design 
 - Department admins can read every achievement in their department, including drafts, and all department profiles.
 - A mentor sees the profile of anyone who created a project they mentor.
 - Signed-in users can still call the permission helpers with other IDs (needed by row security).
-- Public profiles, verified public achievements and active public projects are visible to anyone.
+- Public profiles, verified public achievements and active public projects are visible to anyone, unless the institution turns public pages off (`20261129000023`; signed-out visitors only).
+- Evidence opens through signed links: 60 s when opened one at a time, 15 minutes for links prepared with the mentor lists. Anyone holding a link can open that file until it expires.
 
 ## Open risks
 - HSTS is sent with `includeSubDomains; preload`: confirm every subdomain of the real domain serves HTTPS before submitting it for preload. `X-XSS-Protection` is a legacy header with no effect in current browsers.

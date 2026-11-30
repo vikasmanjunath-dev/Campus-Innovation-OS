@@ -25,7 +25,7 @@ flowchart LR
     AU[Auth] ; DB[(Postgres + RLS)] ; ST[(Private bucket)]
   end
   B-->L ; B-->N ; B-->|signed-in upload|ST ; B-->AU
-  N-->|user session|DB ; N-->|signed URL 60s|ST
+  N-->|user session|DB ; N-->|signed URL 60s to 15 min|ST
 ```
 C4 L3 (inside Next.js)
 ```mermaid
@@ -44,7 +44,7 @@ Boundary rule: the browser can call every `"use server"` export; the database is
 | Vitest 5, Playwright, SQL scenarios | one layer per risk | Cypress |
 
 ## 4. Data
-23 tables, 32 migrations [F]. Columns and policies: DATA_MODEL.
+23 tables, 34 migrations [F]. Columns and policies: DATA_MODEL.
 ```mermaid
 erDiagram
   institutions ||--o{ departments : has
@@ -102,6 +102,7 @@ sequenceDiagram
 | N6 accessibility | WCAG 2.2 AA | automated basics and one keyboard journey |
 | N7 capacity | 200 concurrent users | no |
 | N8 upload | ≤10 MB per file | enforced [F] |
+| N10 compressed script per page | ≤270–560 kB by page; architecture ≤1050 kB | enforced by `budget.spec.ts`; today 221–473, architecture 893 [F] |
 | N9 cost, pilot | ₹0 on free tiers; ask before any spend | n/a |
 
 ## 8. Security and privacy
@@ -114,7 +115,7 @@ sequenceDiagram
 | DoS | sign-in, search, waitlist floods | database limits on submissions, search, waitlist | waitlist cap is global; sign-in relies on Supabase Auth (R-005) |
 | Elevation | role change | `set_member_role` only | — |
 
-CSP: framing, plugins, base, form targets enforced; scripts report-only. Uploads not virus scanned (R-008). Secrets: environment variables only; service key optional, server only.
+CSP: framing, plugins, base, form targets enforced; scripts report-only (R-012). Uploads not virus scanned (R-008). Secrets: environment variables only; service key optional, server only. Institution controls: sign-up domains, public pages (D-006).
 PII: name, email (`profiles`, auth) · work and achievements · evidence files (bucket) · waitlist email · audit actor IDs. Law: India DPDP Act [A-005]; consent text and retention required before real users.
 
 ## 9. AI
@@ -134,7 +135,7 @@ CI: types, lint, unit, build, browser, walkthrough, SQL, generated files. Rollou
 Today: host logs, CSP reports, one scrubbed JSON line per server error (`instrumentation.ts`); Next's raw error line remains. Needed: alert on error rate >2% over 5 min and on failed sign-ups; pilot metrics script (T-013).
 
 ## 12. Tests
-Unit (logic) · SQL scenarios (permissions, the security gate) · browser and walkthrough (journeys) · live (real backend). Gate: all exit 0. Missing: concurrent load, restore drill (T-021), screen reader. Counts: TESTING.
+Unit (logic) · SQL scenarios (permissions, the security gate) · browser and walkthrough (journeys) · live (real backend). Gate: all exit 0. Missing: concurrent load, hosted restore drill (T-021), screen reader. Counts: TESTING.
 
 ## 13. Layout and rules
 ARCHITECTURE §Parts; TRD §Rules for new work.
@@ -150,22 +151,25 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 | D-004 rate limits | **Supabase Auth limits + database limits for search and waitlist (4.2)** · external store (3.1) · in memory (2.5) | no new service; revisit on abuse |
 | D-005 review target | ≤7 days (PRD), 3 stretch (onboarding guide) | one number for kill criteria |
 
-`vercel.json` lists two regions; D-001 needs one (T-015). [R]
+| D-006 public pages | **institution switch, restrictive policy for signed-out readers (4.3)** · force-downgrade stored visibility (2.8) · no control (1.9) | nothing rewritten, reversible; signed-in access unchanged. Revisit if an institution wants it closed to members of other institutions too |
+| D-007 publishing for CI | **one snapshot commit on `ci/snapshot` (4.0)** · push full history (2.6) · stay local (2.2) | CI and off-machine copy without releasing history; `main` follows the owner's batch plan. Revisit when batches are done |
 
 ## Risks (probability × impact, 1–5)
 | ID | Risk | Score | Mitigation | Trigger |
 |---|---|---|---|---|
 | R-001 | hosted Supabase behaves unlike local | 3×5=15 | T-020 | first staging run |
-| R-002 | real data before retention rule | 3×5=15 | block launch on B01 | pilot invite |
+| R-002 | real data before the retention rule is agreed and shown | 3×5=15 | institution confirms D-002; notice in app (T-045) | pilot invite |
 | R-009 | mentors do not review | 4×4=16 | mentor test, queue, sponsor | >7 days median |
 | R-010 | one maintainer (bus factor 1) | 4×4=16 | docs, runbook, push work off one machine | any absence |
-| R-011 | work exists only locally; `main` holds batch 1 | 3×5=15 | B04 | disk loss |
+| R-011 | newest work only on one machine; `main` far behind | 2×5=10 | push `ci/snapshot` after each batch of work (D-007) | disk loss |
 | R-003 | impostor accounts | 3×3=9 | domain allow-list or approval | unknown sign-up |
 | R-004 | unreviewed permissions | 2×5=10 | second reviewer before launch | launch |
 | R-005 | abuse floods | 2×3=6 | D-004 (T-014) | error spike |
 | R-006 | bad migration | 2×5=10 | backup first, drill | schema change |
 | R-007 | orphan uploads | 2×2=4 | periodic sweep | storage growth |
 | R-008 | malicious upload | 2×4=8 | type and size limits, download only | report |
+| R-012 | injected script runs: script policy is report-only | 2×4=8 | enforce after reading real reports (T-046) | csp-report entries |
+| R-013 | outage or errors unnoticed | 3×3=9 | alerting on hosted logs (T-047) | first pilot week |
 
 **Pre-mortem (dead by 2027-06):** mentors ignore the queue (R-009); students submit once; HOD still asks for spreadsheets; no sponsor renewal; a privacy incident; the only developer leaves (R-010).
 
@@ -174,6 +178,7 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 |---|---|---|
 | A-001 | the problem is painful | 5 student, 2 mentor, 1 HOD interviews |
 | A-002 | no existing tool the college already uses | ask HOD |
+| A-007 | the institution accepts the adopted retention, no-email and cohort defaults | written confirmation by 2026-12-18 |
 | A-003 | cohort and dates in goals.md | sponsor confirms |
 | A-004 | mentors will review weekly | demo test (goals.md) |
 | A-005 | DPDP Act applies, adults only | institution legal contact |

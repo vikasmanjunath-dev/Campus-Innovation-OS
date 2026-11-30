@@ -128,7 +128,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
             </div>
             <ul id={`${uid}-list`} ref={listRef} role="listbox" aria-label="Results" className="max-h-[50svh] overflow-y-auto p-2">
               {results.length === 0 && (
-                <li role="presentation" className="px-4 py-10 text-center text-sm text-ink-2">
+                <li role="presentation" className="px-4 py-10 text-center text-sm text-ink">
                   No results for “{query}”.
                 </li>
               )}
@@ -160,7 +160,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
                 );
               })}
             </ul>
-            <div className="flex items-center gap-4 border-t border-hairline px-5 py-2.5 text-xs text-ink-2">
+            <div className="flex items-center gap-4 border-t border-hairline px-5 py-2.5 text-xs text-ink">
               <span>↑↓ navigate</span>
               <span>↵ open</span>
               <span className="ml-auto">⌘K / Ctrl+K</span>

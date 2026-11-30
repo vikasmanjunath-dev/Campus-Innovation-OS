@@ -24,4 +24,4 @@ Done = built and tested in demo mode and/or local SQL. Main journeys also pass o
 | NOTIF-04 | Not built | Needs an email provider |
 | ADMIN-01 | Partial | Add, rename and delete empty departments; rename the institution and set sign-up domains; no adding institutions |
 | ADMIN-02, 03 | Done | Approve, reject, change role |
-| ADMIN-04 | Partial | Per-stage evidence text; visibility policy not configurable |
+| ADMIN-04 | Done | Per-stage evidence text; institution can close public pages to signed-out visitors |

@@ -12,3 +12,24 @@ test("a platform admin sets the sign-up domain and sees mistakes", async ({ page
   await page.reload();
   await expect(domains).toHaveValue("college.edu");
 });
+
+test("closing public profiles hides them, and reopening restores them", async ({ page }) => {
+  const toggle = page.getByLabel("Signed-out visitors may see public profiles and work");
+  const save = async () => {
+    await page.getByRole("button", { name: "Update institution" }).click();
+    await expect(page.getByText("Institution saved.")).toBeVisible();
+  };
+  // Other journeys may have edited the sample profile, so compare with what it shows now.
+  await page.goto("/u/aarav-sharma");
+  const name = await page.getByRole("heading", { level: 1 }).innerText();
+  await page.goto("/dashboard/admin");
+  await toggle.uncheck();
+  await save();
+  await page.goto("/u/aarav-sharma");
+  await expect(page.getByRole("heading", { name })).toHaveCount(0);
+  await page.goto("/dashboard/admin");
+  await toggle.check();
+  await save();
+  await page.goto("/u/aarav-sharma");
+  await expect(page.getByRole("heading", { name })).toBeVisible();
+});

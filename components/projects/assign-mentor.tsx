@@ -9,7 +9,8 @@ import { attempt } from "@/lib/attempt";
 /** Lets the team pick a mentor while the project has none; later changes need a department admin. */
 export function AssignMentor({ projectId, departmentId, onAssigned }: { projectId: string; departmentId: string; onAssigned?: () => void }) {
   const router = useRouter();
-  const [mentors, setMentors] = React.useState<{ id: string; display_name: string }[]>([]);
+  const [loaded, setMentors] = React.useState<{ id: string; display_name: string }[] | null>(null);
+  const mentors = loaded ?? [];
   const [mentorId, setMentorId] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
@@ -43,7 +44,7 @@ export function AssignMentor({ projectId, departmentId, onAssigned }: { projectI
         ))}
       </select>
       <Button size="sm" disabled={!mentorId || busy} onClick={assign}>Assign</Button>
-      {mentors.length === 0 && <span className="text-ink-2">No approved mentors yet.</span>}
+      {loaded?.length === 0 && <span className="text-ink-2">No approved mentors yet.</span>}
       {error && <span role="alert" className="text-ink">{error}</span>}
     </div>
   );

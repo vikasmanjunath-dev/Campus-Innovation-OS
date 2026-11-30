@@ -135,6 +135,9 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
         supabase.from("achievements").select("id, user_id, title, achievement_type, description, achieved_on, verification_status").in("department_id", depts).order("id").range(from, to)
       ),
     ]);
+    // Paged reads need id order; screens show newest first, so recent work is on the first page.
+    rows.projects.sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+    rows.achievements.sort((a, b) => String(b.achieved_on).localeCompare(String(a.achieved_on)));
     const projectIds = rows.projects.map((p) => p.id);
     const achievementIds = rows.achievements.map((a) => a.id);
     const [members, requests, reviews, evidence] = await Promise.all([

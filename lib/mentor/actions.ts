@@ -123,7 +123,8 @@ export async function getMentorAssignedProjectsAction(): Promise<Project[]> {
   const projects = orThrow(await supabase
     .from("projects")
     .select("*")
-    .eq("mentor_id", mentorId));
+    .eq("mentor_id", mentorId)
+    .order("created_at", { ascending: false }));
 
   if (!projects) return [];
   return projects as Project[];

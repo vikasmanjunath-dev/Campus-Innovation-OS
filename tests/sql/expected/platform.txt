@@ -156,3 +156,13 @@ Deleted user|t|private
 P1 only a platform admin edits an institution, and the change is audited
 Renamed Institute
 1
+Q1 signed-out visitors see public rows until the institution closes them
+1|1
+0|0|0
+Q2 signed-in users are unaffected and settings are kept
+public
+public
+S1 hand-in times are set by the database and cannot be forged
+t|t
+t|t
+t

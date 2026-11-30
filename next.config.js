@@ -1,4 +1,5 @@
-// Report-only: violations are logged, nothing is blocked. Enforce after reviewing real traffic (docs/rfc/0002).
+// Report-only by default: violations are logged, nothing is blocked. Set CSP_ENFORCE=true (build and
+// run time) to enforce the whole policy after reviewing real traffic (docs/rfc/0002).
 const supabaseOrigin = (() => {
   try {
     return new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).origin;
@@ -21,11 +22,18 @@ const contentSecurityPolicy = [
   "report-uri /api/csp-report",
 ].join("; ");
 
+const cspHeaders =
+  process.env.CSP_ENFORCE === "true"
+    ? [{ key: "Content-Security-Policy", value: contentSecurityPolicy }]
+    : [
+        { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
+        // Enforced already: directives that cannot break the app's own scripts or styles.
+        { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
+      ];
+
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
-  { key: "Content-Security-Policy-Report-Only", value: contentSecurityPolicy },
-  // Enforced already: directives that cannot break the app's own scripts or styles.
-  { key: "Content-Security-Policy", value: "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
+  ...cspHeaders,
   {
     key: "X-DNS-Prefetch-Control",
     value: "on",

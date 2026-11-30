@@ -56,6 +56,7 @@ test.describe.serial("live journey", () => {
     const page = pages[student.email];
     await page.goto("/dashboard/student");
     await expect(page.getByRole("heading", { name: student.name })).toBeVisible();
+    await expect(page.getByText("0 of 4 done")).toBeVisible();
   });
 
   test("department sets what Prototype evidence means", async () => {
@@ -101,6 +102,9 @@ test.describe.serial("live journey", () => {
     await expect(s.getByText("Evidence checks out, good work.").first()).toBeVisible();
     await s.getByRole("button", { name: /Notifications/ }).click();
     await expect(s.getByRole("link", { name: /stage request verified/ })).toBeVisible();
+    // The submitted project counts as the student's first piece of work.
+    await s.goto("/dashboard/student");
+    await expect(s.getByText("1 of 4 done")).toBeVisible();
     expect(sql(`select sum(points) from public.project_points pp join public.projects p on p.id=pp.project_id where p.title='${project}'`)).not.toBe("");
   });
 
@@ -155,6 +159,19 @@ test.describe.serial("live journey", () => {
     const admin = pages[hod.email];
     await admin.goto("/dashboard/department/pipeline");
     await expect(admin.getByRole("cell", { name: project })).toBeVisible();
+
+    // Age one pending request so it counts as late for the department head.
+    sql(`insert into public.stage_requests(project_id,requested_by,from_stage,to_stage,student_notes,status,created_at)
+         select id, created_by, current_stage, 'launched', 'late', 'submitted', now() - interval '9 days' from public.projects where title='${project}'`);
+    await admin.goto("/dashboard/department");
+    await expect(admin.getByRole("listitem").filter({ hasText: project }).filter({ hasText: "9 days" })).toBeVisible();
+    sql(`delete from public.stage_requests where student_notes='late'`);
+    sql(`insert into public.achievements(user_id,institution_id,department_id,title,achievement_type,description,achieved_on,verification_status,submitted_at)
+         select created_by, institution_id, department_id, 'Late ${run}', 'hackathon', 'late', '2026-01-01', 'submitted', now() - interval '8 days' from public.projects where title='${project}'`);
+    await admin.reload();
+    await expect(admin.getByRole("listitem").filter({ hasText: `Achievement: Late ${run}` }).filter({ hasText: "8 days" })).toBeVisible();
+    sql(`delete from public.achievements where description='late' and title='Late ${run}'`);
+    await admin.goto("/dashboard/department/pipeline");
     await expect(admin.getByRole("cell", { name: student.name }).first()).toBeVisible();
     await admin.goto("/dashboard/department");
     await expect(admin.getByText("Department of Computer Science & Engineering").first()).toBeVisible();

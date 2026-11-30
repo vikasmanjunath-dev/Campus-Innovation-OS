@@ -23,13 +23,13 @@ For a platform administrator use `role = 'platform_admin'`. After that, approve 
 Sign up a student and a mentor → approve the mentor → create a project with that mentor → request a stage with a file → approve as mentor → check the student's notification, points and history → export the department CSV.
 
 ## Pilot metrics
-Weekly, with an owner connection (read-only, one department; `end` is exclusive):
+Weekly, with an owner connection (read-only, one department; `end` is exclusive, so for a mid-pilot note use tomorrow, or the overdue count is overstated):
 
 ```bash
 psql "$DATABASE_URL" -v dept=<department uuid> -v start=2027-01-11 -v end=2027-02-08 -v invited=25 -f scripts/pilot-metrics.sql
 ```
 
-The survey (KR3.3) and report timing (KR4.1) are collected by hand.
+The survey (KR3.3), report timing (KR4.1) and weekly note are in [PILOT_ONBOARDING.md](PILOT_ONBOARDING.md) §5.
 
 ## Limit sign-up to college email
 Set at `/dashboard/admin` (platform administrator) or with SQL. Empty means any address. Applies to new sign-ups only; users can still change their email later in Auth.
@@ -52,6 +52,15 @@ Then, by hand: remove the returned files in Storage → `evidence`; in Authentic
 
 ### Restore drill (28 Nov 2026, local)
 `pg_dump -Fc`, then `pg_restore` as `supabase_admin` into an empty database: no errors, row, policy, trigger and function counts matched, 1 s on seed-sized data. Restoring as `postgres` fails on Supabase's system objects. Evidence file contents are in Storage, not in this dump: back them up separately. Not yet done on a hosted project.
+
+## Health and alerts
+Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
+
+## Backup
+`DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. Evidence files need a separate Storage backup.
+
+## Enforcing the script policy
+`CSP_ENFORCE=true` at build and run time. All walkthroughs pass with it (30 Nov 2026).
 
 ## Problems
 | Symptom | Check |

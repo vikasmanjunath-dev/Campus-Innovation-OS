@@ -44,3 +44,16 @@ Append-only: date, change, test result, commit.
 - 2026-11-29 01:16 | T-041 BG13; 161 unit, 115 e2e, 31 flows, 19 real-backend pass (local stack moved to ports 553xx; another project holds the defaults) | commit 2875738
 - 2026-11-29 01:31 | pushed ci/snapshot d40ed55, CI run 46183480481 success
 - 2026-11-29 01:50 | T-042, BG14; 163 unit, 115 e2e, 32 flows, 19 real-backend, SQL pass | commit 90d8d4a
+- 2026-11-29 10:33 | pushed ci/snapshot a3033ed, CI run 46226850756 success
+- 2026-11-29 10:39 | T-043 BG15; 163 unit, 115 e2e, 32 flows pass | commit 5a966db
+- 2026-11-29 11:04 | T-044, BG16; 163 unit, 115 e2e, 33 flows, 19 real-backend, SQL pass; anon API check 34->0->34 | commit b49ddd2
+- 2026-11-29 11:06 | planning update; IDs, links, traceability checked | commit 96567c3
+- 2026-11-29 11:17 | T-045; 163 unit, 34 flows pass; e2e 117/118 under load 58, then 118/118 on rerun (the one failure was not identified) | commit 22a07bc
+- 2026-11-29 11:33 | T-048; 165 unit, 118 e2e, 34 flows, 19 real-backend pass | commit 443e4bf
+- 2026-11-29 12:31 | T-049; 165 unit, 118 e2e, 34 flows, 19 real-backend, SQL pass | commit 59f1725
+- 2026-11-30 14:24 | T-050 T-051 T-052; 167 unit, 118 e2e, 34 flows (also enforced CSP), 19 real-backend pass; health 503 in 5s seen; backup restore matches | commit 1fe8a7d
+- 2026-11-30 14:31 | T-053 T-054; 167 unit, 118 e2e, 35 flows (also enforced CSP) pass; audit 0 | commit c17e042
+- 2026-11-30 14:31 | STATUS done: M3 32/35 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer), T-046 (pilot traffic) | bugs open: 0 | next: owner inputs
+- 2026-11-30 14:42 | T-055 T-056 T-057 BG17; 170 unit, 118 e2e, 36 flows pass | commit 350ee83
+- 2026-11-30 16:58 | T-058; SQL scenarios pass (app suites not rerun: no app code changed) | commit 1de1799
+- 2026-11-30 18:15 | T-059 BG18; 173 unit, 118 e2e, 36 flows, 19 real-backend pass | commit c929838

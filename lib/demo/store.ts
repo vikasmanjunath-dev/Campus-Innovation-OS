@@ -276,7 +276,7 @@ function seed() {
     },
   ],
 } as Record<string, ProjectPoint[]>,
-    achievements: [] as (Partial<Achievement> & { evidenceFileName?: string; files?: { id?: string; name: string }[] })[],
+    achievements: [] as (Partial<Achievement> & { evidenceFileName?: string; submitted_at?: string; files?: { id?: string; name: string }[] })[],
     profile: null as ProfileEditInput | null,
   };
 }

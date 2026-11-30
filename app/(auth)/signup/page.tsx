@@ -166,6 +166,12 @@ export default function SignUpPage() {
             <Button type="submit" block loading={isLoading}>
               {isLoading ? "Creating account…" : "Create account"}
             </Button>
+            <p className="text-center text-sm text-ink-2">
+              Before you join, read the{" "}
+              <Link href="/privacy" target="_blank" className="inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4">
+                privacy notice (draft)
+              </Link>
+            </p>
           </form>
 
           <p className="mt-6 text-center text-sm text-ink-2">

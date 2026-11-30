@@ -3,9 +3,11 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 23/25 · M4 0/4 · M5 0/1
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 37/40 · M4 0/4 · M5 1/3
 
-**Next 5:** T-020 and T-021 hosted (needs your Supabase project), T-024 (needs a named sponsor)
+**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024
+
+**Blockers:** hosting accounts (Q3), sponsor (Q1), institution retention confirmation (Q2), second reviewer (T-027)
 
 ## Open tasks
 | ID | M | Task (files; check) | Type | Pri | Est h | Status | Deps | Acceptance | Traces |
@@ -48,22 +50,52 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
 | T-042 | M3 | institution settings for platform admins (ADMIN-01) | feature | P2 | 4 | ✅ | — | unit, SQL and walkthrough tests | R-003 |
 
+| T-043 | M3 | find more load-time races | ux | P3 | 1 | ✅ | BG14 | BG15 fixed; suites pass | N3 |
+| T-044 | M3 | ADMIN-04: institution visibility policy | feature | P1 | 6 | ✅ 
+| T-045 | M3 | show the draft privacy notice at sign-up and in settings (`app/privacy`); walkthrough test | privacy | P1 | 3 | ✅ | — | link reachable before account creation; page says draft | KR1.3, R-002 |
+| T-046 | M5 | enforce the script policy (`next.config.js`) after reviewing reports | security | P2 | 6 | 🟥 | T-020, pilot traffic | `csp.spec.ts` passes with enforcement | R-012 |
+| T-047 | M3 | alert on server error rate and failed sign-ups on the host | ops | P2 | 3 | 🟥 | T-020 | test alert received | R-013, N3 |
+
+| T-048 | M3 | list stage requests waiting over 7 days on Department Pulse | feature | P2 | 4 | ✅ | — | unit test; live journey shows an aged request | KR3.1, R-009 |
+
+| T-049 | M3 | record achievement hand-in times; list late ones | feature | P2 | 3 | ✅ | T-048 | SQL scenario (cannot be forged); live journey | KR3.1 |
+
+| T-050 | M3 | opt-in CSP enforcement switch | security | P2 | 2 | ✅ | — | 34 walkthroughs pass enforced | R-012 |
+| T-051 | M3 | `/api/health` with a time limit | ops | P2 | 2 | ✅ | — | 200 up, 503 in 5 s with the database API stopped | R-013, N3 |
+| T-052 | M3 | backup script with restore check | ops | P1 | 2 | ✅ | — | local restore matches; refuses a non-empty target | R-006, N4 |
+| T-053 | M5 | serve the architecture page's diagram library from the app, not a CDN | security | P3 | 2 | ✅ | — | page renders under CSP_ENFORCE | R-012 |
+
+| T-054 | M3 | one-page mentor review test (`docs/MENTOR_TEST.md`) | research | P1 | 1 | ✅ | — | protocol with pass rule; running it needs two mentors | A-004, R-009 |
+
+| T-055 | M3 | script size budget per page | perf | P2 | 2 | ✅ | — | `budget.spec.ts` | N10 |
+| T-056 | M3 | health check asks the database at most once per 5 s | security | P2 | 1 | ✅ | T-051 | unit test: three calls, one query | R-005 |
+| T-057 | M3 | unit tests that refused changes are not reported as success | test | P3 | 2 | ✅ | — | `lifecycle-live.test.ts` | R-004 |
+| T-058 | M3 | pilot metrics: overdue-undecided and two guardrail counts; survey, report timing and weekly note in PILOT_ONBOARDING §5 | data | P1 | 2 | ✅ | — | SQL scenario shows each new count catching a seeded case | KR3.1, KR3.3, KR4.1 |
+| T-059 | M3 | student next-steps card matching the complete-profile measure (`lib/profile/next-steps*`, `components/profiles/next-steps-card.tsx`) | feature | P2 | 3 | ✅ | — | unit test; live journey shows 0 of 4 then 1 of 4 | KR2.1, KR2.3 |
+
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
 |---|---|---|---|
 | Q1 | Which department and sponsor, starting when? | one CSE department, 25 students, from 2027-01-11 | T-024 |
-| Q2 (B01) | What is kept after a deletion request, and how long? | anonymise the person; keep verified decisions 3 years | T-022 |
+| Q2 (B01) | Confirm: anonymise the person, keep verified decisions 3 years? (built on this default) | yes | T-024 |
 | Q3 (B03) | Which Supabase project and host? | free-tier Supabase Mumbai + Vercel, created by you | T-020 |
-| Q4 (B04) | How should code reach GitHub for CI? | keep your batch plan; nothing is pushed until you say so (recommended: let me push `dev/build-loop` as its own branch) | T-019 |
 | Q5 (B02) | Email provider? | none for the pilot (D-003) | parked |
 
 ## Decision log
-D-001…D-005: blueprint §14.
+D-001…D-007: blueprint §14.
 
 ## Risk log
-Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010, R-011. Accepted for the pilot: R-008 (type and size limits only).
+Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010. Lowered: R-011 (10). New: R-012, R-013. Accepted for the pilot: R-008.
 
 ## Changelog
+- 2026-11-30: loop pass: T-055 to T-057 done; BG17 fixed. N10 added.
+- 2026-11-30: T-053, T-054 done. Remaining open tasks all need the owner or another person.
+- 2026-11-30: T-050 to T-052 done (preparation for T-046, T-047, T-021); T-053 opened.
+- 2026-11-29: T-048 added and done (owner asked for further features; chosen for R-009). Achievements added by T-049.
+- 2026-11-29: T-045 done; wording stays a draft until approved.
+- 2026-11-29: plan review. KR1.2 met; D-006, D-007 recorded; T-045 to T-047 added (privacy notice not shown in app, script policy unenforced, no alerting); critical path now waits on people.
+- 2026-11-29: Q6 answered yes; T-044 done; BG16 fixed.
+- 2026-11-29: T-043 done (BG15); T-044 opened, blocked on Q6.
 - 2026-11-29: T-042 done; BG14 fixed.
 - 2026-11-29: T-041 done; BG13 fixed.
 - 2026-11-29: T-040 done; BG12 fixed.
@@ -93,8 +125,8 @@ Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010, 
 | T07 | Rerun landing page test suite | P2 | VERIFIED | rerun: 12 passed | 2026-11-28 |
 | T08 | Enforce the safe subset of the content policy | P2 | VERIFIED | framing, plugins, base, form targets | 2026-11-28 |
 | T09 | Mentor history, queue and hub past 1000 rows | P3 | VERIFIED | | 2026-11-28 |
-| B01 | Carry out account deletion | P1 | BLOCKED | Which records must be kept, and for how long? | 2026-11-28 |
-| B02 | Email notifications | P2 | BLOCKED | Which email provider, and its credentials? | 2026-11-28 |
+| B01 | Carry out account deletion | P1 | DONE | Procedure built (T-022); institution to confirm retention (Q2). | 2026-11-29 |
+| B02 | Email notifications | P2 | BLOCKED | Parked for the pilot (D-003). | 2026-11-29 |
 | B03 | Test on hosted Supabase and deploy | P1 | BLOCKED | Which Supabase project and host? | 2026-11-28 |
 | B04 | Run CI on GitHub | P1 | VERIFIED | CI green on GitHub (branch ci/snapshot). | 2026-11-28 |
 | B05 | Upgrade Next.js and Zod (major versions) | P1 | VERIFIED | Approved 2026-11-28. Next 16, React 19, Zod 4, ESLint 9; production audit shows 0 vulnerabilities. | 2026-11-28 |

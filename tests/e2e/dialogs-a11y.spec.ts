@@ -39,6 +39,18 @@ for (const scheme of ["light", "dark"] as const) {
       const inline = INLINE.includes(name);
       if (!inline) await expect(page.getByRole("dialog")).toBeVisible();
       await page.waitForTimeout(500);
+      // Contrast is only meaningful once the open animation has finished.
+      if (!inline) {
+        await expect
+          .poll(() =>
+            page.getByRole("dialog").evaluate((el) => {
+              let opacity = 1;
+              for (let n: Element | null = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
+              return opacity;
+            })
+          )
+          .toBe(1);
+      }
       let axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
       if (!inline) axe = axe.include('[role="dialog"]');
       const res = await axe.analyze();
