@@ -53,7 +53,7 @@ test("create a project, request a stage and approve it with the keyboard only", 
   await expect(page.getByText("Review In Progress")).toBeVisible();
 
   await page.goto("/dashboard/mentor/queue");
-  await press(page, page.getByRole("button", { name: /Open Review & Decide/ }).first()); // newest first
+  await press(page, page.getByRole("button", { name: /Open Review & Decide/ }).last()); // longest waiting first, so the new request is last
   await expect(d.getByRole("heading", { name: "Keyboard Rover" })).toBeVisible();
   await type(page, d.getByLabel(/Your feedback/), "Chassis evidence is convincing.");
   await press(page, d.getByRole("button", { name: "Approve" }), "Space");

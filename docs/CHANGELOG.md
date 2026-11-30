@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0-rc] - 2026-11-27
 
 ### Added
+- Review queues show how long each submission has waited and flag those past 7 days.
 - Students see which profile steps are left (bio, programme and year, skills, first project or evidence).
 - Pilot metrics report submissions left undecided over 7 days, records verified without an approval, and missing evidence files.
 - Survey questions, report-timing method and weekly note template for the pilot.
@@ -15,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Command palette footer and empty-result text meet contrast over the translucent panel.
 - The architecture page draws its diagrams with a bundled library instead of a public CDN, and both views now render.
-- Department and mentor lists show the newest work first.
+- Department and mentor lists show the newest work first; review queues show the longest waiting first.
 - Mentor picker and student search no longer say "none" while loading.
 - The publish-opportunity button waits for your projects to load.
 - More failed loads now show a loading error instead of looking empty.

@@ -14,13 +14,13 @@ import { Badge } from "@/components/ui/badge";
 import { StageBadge } from "@/components/ui/stage-badge";
 import {
   ClipboardCheck,
-  Clock,
   CheckCircle2,
   FileText,
   ArrowLeft,
   Search,
 } from "lucide-react";
 import { useLoad } from "@/lib/hooks";
+import { WaitingBadge } from "@/components/mentor/waiting-badge";
 import { useShowMore } from "@/components/ui/show-more";
 
 export default function MentorQueuePage() {
@@ -160,10 +160,7 @@ export default function MentorQueuePage() {
                     <span className="text-xs font-bold text-ink-2">→</span>
                     <StageBadge stage={item.to_stage} />
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning-ink bg-warning-soft px-2.5 py-0.5 rounded-full border border-warning-line">
-                    <Clock className="h-3 w-3" />
-                    <span>Awaiting Decision</span>
-                  </span>
+                  <WaitingBadge since={item.created_at} />
                 </div>
 
                 <CardTitle className="text-base font-bold text-ink mt-2">

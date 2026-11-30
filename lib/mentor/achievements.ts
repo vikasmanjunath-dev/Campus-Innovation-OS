@@ -13,6 +13,7 @@ export interface PendingAchievement {
   achievement_type: string;
   achieved_on: string;
   student_name: string;
+  submitted_at?: string | null;
   files: { name: string; url: string | null }[];
 }
 
@@ -28,6 +29,7 @@ export async function getAchievementQueueAction(): Promise<PendingAchievement[]>
         achievement_type: a.achievement_type!,
         achieved_on: a.achieved_on!,
         student_name: "Aarav Sharma",
+        submitted_at: a.submitted_at ?? a.created_at,
         files: (a.files ?? []).map((f) => ({ name: f.name, url: null })),
       }));
   }
@@ -66,6 +68,7 @@ export async function getAchievementQueueAction(): Promise<PendingAchievement[]>
       achievement_type: a.achievement_type,
       achieved_on: a.achieved_on,
       student_name: a.student?.display_name ?? "Student",
+      submitted_at: a.submitted_at,
       files: await Promise.all(
         (a.evidence_files ?? []).map(async (f: any) => ({
           name: f.file_name,
