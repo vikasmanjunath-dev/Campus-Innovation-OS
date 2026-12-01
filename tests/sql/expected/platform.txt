@@ -149,6 +149,7 @@ ERROR:  permission denied for function anonymise_user
 N2 identity goes, verified decisions stay
 1
 seeded/unchecked.pdf
+t|t|t
 Deleted user|t|private
 1|t
 0
@@ -166,3 +167,7 @@ S1 hand-in times are set by the database and cannot be forged
 t|t
 t|t
 t
+Z9 a decision is readable by the owner and the department admin, not by other students
+1
+1
+0

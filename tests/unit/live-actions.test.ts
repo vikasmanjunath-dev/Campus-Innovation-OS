@@ -90,6 +90,15 @@ describe("live mode", () => {
     expect((await getDemoStateAction()).profile?.displayName).toBe("Real Person");
   });
 
+  it("includes what others wrote about the user's work", async () => {
+    db.replies.stage_requests = { data: [{ id: "req-1" }] };
+    db.replies.reviews = { data: [{ id: "rev-1", feedback: "Add a test plan." }] };
+    const result = await exportMyDataAction();
+    const data = JSON.parse("json" in result ? result.json : "{}");
+    expect(data.reviews_received).toHaveLength(1);
+    expect(db.calls).toContainEqual(["reviews", "in", "target_id", ["req-1"]]);
+    expect(db.calls).toContainEqual(["project_feedback", "eq", "author_id", db.user!.id]);
+  });
   it("does not hand out a partial data export", async () => {
     db.replies.achievements = { error: { message: "timeout" } };
     expect(await exportMyDataAction()).toEqual({ error: "Could not read achievements. Try again." });

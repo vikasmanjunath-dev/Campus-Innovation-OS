@@ -434,24 +434,37 @@ export async function exportMyDataAction(): Promise<{ filename: string; json: st
   if (!user) return { error: "Please sign in again." };
 
   // Each query is limited to the user's own rows; row security applies as well.
-  const sources: [string, string, string][] = [
-    ["profiles", "id", "*"],
-    ["memberships", "user_id", "*"],
-    ["projects", "created_by", "*"],
-    ["project_members", "user_id", "*"],
-    ["project_points", "user_id", "*"],
-    ["stage_requests", "requested_by", "*"],
-    ["achievements", "user_id", "*"],
-    ["evidence_files", "owner_user_id", "*"],
-    ["collaboration_invitations", "invitee_id", "*"],
-    ["collaboration_applications", "applicant_id", "*"],
-    ["collaboration_opportunities", "owner_id", "*"],
-    ["notifications", "user_id", "*"],
+  const sources: [key: string, table: string, column: string][] = [
+    ["profiles", "profiles", "id"],
+    ["memberships", "memberships", "user_id"],
+    ["projects", "projects", "created_by"],
+    ["project_members", "project_members", "user_id"],
+    ["project_points", "project_points", "user_id"],
+    ["stage_requests", "stage_requests", "requested_by"],
+    ["achievements", "achievements", "user_id"],
+    ["evidence_files", "evidence_files", "owner_user_id"],
+    ["collaboration_invitations", "collaboration_invitations", "invitee_id"],
+    ["invitations_sent", "collaboration_invitations", "inviter_id"],
+    ["collaboration_applications", "collaboration_applications", "applicant_id"],
+    ["collaboration_opportunities", "collaboration_opportunities", "owner_id"],
+    ["notifications", "notifications", "user_id"],
+    ["deletion_requests", "deletion_requests", "user_id"],
+    ["reviews_written", "reviews", "reviewer_id"],
+    ["feedback_written", "project_feedback", "author_id"],
   ];
-  const results = await Promise.all(sources.map(([table, column, fields]) => supabase.from(table).select(fields).eq(column, user.id)));
+  const results = await Promise.all(sources.map(([, table, column]) => supabase.from(table).select("*").eq(column, user.id)));
   const failed = results.findIndex((r) => r.error);
   // An incomplete export must not pass as complete.
-  if (failed >= 0) return { error: `Could not read ${sources[failed][0]}. Try again.` };
-  const data = { exportedAt: new Date().toISOString(), email: user.email, ...Object.fromEntries(sources.map(([table], i) => [table, results[i].data])) };
+  if (failed >= 0) return { error: `Could not read ${sources[failed][1]}. Try again.` };
+  const own: Record<string, { id: string }[]> = Object.fromEntries(sources.map(([key], i) => [key, results[i].data ?? []]));
+
+  // What others wrote about the user's work is their data too.
+  const ids = (key: string) => own[key].map((row) => row.id);
+  const [received, comments] = await Promise.all([
+    supabase.from("reviews").select("*").in("target_id", [...ids("stage_requests"), ...ids("achievements")]),
+    supabase.from("project_feedback").select("*").in("project_id", ids("projects")),
+  ]);
+  if (received.error || comments.error) return { error: `Could not read ${received.error ? "reviews" : "project_feedback"}. Try again.` };
+  const data = { exportedAt: new Date().toISOString(), email: user.email, ...own, reviews_received: received.data, feedback_received: comments.data };
   return { filename, json: JSON.stringify(data, null, 2) };
 }

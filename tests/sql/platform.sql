@@ -304,6 +304,7 @@ INSERT INTO evidence_files(owner_user_id,achievement_id,file_name,storage_path,m
 VALUES(:'stu','aaaaaaaa-aaaa-aaaa-aaaa-bbbbbbbbbbbb','u.pdf','seeded/unchecked.pdf','application/pdf',10);
 SELECT count(*) AS verified_before FROM achievements WHERE user_id=:'stu' AND verification_status='verified';
 SELECT * FROM anonymise_user(:'stu');
+SELECT email LIKE 'deleted-%@deleted.invalid' AS email_gone, raw_user_meta_data = '{}'::jsonb AS name_gone, banned_until > now() AS blocked FROM auth.users WHERE id=:'stu';
 SELECT display_name, bio IS NULL, visibility FROM profiles WHERE id=:'stu';
 SELECT count(*) AS verified_after, bool_and(visibility='private') FROM achievements WHERE user_id=:'stu';
 SELECT count(*) AS active_memberships FROM memberships WHERE user_id=:'stu' AND status='active';
@@ -337,10 +338,27 @@ UPDATE institutions SET public_profiles_allowed=true WHERE id=:'inst';
 UPDATE memberships SET status='active' WHERE user_id=:'two';
 SET ROLE authenticated; SET test.uid = :'two';
 INSERT INTO achievements(id,user_id,institution_id,department_id,title,achievement_type,description,achieved_on,verification_status,submitted_at,first_submitted_at)
-VALUES('aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc',:'two',:'inst',:'dept','Draft first','hackathon','d','2026-01-01','draft','2000-01-01','2000-01-01');
-SELECT submitted_at IS NULL, first_submitted_at IS NULL FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
-UPDATE achievements SET verification_status='submitted', submitted_at='2000-01-01' WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
-SELECT submitted_at > now() - interval '1 minute', first_submitted_at = submitted_at FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
-UPDATE achievements SET submitted_at='2000-01-01' WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
-SELECT submitted_at > now() - interval '1 minute' AS still_recent FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-cccccccccccc';
+VALUES('aaaaaaaa-aaaa-aaaa-aaaa-ffffffffffff',:'two',:'inst',:'dept','Draft first','hackathon','d','2026-01-01','draft','2000-01-01','2000-01-01');
+SELECT submitted_at IS NULL, first_submitted_at IS NULL FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-ffffffffffff';
+UPDATE achievements SET verification_status='submitted', submitted_at='2000-01-01' WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-ffffffffffff';
+SELECT submitted_at > now() - interval '1 minute', first_submitted_at = submitted_at FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-ffffffffffff';
+UPDATE achievements SET submitted_at='2000-01-01' WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-ffffffffffff';
+SELECT submitted_at > now() - interval '1 minute' AS still_recent FROM achievements WHERE id='aaaaaaaa-aaaa-aaaa-aaaa-ffffffffffff';
+RESET ROLE; SET test.uid = '';
+\echo Z9 a decision is readable by the owner and the department admin, not by other students
+BEGIN;
+SELECT gen_random_uuid() AS z9 \gset
+UPDATE memberships SET role='department_admin', status='active', department_id=:'dept' WHERE user_id=:'hod';
+INSERT INTO achievements(id,user_id,institution_id,department_id,title,achievement_type,description,achieved_on,verification_status)
+VALUES(:'z9',:'two',:'inst',:'dept','Read me','hackathon','d','2026-01-01','verified');
+INSERT INTO reviews(reviewer_id,target_type,target_id,decision,feedback)
+VALUES(:'men','achievement',:'z9','approved','Checked the certificate.');
+SET ROLE authenticated;
+SET test.uid = :'two';
+SELECT count(*) AS owner_sees FROM reviews WHERE target_id=:'z9';
+SET test.uid = :'hod';
+SELECT count(*) AS department_admin_sees FROM reviews WHERE target_id=:'z9';
+SET test.uid = :'stu';
+SELECT count(*) AS other_student_sees FROM reviews WHERE target_id=:'z9';
+ROLLBACK;
 RESET ROLE; SET test.uid = '';

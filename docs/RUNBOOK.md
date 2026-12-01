@@ -48,7 +48,7 @@ They appear on `/dashboard/department/members`. Irreversible: back up first, con
 select * from public.anonymise_user('<user id>');
 ```
 
-Then, by hand: remove the returned files in Storage → `evidence`; in Authentication, change the user's email to a placeholder and ban the account (do not delete it: project history refers to it). Verified records stay private for 3 years (assumed; see [PRIVACY.md](PRIVACY.md)). Names typed into free text (project descriptions, feedback) are not rewritten.
+The function also replaces the sign-in email, clears the stored name, ends sessions and blocks the account (do not delete it: project history refers to it). Then, by hand: remove the returned files in Storage → `evidence`, and run the evidence backup with `--prune`. Verified records stay private for 3 years (assumed; see [PRIVACY.md](PRIVACY.md)). Names typed into free text (project descriptions, feedback) are not rewritten.
 
 ### Restore drill (28 Nov 2026, local)
 `pg_dump -Fc`, then `pg_restore` as `supabase_admin` into an empty database: no errors, row, policy, trigger and function counts matched, 1 s on seed-sized data. Restoring as `postgres` fails on Supabase's system objects. Evidence file contents are in Storage, not in this dump: see Evidence files below. Not yet done on a hosted project.

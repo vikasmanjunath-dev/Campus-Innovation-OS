@@ -70,3 +70,7 @@ Append-only: date, change, test result, commit.
 - 2026-11-30 22:50 | T-065, T-066; 179 unit, 36 flows, real backend 19 pass (2 skipped); e2e 116/118 once at load 55, then 118/118 three times (BG20) | commit b680ece
 - 2026-11-30 22:56 | T-067; 180 unit, 118 e2e, 36 flows pass | commit e45ef4a
 - 2026-11-30 22:56 | combined backup drilled locally (156 files; pg_dump 17 taken from the db container, local 16 is too old) | commit 3aead48
+- 2026-11-30 23:30 | pushed ci/snapshot b73c6ae (through T-067); CI run 46477822149: app and database success
+- 2026-12-01 08:14 | T-068; SQL, 180 unit, 118 e2e, 36 flows, real backend 19 pass (2 skipped); local deletion drill passed | commit 6c83ad8
+- 2026-12-01 08:24 | T-069, T-070; SQL, 181 unit, 118 e2e, 36 flows, real backend 19 pass (2 skipped); department admin now reads 106/106 reviews locally | commit c0c75c1
+- 2026-12-01 08:24 | STATUS done: T-064..T-070 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer) | bugs open: BG20 | next: push ci/snapshot; owner runs mentor test
