@@ -24,3 +24,6 @@ Earlier fixed bugs are listed in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 | BG19 | Go offline, then add or rename a department, reassign a mentor, save a stage requirement or answer an invitation | handlers awaited the action with no failure path | `attempt()` wrapper | tests/unit/write-failure.test.tsx (add department only) | VERIFIED |
 | BG20 | 2 of 118 browser tests failed once at load average 55; names not captured; 3 reruns all passed | unknown, load timeouts suspected | none | none | OPEN |
 | BG21 | A data read fails on mentor, collaborate or project pages: spinner never ends | loaders had no failure path | `useLoad` rethrows to the error screen | tests/unit/hooks.test.tsx | VERIFIED |
+| BG22 | Run `anonymise_user`: name and email remain in the sign-in tables | function covered only public tables; runbook's manual step missed the stored name | migration 20261201000025 | tests/sql/platform.sql N2 | VERIFIED |
+| BG23 | As department admin, the report's review figures and verification dates are empty on a real backend | read policy allowed only the reviewer and platform admin | migration 20261201000026 | tests/sql/platform.sql Z9 | VERIFIED |
+| BG24 | Download my data: mentor decisions and project comments are missing | export queried only rows the user owns | extra queries in `exportMyDataAction` | tests/unit/live-actions.test.ts | VERIFIED |

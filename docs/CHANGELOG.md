@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - `scripts/backup.sh` also copies evidence files when the service key is set, and warns when it cannot.
 - `scripts/backup-evidence.mjs` copies evidence files out of Storage, restores lost ones and can prune copies of deleted files.
+- Fixed: department reports counted no review decisions, and people could not read decisions about their own work (`20261201000026`).
+- Fixed: the personal data export now includes decisions and comments about the user's work.
+- Fixed: account deletion left the name and email on the sign-in record and relied on a manual ban (`20261201000025`).
 - Fixed: a page whose data fails to load now shows the error screen instead of loading forever.
 - Fixed: department, mentor-reassignment and collaboration saves now say when the server cannot be reached.
 - `DEMO_MENTOR_TEST=true` loads five sample requests for the mentor review test; sample submission dates are now relative to today.

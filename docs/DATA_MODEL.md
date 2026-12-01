@@ -431,6 +431,7 @@ Triggers: trg_limit_waitlist
 |---|---|
 | `activate_on_advance()` | caller |
 | `anonymise_user(p_user_id uuid)` | definer |
+| `can_read_review(p_type text, p_target uuid)` | definer |
 | `audit_created()` | definer |
 | `audit_deletion_request()` | definer |
 | `audit_institution_update()` | definer |

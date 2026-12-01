@@ -44,7 +44,7 @@ Boundary rule: the browser can call every `"use server"` export; the database is
 | Vitest 5, Playwright, SQL scenarios | one layer per risk | Cypress |
 
 ## 4. Data
-23 tables, 34 migrations [F]. Columns and policies: DATA_MODEL.
+23 tables, 36 migrations [F]. Columns and policies: DATA_MODEL.
 ```mermaid
 erDiagram
   institutions ||--o{ departments : has

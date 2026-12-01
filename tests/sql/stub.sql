@@ -1,6 +1,6 @@
 CREATE ROLE anon; CREATE ROLE authenticated;
 CREATE SCHEMA auth; CREATE SCHEMA storage;
-CREATE TABLE auth.users(id uuid primary key, raw_user_meta_data jsonb, email text);
+CREATE TABLE auth.users(id uuid primary key, raw_user_meta_data jsonb, email text, banned_until timestamptz);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT NULLIF(current_setting('test.uid', true),'')::uuid $$;
 CREATE TABLE storage.buckets(id text primary key, name text, public bool, file_size_limit bigint, allowed_mime_types text[]);
 CREATE TABLE storage.objects(id serial, bucket_id text, name text);

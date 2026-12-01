@@ -2547,3 +2547,72 @@ $$;
 DROP TRIGGER IF EXISTS trg_stamp_submission ON public.achievements;
 CREATE TRIGGER trg_stamp_submission BEFORE INSERT OR UPDATE ON public.achievements
   FOR EACH ROW EXECUTE FUNCTION public.stamp_achievement_submission();
+
+-- ===== 20261201000025_anonymise_sign_in_record.sql =====
+-- Deletion also removes the name and email held by sign-in, and blocks the account.
+CREATE OR REPLACE FUNCTION public.anonymise_user(p_user_id UUID)
+RETURNS SETOF TEXT LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_email TEXT;
+BEGIN
+  PERFORM 1 FROM public.deletion_requests WHERE user_id = p_user_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'This user has no deletion request'; END IF;
+  SELECT email INTO v_email FROM auth.users WHERE id = p_user_id;
+
+  RETURN QUERY
+    DELETE FROM public.evidence_files e
+    WHERE e.owner_user_id = p_user_id AND e.achievement_id IN (
+      SELECT id FROM public.achievements WHERE user_id = p_user_id AND verification_status <> 'verified')
+    RETURNING e.storage_path;
+  DELETE FROM public.achievements WHERE user_id = p_user_id AND verification_status <> 'verified';
+  UPDATE public.achievements SET visibility = 'private' WHERE user_id = p_user_id;
+
+  UPDATE public.profiles SET display_name = 'Deleted user', slug = 'deleted-' || left(replace(p_user_id::text, '-', ''), 22),
+    bio = NULL, programme = NULL, study_year = NULL, skills = '{}', interests = '{}', github_url = NULL,
+    linkedin_url = NULL, website_url = NULL, avatar_url = NULL, visibility = 'private'
+  WHERE id = p_user_id;
+  UPDATE public.memberships SET status = 'rejected' WHERE user_id = p_user_id;
+  UPDATE public.project_members SET contribution_summary = NULL WHERE user_id = p_user_id;
+  UPDATE public.collaboration_opportunities SET status = 'closed' WHERE owner_id = p_user_id;
+  DELETE FROM public.collaboration_applications WHERE applicant_id = p_user_id;
+  DELETE FROM public.collaboration_invitations WHERE invitee_id = p_user_id OR inviter_id = p_user_id;
+  DELETE FROM public.notifications WHERE user_id = p_user_id;
+  DELETE FROM public.waitlist_signups WHERE lower(email) = lower(v_email);
+  -- The sign-in record holds the name and email too. Keep the row (history refers to it), unusable.
+  UPDATE auth.users SET email = 'deleted-' || p_user_id::text || '@deleted.invalid',
+    raw_user_meta_data = '{}'::jsonb, banned_until = '9999-12-31' WHERE id = p_user_id;
+  IF to_regclass('auth.identities') IS NOT NULL THEN
+    DELETE FROM auth.identities WHERE user_id = p_user_id;
+  END IF;
+  IF to_regclass('auth.sessions') IS NOT NULL THEN
+    DELETE FROM auth.sessions WHERE user_id = p_user_id;
+  END IF;
+  DELETE FROM public.deletion_requests WHERE user_id = p_user_id;
+  INSERT INTO public.audit_events (actor_user_id, action, target_type, target_id)
+  VALUES (NULL, 'USER_ANONYMISED', 'profile', p_user_id);
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.anonymise_user(UUID) FROM PUBLIC, anon, authenticated;
+
+-- ===== 20261201000026_review_readers.sql =====
+-- Review rows were readable only by their author and platform admins, so department reports
+-- counted none and people could not read decisions about their own work.
+CREATE OR REPLACE FUNCTION public.can_read_review(p_type TEXT, p_target UUID)
+RETURNS BOOLEAN LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public AS $$
+  SELECT EXISTS (
+    SELECT 1 FROM (
+      SELECT s.requested_by AS owner_id, p.department_id FROM public.stage_requests s
+        JOIN public.projects p ON p.id = s.project_id WHERE p_type = 'stage_request' AND s.id = p_target
+      UNION ALL
+      SELECT a.user_id, a.department_id FROM public.achievements a WHERE p_type = 'achievement' AND a.id = p_target
+    ) t
+    WHERE t.owner_id = auth.uid() OR EXISTS (
+      SELECT 1 FROM public.memberships m WHERE m.user_id = auth.uid() AND m.department_id = t.department_id
+        AND m.role = 'department_admin' AND m.status = 'active')
+  );
+$$;
+REVOKE EXECUTE ON FUNCTION public.can_read_review(TEXT, UUID) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.can_read_review(TEXT, UUID) TO authenticated;
+
+DROP POLICY IF EXISTS "Owners and department admins read reviews" ON public.reviews;
+CREATE POLICY "Owners and department admins read reviews" ON public.reviews FOR SELECT TO authenticated
+  USING (public.can_read_review(target_type, target_id));

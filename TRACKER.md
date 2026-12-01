@@ -3,7 +3,7 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 45/48 · M4 0/4 · M5 1/3
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 48/51 · M4 0/4 · M5 1/3
 
 **Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024
 
@@ -80,6 +80,9 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-065 | M3 | backup copies of deleted files can be removed (`--prune`) | security | P2 | 1 | ✅ | T-064 | unit test; local drill removed one copy with no record | R-002 |
 | T-066 | M3 | six save actions say so when the server cannot be reached | bug | P1 | 1 | ✅ | — | `write-failure.test.tsx` | BG19 |
 | T-067 | M3 | failed page loads show the error screen (`lib/hooks.ts`) | bug | P1 | 1 | ✅ | — | `hooks.test.tsx` | BG21 |
+| T-068 | M3 | account deletion clears the sign-in record and blocks the account | security | P0 | 1 | ✅ | — | SQL scenario; local drill: sign-in and refresh fail, no identity or session left | R-002, KR1.3, BG22 |
+| T-069 | M3 | data export includes decisions and comments about and by the user | security | P1 | 1 | ✅ | T-070 | `live-actions.test.ts` | R-002, BG24 |
+| T-070 | M3 | owners and department admins can read review decisions | bug | P0 | 1 | ✅ | — | SQL scenario fails without the policy; local backend: department admin sees 106 of 106 | BG23, KR4.1 |
 
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
