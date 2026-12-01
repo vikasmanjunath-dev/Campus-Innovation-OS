@@ -129,7 +129,7 @@ None. Verification is human (non-goal).
 | staging (hosted) | synthetic | missing (B03) |
 | production | real | missing |
 
-CI: types, lint, unit, build, browser, walkthrough, SQL, generated files. Rollout: staging → pilot cohort. Rollback: redeploy previous build; schema via backup restore. Flags: `NEXT_PUBLIC_DEMO_MODE` only.
+CI: types, lint, unit, build, browser, walkthrough, SQL, generated files, real-backend journey. Rollout: staging → pilot cohort. Rollback: redeploy previous build; schema via backup restore. Flags: `NEXT_PUBLIC_DEMO_MODE` only.
 
 ## 11. Observability
 Today: host logs, CSP reports, one scrubbed JSON line per server error (`instrumentation.ts`); Next's raw error line remains. Needed: alert on error rate >2% over 5 min and on failed sign-ups; pilot metrics script (T-013).

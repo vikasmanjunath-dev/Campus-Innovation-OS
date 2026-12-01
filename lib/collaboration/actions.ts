@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { fetchAll } from "@/lib/supabase/fetch-all";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { idSchema } from "@/lib/validation/id";
@@ -285,7 +286,7 @@ export async function respondToInvitationAction(input: RespondInvitationInput): 
     p_invitation_id: invitationId,
     p_decision: decision,
   });
-  if (error) return { success: false, error: error.message };
+  if (error) return { success: false, error: dbMessage(error) };
   revalidatePath(`/dashboard/student/projects/${projectId}`);
   revalidatePath("/dashboard/student");
   return { success: true };
@@ -504,7 +505,7 @@ export async function respondToApplicationAction(input: RespondApplicationInput)
     p_application_id: applicationId,
     p_decision: decision,
   });
-  if (error) return { success: false, error: error.message };
+  if (error) return { success: false, error: dbMessage(error) };
   revalidatePath(`/dashboard/student/projects/${projectId}`);
   revalidatePath("/dashboard/student/collaborate");
   return { success: true };
@@ -520,7 +521,7 @@ export async function cancelInvitationAction(invitationId: string): Promise<Coll
     return { success: true };
   }
   const { error } = await createClient().rpc("cancel_invitation", { p_invitation_id: invitationId });
-  return error ? { success: false, error: error.message } : { success: true };
+  return error ? { success: false, error: dbMessage(error) } : { success: true };
 }
 
 /** Open opportunities the current student published. */

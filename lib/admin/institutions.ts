@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { revalidatePath } from "next/cache";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -32,7 +33,7 @@ export async function updateInstitutionAction(input: { id: string; name: string;
     Object.assign(adminDemo.institution, update);
   } else {
     const { data, error } = await createClient().from("institutions").update(update).eq("id", id).select("id");
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
     if (!data?.length) return { success: false, error: "Only a platform administrator can edit the institution." };
   }
   revalidatePath("/dashboard/admin");

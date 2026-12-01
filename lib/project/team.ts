@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { revalidatePath } from "next/cache";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
@@ -31,7 +32,7 @@ export async function removeMemberAction(input: { projectId: string; userId: str
     demo.members.splice(i, 1);
   } else {
     const { error } = await createClient().rpc("remove_member", { p_project_id: projectId, p_user_id: userId });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
   refresh(projectId);
   return { success: true };
@@ -47,7 +48,7 @@ export async function withdrawStageRequestAction(input: { projectId: string; req
     demo.requests.splice(i, 1);
   } else {
     const { error } = await createClient().rpc("withdraw_stage_request", { p_request_id: requestId });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
   refresh(projectId);
   return { success: true };

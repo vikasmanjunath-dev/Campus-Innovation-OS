@@ -50,6 +50,11 @@ Fixed in `20261128000014`: the four items in the changelog. Remaining by design 
 - Public profiles, verified public achievements and active public projects are visible to anyone, unless the institution turns public pages off (`20261129000023`; signed-out visitors only).
 - Evidence opens through signed links: 60 s when opened one at a time, 15 minutes for links prepared with the mentor lists. Anyone holding a link can open that file until it expires.
 
+## Access review (1 Dec 2026)
+- Review decisions are readable by their author, platform admins, the person whose work was reviewed and active department admins of that department (`20261201000026`).
+- Every definer function pins `search_path`. Signed-out visitors can call only trigger functions (not callable directly), the sign-up department list and the two public-visibility checks.
+- Every table and view in `public` has row security.
+
 ## Open risks
 - HSTS is sent with `includeSubDomains; preload`: confirm every subdomain of the real domain serves HTTPS before submitting it for preload. `X-XSS-Protection` is a legacy header with no effect in current browsers.
 - Server errors are also written as one JSON line without emails, ids or query strings (`lib/error-record.ts`), but Next.js still prints its own raw error to the same log, so logs must be treated as personal data.
@@ -59,4 +64,4 @@ Fixed in `20261128000014`: the four items in the changelog. Remaining by design 
 - Sign-in limits are only those of Supabase Auth. The waitlist cap is global, and its per-visitor limiter is per server instance and trusts `x-forwarded-for`.
 - Only framing, plugin, base-URL and form-target rules are enforced; script and style rules are report-only and allow inline scripts.
 - Uploaded files are not virus scanned; if the browser closes mid-submission an unreferenced upload can remain.
-- Deletion is a manual, owner-run procedure (RUNBOOK). The 3-year retention is an assumption; the privacy notice is a draft needing legal approval (India's DPDP Act).
+- Deletion is a manual, owner-run procedure (RUNBOOK); it clears the sign-in record (`20261201000025`), but stored files are removed by hand. The 3-year retention is an assumption; the privacy notice is a draft needing legal approval (India's DPDP Act).

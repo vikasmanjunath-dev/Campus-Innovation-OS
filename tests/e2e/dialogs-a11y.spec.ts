@@ -47,14 +47,21 @@ for (const scheme of ["light", "dark"] as const) {
               let opacity = 1;
               for (let n: Element | null = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
               return opacity;
-            })
+            }),
+            // The fade is frame driven and can take well over 5 s on a loaded machine.
+            { timeout: 15_000 }
           )
           .toBe(1);
       }
       let axe = new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]);
       if (!inline) axe = axe.include('[role="dialog"]');
-      const res = await axe.analyze();
-      expect(res.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 100)} | ${v.nodes[0].any[0]?.message.slice(0, 100)}`)).toEqual([]);
+      // Inline forms fade in too, so re-measure until settled. A real violation never clears.
+      await expect
+        .poll(async () => {
+          const res = await axe.analyze();
+          return res.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 100)} | ${v.nodes[0].any[0]?.message.slice(0, 100)}`);
+        }, { timeout: 15_000 })
+        .toEqual([]);
     });
   }
 }

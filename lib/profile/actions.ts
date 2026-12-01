@@ -1,5 +1,7 @@
 "use server";
 
+import { fetchAll, fetchAllByIds } from "@/lib/supabase/fetch-all";
+import { dbMessage } from "@/lib/db-error";
 import { adminDemo } from "@/lib/admin/store";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { activeMembership } from "@/lib/auth/membership";
@@ -98,7 +100,7 @@ export async function updateProfileAction(
   if (error) {
     return {
       success: false,
-      error: error.message,
+      error: dbMessage(error),
     };
   }
 
@@ -275,7 +277,7 @@ export async function submitAchievementAction(
   if (achError) {
     return {
       success: false,
-      error: achError.message,
+      error: dbMessage(achError),
     };
   }
 
@@ -452,19 +454,29 @@ export async function exportMyDataAction(): Promise<{ filename: string; json: st
     ["reviews_written", "reviews", "reviewer_id"],
     ["feedback_written", "project_feedback", "author_id"],
   ];
-  const results = await Promise.all(sources.map(([, table, column]) => supabase.from(table).select("*").eq(column, user.id)));
-  const failed = results.findIndex((r) => r.error);
-  // An incomplete export must not pass as complete.
-  if (failed >= 0) return { error: `Could not read ${sources[failed][1]}. Try again.` };
-  const own: Record<string, { id: string }[]> = Object.fromEntries(sources.map(([key], i) => [key, results[i].data ?? []]));
-
-  // What others wrote about the user's work is their data too.
-  const ids = (key: string) => own[key].map((row) => row.id);
-  const [received, comments] = await Promise.all([
-    supabase.from("reviews").select("*").in("target_id", [...ids("stage_requests"), ...ids("achievements")]),
-    supabase.from("project_feedback").select("*").in("project_id", ids("projects")),
-  ]);
-  if (received.error || comments.error) return { error: `Could not read ${received.error ? "reviews" : "project_feedback"}. Try again.` };
-  const data = { exportedAt: new Date().toISOString(), email: user.email, ...own, reviews_received: received.data, feedback_received: comments.data };
+  // Read in pages: one request stops silently at 1000 rows, and an incomplete export must not pass as complete.
+  let reading = "";
+  const own: Record<string, { id: string }[]> = {};
+  let received: { id: string }[];
+  let comments: { id: string }[];
+  try {
+    await Promise.all(sources.map(async ([key, table, column]) => {
+      const order = table === "deletion_requests" ? "user_id" : "id";
+      own[key] = await fetchAll<{ id: string }>((from, to) => supabase.from(table).select("*").eq(column, user.id).order(order).range(from, to))
+        .catch((error) => { reading = table; throw error; });
+    }));
+    // What others wrote about the user's work is their data too.
+    const ids = (key: string) => own[key].map((row) => row.id);
+    reading = "reviews";
+    received = await fetchAllByIds<{ id: string }>([...ids("stage_requests"), ...ids("achievements")], (chunk, from, to) =>
+      supabase.from("reviews").select("*").in("target_id", chunk).order("id").range(from, to));
+    reading = "project_feedback";
+    comments = await fetchAllByIds<{ id: string }>(ids("projects"), (chunk, from, to) =>
+      supabase.from("project_feedback").select("*").in("project_id", chunk).order("id").range(from, to));
+  } catch {
+    return { error: `Could not read ${reading}. Try again.` };
+  }
+  const ordered = Object.fromEntries(sources.map(([key]) => [key, own[key]]));
+  const data = { exportedAt: new Date().toISOString(), email: user.email, ...ordered, reviews_received: received, feedback_received: comments };
   return { filename, json: JSON.stringify(data, null, 2) };
 }
