@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { activeMembership } from "@/lib/auth/membership";
 import { idSchema } from "@/lib/validation/id";
@@ -110,7 +111,7 @@ export async function createProjectAction(
   if (projError || !newProject) {
     return {
       success: false,
-      error: projError?.message || "Failed to create project record",
+      error: projError ? dbMessage(projError) : "Failed to create project record",
     };
   }
 
@@ -224,7 +225,7 @@ export async function requestStageTransitionAction(
   });
 
   if (reqError || !requestId) {
-    return { success: false, error: reqError?.message || "Failed to submit stage request." };
+    return { success: false, error: reqError ? dbMessage(reqError) : "Failed to submit stage request." };
   }
 
   revalidatePath(`/dashboard/student/projects/${projectId}`);
@@ -391,7 +392,7 @@ export async function assignMentorAction(input: { projectId: string; mentorId: s
       .eq("id", projectId)
       .is("mentor_id", null)
       .select("id");
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
     if (!data?.length) return { success: false, error: "This project already has a mentor." };
   }
   revalidatePath(`/dashboard/student/projects/${projectId}`);

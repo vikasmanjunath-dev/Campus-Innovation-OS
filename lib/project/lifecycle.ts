@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { revalidatePath } from "next/cache";
 import "@/lib/validation/zod-config";
@@ -43,7 +44,7 @@ export async function setProjectArchivedAction(input: { projectId: string; archi
     project.status = status;
   } else {
     const { data, error } = await createClient().from("projects").update({ status }).eq("id", input.projectId).select("id");
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
     if (!data?.length) return { success: false, error: "You cannot change this project." };
   }
   refresh(input.projectId);
@@ -127,7 +128,7 @@ export async function deleteDraftAction(projectId: string): Promise<Result> {
     demo.projects.splice(i, 1);
   } else {
     const { error } = await createClient().rpc("delete_draft_project", { p_project_id: projectId });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
   revalidatePath("/dashboard/student/projects");
   return { success: true };

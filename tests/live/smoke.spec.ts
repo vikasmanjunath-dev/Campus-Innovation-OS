@@ -1,6 +1,7 @@
 // End-to-end journey on a real Supabase. LIVE_DB_CONTAINER names the database container, used only
 // to appoint the first department administrator (the manual step in docs/RUNBOOK.md).
 import { execFileSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { test, expect, type Browser, type Page } from "@playwright/test";
 
 const run = Date.now().toString(36);
@@ -185,7 +186,11 @@ test.describe.serial("live journey", () => {
     await admin.goto("/dashboard/department");
     const download = admin.waitForEvent("download");
     await admin.getByRole("button", { name: /Export/ }).first().click();
-    expect((await download).suggestedFilename()).toContain(".csv");
+    const report = await download;
+    expect(report.suggestedFilename()).toContain(".csv");
+    // Verification date and reviewer come from review rows, which the department admin must be able to read.
+    const verified = readFileSync(await report.path(), "utf8").split("\n").find((line) => line.includes(`Award ${run}`));
+    expect(verified).toContain(`"${mentor.name}","${new Date().toISOString().slice(0, 10)}"`);
 
     const m = pages[mentor.email];
     await m.goto("/dashboard/mentor/projects");
@@ -199,7 +204,9 @@ test.describe.serial("live journey", () => {
     await s.goto("/dashboard/student/settings");
     const mine = s.waitForEvent("download");
     await s.getByRole("button", { name: "Download my data" }).click();
-    await mine;
+    const data = JSON.parse(readFileSync(await (await mine).path(), "utf8"));
+    expect(data.reviews_received.map((r: { feedback: string }) => r.feedback)).toContain("Certificate checks out.");
+    expect(data.feedback_received.map((f: { body: string }) => f.body)).toContain("Plan the field test next.");
   });
 
   test("sign out, sign back in, and open private evidence", async ({ browser }) => {

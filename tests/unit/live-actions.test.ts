@@ -90,6 +90,12 @@ describe("live mode", () => {
     expect((await getDemoStateAction()).profile?.displayName).toBe("Real Person");
   });
 
+  it("reads past the 1000-row request limit", async () => {
+    db.replies.notifications = { data: Array.from({ length: 1000 }, (_, i) => ({ id: `n-${i}` })) };
+    await exportMyDataAction();
+    expect(db.calls).toContainEqual(["notifications", "range", 1000, 1999]);
+  });
+
   it("includes what others wrote about the user's work", async () => {
     db.replies.stage_requests = { data: [{ id: "req-1" }] };
     db.replies.reviews = { data: [{ id: "rev-1", feedback: "Add a test plan." }] };

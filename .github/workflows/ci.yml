@@ -38,3 +38,35 @@ jobs:
           node scripts/gen-api-docs.mjs
           diff /tmp/schema.sql supabase/production_schema_consolidated.sql
           diff /tmp/api.md docs/API.md
+  live:
+    # The end-to-end journey on a throwaway Supabase built from the migrations: demo mode hides permission bugs.
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE: npx --yes supabase@3.4.0
+      NEXT_PUBLIC_DEMO_MODE: "false"
+      NEXT_PUBLIC_APP_URL: http://localhost:3125
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Start Supabase
+        run: |
+          $SUPABASE init --force < /dev/null
+          sed -i 's#"site_url": "http://127.0.0.1:3000"#"site_url": "http://localhost:3125"#; s#\["https://127.0.0.1:3000"\]#["http://localhost:3125/**"]#' supabase/config.jsonc
+          grep -q '"site_url": "http://localhost:3125"' supabase/config.jsonc
+          $SUPABASE start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,postgres-meta,supavisor
+          $SUPABASE status -o env > /tmp/keys.env
+          echo "NEXT_PUBLIC_SUPABASE_URL=$(sed -n 's/^API_URL="\(.*\)"/\1/p' /tmp/keys.env)" >> "$GITHUB_ENV"
+          echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$(sed -n 's/^ANON_KEY="\(.*\)"/\1/p' /tmp/keys.env)" >> "$GITHUB_ENV"
+          echo "LIVE_MAIL_URL=$(sed -nE 's/^(MAILPIT|INBUCKET)_URL="(.*)"/\2/p' /tmp/keys.env | head -1)" >> "$GITHUB_ENV"
+          echo "LIVE_DB_CONTAINER=$(docker ps --format '{{.Names}}' | grep '^supabase_db_')" >> "$GITHUB_ENV"
+      - run: npm run build
+      - name: Journey on the real backend
+        run: |
+          npx next start -p 3125 > /tmp/app.log 2>&1 &
+          curl -sf --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:3125/login
+          npm run test:live

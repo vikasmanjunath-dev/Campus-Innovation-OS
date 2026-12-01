@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { idSchema } from "@/lib/validation/id";
 import { revalidatePath } from "next/cache";
 import "@/lib/validation/zod-config";
@@ -25,7 +26,7 @@ export async function withdrawAchievementAction(id: string): Promise<Result> {
     item.verification_status = "draft";
   } else {
     const { error } = await createClient().rpc("withdraw_achievement", { p_achievement_id: id });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
   refresh();
   return { success: true };

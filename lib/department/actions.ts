@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { isDemoMode } from "@/lib/site";
 import { demo, DEMO_MENTORS } from "@/lib/demo/store";
 import { idSchema } from "@/lib/validation/id";
@@ -248,5 +249,5 @@ export async function reassignMentorAction(input: { projectId: string; mentorId:
     return { success: true };
   }
   const { error } = await createClient().rpc("reassign_mentor", { p_project_id: projectId, p_mentor_id: mentorId });
-  return error ? { success: false, error: error.message } : { success: true };
+  return error ? { success: false, error: dbMessage(error) } : { success: true };
 }

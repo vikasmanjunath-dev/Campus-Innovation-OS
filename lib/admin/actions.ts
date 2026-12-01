@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { revalidatePath } from "next/cache";
 import "@/lib/validation/zod-config";
@@ -69,7 +70,7 @@ export async function decideMembershipAction(input: {
       p_membership_id: membershipId,
       p_decision: decision,
     });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
   revalidatePath("/dashboard/department/members");
   revalidatePath("/dashboard/admin/users");
@@ -127,7 +128,7 @@ export async function createDepartmentAction(input: { name: string; code: string
     .maybeSingle();
   if (!mine) return { success: false, error: "Only a platform administrator can add departments." };
   const { error } = await supabase.from("departments").insert({ institution_id: mine.institution_id, name, code });
-  if (error) return { success: false, error: error.code === "23505" ? "That code is already used." : error.message };
+  if (error) return { success: false, error: error.code === "23505" ? "That code is already used." : dbMessage(error) };
   revalidatePath("/dashboard/admin");
   return { success: true };
 }
@@ -155,7 +156,7 @@ export async function renameDepartmentAction(input: { id: string; name: string; 
     Object.assign(adminDemo.department, parsed.data);
   } else {
     const { data, error } = await createClient().from("departments").update(parsed.data).eq("id", input.id).select("id");
-    if (error) return { success: false, error: error.code === "23505" ? "That code is already used." : error.message };
+    if (error) return { success: false, error: error.code === "23505" ? "That code is already used." : dbMessage(error) };
     if (!data?.length) return { success: false, error: "Only a platform administrator can edit departments." };
   }
   revalidatePath("/dashboard/admin");
@@ -179,7 +180,7 @@ export async function setMemberRoleAction(input: z.input<typeof roleSchema>): Pr
     m.role = role;
   } else {
     const { error } = await createClient().rpc("set_member_role", { p_membership_id: membershipId, p_role: role });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
   revalidatePath("/dashboard/admin/users");
   revalidatePath("/dashboard/department/members");
@@ -201,7 +202,7 @@ export async function deleteDepartmentAction(id: string): Promise<{ success: boo
   if (isDemoMode) return { success: false, error: "This department still has members or records" };
   if (!idSchema().safeParse(id).success) return { success: false, error: "Invalid department" };
   const { data, error } = await createClient().from("departments").delete().eq("id", id).select("id");
-  if (error) return { success: false, error: error.message };
+  if (error) return { success: false, error: dbMessage(error) };
   if (!data?.length) return { success: false, error: "Only a platform administrator can delete departments." };
   revalidatePath("/dashboard/admin");
   return { success: true };

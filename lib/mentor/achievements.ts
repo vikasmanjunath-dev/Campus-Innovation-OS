@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isDemoMode } from "@/lib/site";
@@ -96,7 +97,7 @@ export async function decideAchievementAction(input: AchievementReviewDecisionIn
       p_decision: decision,
       p_feedback: feedback,
     });
-    if (error) return { success: false, error: error.message };
+    if (error) return { success: false, error: dbMessage(error) };
   }
 
   try {

@@ -74,3 +74,10 @@ Append-only: date, change, test result, commit.
 - 2026-12-01 08:14 | T-068; SQL, 180 unit, 118 e2e, 36 flows, real backend 19 pass (2 skipped); local deletion drill passed | commit 6c83ad8
 - 2026-12-01 08:24 | T-069, T-070; SQL, 181 unit, 118 e2e, 36 flows, real backend 19 pass (2 skipped); department admin now reads 106/106 reviews locally | commit c0c75c1
 - 2026-12-01 08:24 | STATUS done: T-064..T-070 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer) | bugs open: BG20 | next: push ci/snapshot; owner runs mentor test
+- 2026-12-01 08:42 | live assertions: 19 pass (2 skipped) with the review policy, fails without it; per-role read audit on local backend found no further gap | commit 0e97e99
+- 2026-12-01 08:46 | pushed ci/snapshot 198c619 (through T-070); CI run 46566108956: app and database success
+- 2026-12-01 11:34 | T-071; 182 unit, 118 e2e, 36 flows pass (real backend not rerun since this change) | commit 0f26188
+- 2026-12-01 11:43 | T-072; 183 unit, 118 e2e, 36 flows, real backend 19 pass (2 skipped) | commit 5b08096
+- 2026-12-01 11:45 | audited definer functions and row security on local backend: no code finding; SECURITY.md updated | commit 7afe349
+- 2026-12-01 11:50 | T-073; fresh backend from repo files: 19 pass (2 skipped); CI job not yet run on GitHub | commit 0f10f48
+- 2026-12-01 12:10 | BG20; e2e 354/354 (3x repeat, 10 workers) | commit 7de49d7

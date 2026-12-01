@@ -1,5 +1,6 @@
 "use server";
 
+import { dbMessage } from "@/lib/db-error";
 import { fetchAll } from "@/lib/supabase/fetch-all";
 import { isDemoMode } from "@/lib/site";
 import { demo, demoId, demoProject, isPending, DEMO_MENTOR } from "@/lib/demo/store";
@@ -235,7 +236,7 @@ export async function decideStageTransitionAction(
     p_decision: decision,
     p_feedback: feedback,
   });
-  if (rpcError) return { success: false, error: rpcError.message };
+  if (rpcError) return { success: false, error: dbMessage(rpcError) };
 
   refresh();
   return { success: true, decision, newStage: rpcResult?.new_stage };
