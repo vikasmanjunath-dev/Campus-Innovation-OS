@@ -70,6 +70,9 @@ node scripts/backup-evidence.mjs <dir> --prune    # also delete copies no record
 
 Exit 1 lists files that could not be copied; treat a missing file as a guardrail breach. The directory holds personal data: keep it encrypted, and run `--prune` after an account deletion. Use an empty directory made for this: `--prune` deletes every other file in it. Local drill, 30 Nov 2026: 153 files copied, one deleted and restored with the same checksum and type. Not yet done on a hosted project.
 
+## Load test
+`node scripts/load-test.mjs` (variables listed at its top) signs in one test account and runs 200 simulated users reading pages and data for 60 s, printing p50, p95 and errors. Local or staging only. Not yet run against a real backend.
+
 ## Enforcing the script policy
 `CSP_ENFORCE=true` at build and run time. All walkthroughs pass with it (30 Nov 2026).
 

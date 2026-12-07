@@ -85,3 +85,6 @@ Append-only: date, change, test result, commit.
 - 2026-12-01 12:32 | STATUS done: T-064..T-073, BG20 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer) | bugs open: 0 | next: owner runs mentor test
 - 2026-12-01 13:03 | checkout and setup-node v5 (Node 20 deprecation warning); not yet run on GitHub | commit 2722871
 - 2026-12-07 15:33 | regression pass + audit fix (1 critical, 1 high, 1 low); 183 unit, 118 e2e, 36 flows pass | commit 7b7dbce
+- 2026-12-07 16:36 | pushed ci/snapshot 3224c7d; CI id=47803939104: app, database, live success
+- 2026-12-07 16:38 | T-074; audit exits 0; membership list paging already handled | commit 51716ba
+- 2026-12-07 23:16 | T-075 script written, stub run only; measuring needs Supabase CLI (download needs owner OK) | commit b8540f9

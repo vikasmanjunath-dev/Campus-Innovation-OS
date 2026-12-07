@@ -3,7 +3,7 @@
 Owns STATE. Why: [goals.md](goals.md) · how: [blueprint.md](blueprint.md) · when: [PLAN.md](PLAN.md) · history before 28 Nov 2026: [docs/TRACKER.md](docs/TRACKER.md).
 Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
-**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 51/54 · M4 0/4 · M5 1/3
+**Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 52/56 · M4 0/4 · M5 1/3
 
 **Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024
 
@@ -86,6 +86,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-071 | M3 | refused saves show plain messages (`lib/db-error.ts`) | bug | P2 | 1 | ✅ | — | `db-error.test.ts` | BG25 |
 | T-072 | M3 | data export reads past 1000 rows | bug | P2 | 1 | ✅ | T-069 | `live-actions.test.ts`; live export step passes | BG26 |
 | T-073 | M3 | CI runs the real-backend journey (`.github/workflows/ci.yml`) | quality | P1 | 2 | ✅ | — | GitHub run 46593907573: live job success | KR1.2, R-001 |
+| T-074 | M3 | CI fails on high or critical dependency advisories | security | P2 | 1 | ✅ | — | `npm audit --audit-level=high` exits 0 locally; GitHub run pending push | R-004 |
+| T-075 | M3 | load test for 200 concurrent users (`scripts/load-test.mjs`) | perf | P2 | 2 | 🟦 | Supabase CLI | script checked against a stub; real-backend numbers pending | N1, N7 |
 
 ## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
