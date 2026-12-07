@@ -12,8 +12,7 @@ interface FieldProps {
   error?: string;
   required?: boolean;
   className?: string;
-  // The control receives id and aria props, so its props are open.
-  children: React.ReactElement<Record<string, any>>;
+  children: React.ReactElement;
 }
 
 /**

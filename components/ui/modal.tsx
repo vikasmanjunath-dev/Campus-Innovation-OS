@@ -6,18 +6,15 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { spring } from "@/lib/motion";
-import { useMounted } from "@/lib/hooks";
 
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 /** Keeps Tab / Shift+Tab inside `container` and restores focus to the opener on close. */
-export function useFocusTrap(active: boolean, container: React.RefObject<HTMLElement | null>, onEscape?: () => void) {
+export function useFocusTrap(active: boolean, container: React.RefObject<HTMLElement>, onEscape?: () => void) {
   // Keep the latest handler without re-running the trap (dismissible can change while open).
   const escapeRef = React.useRef(onEscape);
-  React.useLayoutEffect(() => {
-    escapeRef.current = onEscape;
-  });
+  escapeRef.current = onEscape;
 
   React.useEffect(() => {
     if (!active) return;
@@ -101,12 +98,13 @@ const WIDTH = { sm: "sm:max-w-md", md: "sm:max-w-xl", lg: "sm:max-w-3xl" };
  */
 export function Modal({ open, onClose, title, description, children, footer, size = "md", dismissible = true, className }: ModalProps) {
   const panelRef = React.useRef<HTMLDivElement>(null);
-  const mounted = useMounted();
+  const [mounted, setMounted] = React.useState(false);
   const reduce = useReducedMotion();
   const uid = React.useId();
   const titleId = `m-title-${uid}`;
   const descId = `m-desc-${uid}`;
 
+  React.useEffect(() => setMounted(true), []);
   const close = React.useCallback(() => {
     if (dismissible) onClose();
   }, [dismissible, onClose]);

@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { useMounted } from "@/lib/hooks";
 
 export type Theme = "light" | "dark" | "system";
 const STORAGE_KEY = "cios-theme";
@@ -30,10 +29,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [resolved, setResolved] = React.useState<"light" | "dark">("light");
 
   // Hydrate from storage (the inline no-flash script already set the class).
-  const mounted = useMounted();
-  const [hydrated, setHydrated] = React.useState(false);
-  if (mounted && !hydrated) {
-    setHydrated(true);
+  React.useEffect(() => {
     let stored: Theme = "system";
     try {
       const v = localStorage.getItem(STORAGE_KEY);
@@ -43,7 +39,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
     setThemeState(stored);
     setResolved(document.documentElement.classList.contains("dark") ? "dark" : "light");
-  }
+  }, []);
 
   // Follow OS changes while in "system".
   React.useEffect(() => {
