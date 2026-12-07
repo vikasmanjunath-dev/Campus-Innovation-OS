@@ -15,7 +15,7 @@ Browser tests need Playwright's Chromium (`npx playwright install chromium`) or 
 
 `tests/sql/expected/` holds the approved output. Lines starting `ERROR` there are attacks that must keep failing. After an intended change run `sh tests/sql/run.sh --update` and review the diff.
 
-CI (`.github/workflows/ci.yml`) runs all of the above, including the real-backend journey on a Supabase built from the migrations (added 1 Dec 2026, not yet run on GitHub), and checks the generated files. First GitHub run passed on 28 Nov 2026.
+CI (`.github/workflows/ci.yml`) runs all of the above, including the real-backend journey on a Supabase built from the migrations (added 1 Dec 2026; first GitHub run passed the same day), and checks the generated files. First GitHub run passed on 28 Nov 2026.
 
 The landing page has its own suite: build it, run `npm run preview` in `landing/`, then `npm test` there (12 passed on 28 Nov 2026).
 
