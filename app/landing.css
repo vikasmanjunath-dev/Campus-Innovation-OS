@@ -1,0 +1,84 @@
+/* Landing dive. Dark depth field is fixed by design; the static sections below follow the site theme.
+   One accent per audience, used only for action and emphasis. All pairs checked in tests/unit/score.test.ts. */
+@property --aud {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #22d3ee;
+}
+
+.lp {
+  --aud: #22d3ee;
+  --on-aud: #04060b;
+  --lp-bg: #04060b;
+  --lp-panel: rgba(12, 16, 26, 0.8);
+  --lp-line: rgba(255, 255, 255, 0.14);
+  --lp-text: #f2f5fa;
+  --lp-text-2: #a9b3c6;
+  background: var(--lp-bg);
+  color: var(--lp-text);
+  transition: --aud 0.16s ease-out;
+}
+.lp[data-audience="teacher"] { --aud: #fbbf24; }
+.lp[data-audience="recruiter"] { --aud: #a78bfa; }
+
+.aud-bg { background: var(--aud); color: var(--on-aud); }
+.aud-text { color: var(--aud); }
+.aud-line { border-color: var(--aud); }
+.lp :focus-visible { outline: 2px solid var(--aud); outline-offset: 3px; border-radius: 8px; }
+
+.lp-panel {
+  background: var(--lp-panel);
+  border: 1px solid var(--lp-line);
+  border-radius: 28px;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+}
+.lp-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.lp-sample {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-text-2);
+  border: 1px dashed var(--lp-line);
+  border-radius: 999px;
+  padding: 5px 10px;
+  display: inline-block;
+}
+
+@keyframes lp-swap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lp-swap { animation: lp-swap 0.18s ease-out both; }
+
+/* Calm backdrop: five CSS rings. The ring for the active gate brightens with a CSS transition. */
+.calm-rings { position: absolute; top: 50%; left: 30%; width: min(62vh, 46vw); aspect-ratio: 1; transform: translate(-50%, -50%); }
+@media (max-width: 1023px) { .calm-rings { left: 50%; width: min(78vw, 56vh); opacity: 0.55; } }
+.calm-ring {
+  position: absolute; inset: 0; border-radius: 999px;
+  border: 2px solid var(--aud);
+  opacity: 0.16;
+  transform: scale(var(--s));
+  transition: opacity 0.4s ease-out, box-shadow 0.4s ease-out;
+}
+.calm-ring[data-active="true"] { opacity: 0.95; box-shadow: 0 0 40px 2px color-mix(in srgb, var(--aud) 55%, transparent), inset 0 0 40px 0 color-mix(in srgb, var(--aud) 25%, transparent); }
+.calm-glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 50%, color-mix(in srgb, var(--aud) 14%, transparent), transparent 70%), radial-gradient(40% 30% at 80% 20%, rgba(90, 110, 170, 0.12), transparent 70%); }
+
+/* In-view reveal: hidden only when scripting is on, so the page reads with JS off. */
+@media (scripting: enabled) {
+  .lp-in { opacity: 0; transform: translateY(10px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; transition-delay: calc(var(--i, 0) * 90ms); }
+  .is-in .lp-in { opacity: 1; transform: none; }
+}
+.lp-branch path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s ease-out; }
+.is-in .lp-branch path { stroke-dashoffset: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp, .lp *, .calm-ring { animation: none !important; transition: none !important; }
+  .lp-in { opacity: 1 !important; transform: none !important; }
+  .lp-branch path { stroke-dashoffset: 0 !important; }
+}
+@media print { .lp-in { opacity: 1 !important; transform: none !important; } }
