@@ -1,0 +1,32 @@
+"use client";
+
+import * as React from "react";
+import { Button } from "@/components/ui/button";
+import { ConfirmButton } from "@/components/projects/confirm-button";
+import { getMyDeletionRequestAction, setDeletionRequestAction } from "@/lib/profile/deletion";
+
+export function DeletionRequest() {
+  const [since, setSince] = React.useState<string | null | undefined>(undefined);
+  const load = React.useCallback(() => {
+    getMyDeletionRequestAction().then(setSince);
+  }, []);
+  React.useEffect(load, [load]);
+
+  if (since === undefined) return null;
+  return (
+    <section className="space-y-2 rounded-xl border border-hairline bg-surface p-4 text-sm text-ink">
+      <h2 className="font-semibold">Delete my account</h2>
+      <p className="text-xs text-ink-2">
+        This sends a request to your department administrator. Nothing is removed automatically; the institution decides what it must keep.
+      </p>
+      {since ? (
+        <>
+          <p role="status" className="text-xs">Requested on {since.slice(0, 10)}.</p>
+          <Button size="sm" variant="secondary" onClick={() => setDeletionRequestAction(false).then(load)}>Withdraw request</Button>
+        </>
+      ) : (
+        <ConfirmButton label="Request deletion" confirm="Send request" action={() => setDeletionRequestAction(true)} onDone={load} />
+      )}
+    </section>
+  );
+}
