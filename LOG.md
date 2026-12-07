@@ -81,3 +81,7 @@ Append-only: date, change, test result, commit.
 - 2026-12-01 11:45 | audited definer functions and row security on local backend: no code finding; SECURITY.md updated | commit 7afe349
 - 2026-12-01 11:50 | T-073; fresh backend from repo files: 19 pass (2 skipped); CI job not yet run on GitHub | commit 0f10f48
 - 2026-12-01 12:10 | BG20; e2e 354/354 (3x repeat, 10 workers) | commit 7de49d7
+- 2026-12-01 12:32 | pushed ci/snapshot 51e9d16; CI run 46593907573: app, database, live success; T-073 done
+- 2026-12-01 12:32 | STATUS done: T-064..T-073, BG20 | doing: none | blocked: T-020/021/047 (Supabase+Vercel), T-024 (sponsor), T-027 (reviewer) | bugs open: 0 | next: owner runs mentor test
+- 2026-12-01 13:03 | checkout and setup-node v5 (Node 20 deprecation warning); not yet run on GitHub | commit 2722871
+- 2026-12-07 15:33 | regression pass + audit fix (1 critical, 1 high, 1 low); 183 unit, 118 e2e, 36 flows pass | commit 7b7dbce
