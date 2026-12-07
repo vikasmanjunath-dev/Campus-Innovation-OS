@@ -88,3 +88,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-07 16:36 | pushed ci/snapshot 3224c7d; CI id=47803939104: app, database, live success
 - 2026-12-07 16:38 | T-074; audit exits 0; membership list paging already handled | commit 51716ba
 - 2026-12-07 23:16 | T-075 script written, stub run only; measuring needs Supabase CLI (download needs owner OK) | commit b8540f9
+- 2026-12-07 23:42 | T-075, T-076; SQL + real backend 19 pass (2 skipped); load p95 6113->41 ms, errors 27->0 | commit 01ffedb
