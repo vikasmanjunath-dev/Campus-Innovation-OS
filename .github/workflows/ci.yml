@@ -1,0 +1,40 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm run test:flows
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo "$(ls -d /usr/lib/postgresql/*/bin | tail -1)" >> "$GITHUB_PATH"
+      - run: sh tests/sql/run.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generated files are current
+        run: |
+          cp supabase/production_schema_consolidated.sql /tmp/schema.sql
+          cp docs/API.md /tmp/api.md
+          node scripts/consolidate-schema.mjs
+          node scripts/gen-api-docs.mjs
+          diff /tmp/schema.sql supabase/production_schema_consolidated.sql
+          diff /tmp/api.md docs/API.md
