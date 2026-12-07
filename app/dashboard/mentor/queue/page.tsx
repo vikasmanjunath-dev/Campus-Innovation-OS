@@ -1,0 +1,201 @@
+"use client";
+
+import * as React from "react";
+import Link from "next/link";
+import {
+  getMentorQueueAction,
+  ReviewQueueItem,
+} from "@/lib/mentor/actions";
+import { AchievementReviewList } from "@/components/mentor/achievement-review-list";
+import { ReviewDecisionModal } from "@/components/mentor/review-decision-modal";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { StageBadge } from "@/components/ui/stage-badge";
+import {
+  ClipboardCheck,
+  Clock,
+  CheckCircle2,
+  FileText,
+  ArrowLeft,
+  Search,
+} from "lucide-react";
+
+export default function MentorQueuePage() {
+  const [queue, setQueue] = React.useState<ReviewQueueItem[]>([]);
+  const [loading, setLoading] = React.useState(true);
+  const [filterStage, setFilterStage] = React.useState<string>("all");
+  const [searchQuery, setSearchQuery] = React.useState("");
+  const [activeItem, setActiveItem] = React.useState<ReviewQueueItem | null>(null);
+  const [banner, setBanner] = React.useState<string | null>(null);
+
+  const loadData = React.useCallback(async () => {
+    setLoading(true);
+    try {
+      setQueue(await getMentorQueueAction());
+    } catch {
+      setBanner("Could not load the review queue. Refresh to try again.");
+    }
+    setLoading(false);
+  }, []);
+
+  React.useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  const filtered = queue.filter((item) => {
+    const matchesStage = filterStage === "all" || item.to_stage === filterStage;
+    const matchesSearch =
+      !searchQuery ||
+      item.project_title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.student_name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      item.department_name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesStage && matchesSearch;
+  });
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-hairline pb-5">
+        <div>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/dashboard/mentor"
+              className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Back to Overview</span>
+            </Link>
+          </div>
+          <h1 className="text-xl md:text-2xl font-bold text-ink tracking-tight mt-1">
+            Stage Review Queue
+          </h1>
+          <p className="text-xs text-ink-2 mt-0.5">
+            Evaluate student evidence submissions and approve sequential lifecycle promotions
+          </p>
+        </div>
+
+        <span className="text-xs font-semibold text-link bg-action/10 px-3 py-1 rounded-full">
+          {queue.length} Active Request{queue.length !== 1 ? "s" : ""}
+        </span>
+      </div>
+
+      {banner && (
+        <div className="rounded-xl bg-success-soft border border-success-line p-3 text-xs text-success-ink flex items-center gap-2">
+          <CheckCircle2 className="h-4 w-4 text-success-ink shrink-0" />
+          <span>{banner}</span>
+        </div>
+      )}
+
+      {activeItem && (
+        <ReviewDecisionModal
+          request={activeItem}
+          onCancel={() => setActiveItem(null)}
+          onSuccess={(decision) => {
+            setActiveItem(null);
+            setBanner(`Decision submitted (${decision.toUpperCase().replace("_", " ")}). The team has been notified.`);
+            loadData();
+            setTimeout(() => setBanner(null), 4000);
+          }}
+        />
+      )}
+
+      {/* Filter and Search */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          {["all", "prototype", "validation", "pilot", "launched"].map((stage) => (
+            <button
+              key={stage}
+              onClick={() => setFilterStage(stage)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
+                filterStage === stage
+                  ? "bg-action text-on-action shadow-xs"
+                  : "bg-surface border border-hairline text-ink-2 hover:bg-fill-2"
+              }`}
+            >
+              {stage === "all" ? "All Target Stages" : `Target: ${stage}`}
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
+          <input
+            type="text"
+            aria-label="Search queue by project or lead"
+            placeholder="Search queue by project or lead..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="w-full rounded-lg border border-hairline bg-surface pl-8 pr-3 py-1.5 text-xs shadow-xs placeholder:text-ink-2"
+          />
+        </div>
+      </div>
+
+      {/* Queue items */}
+      {loading ? (
+        <div className="py-16 text-center text-xs text-ink-2">
+          Loading stage requests...
+        </div>
+      ) : filtered.length === 0 ? (
+        <div className="py-16 text-center rounded-2xl border border-dashed border-hairline bg-fill space-y-2">
+          <CheckCircle2 className="h-8 w-8 text-success-ink mx-auto" />
+          <h3 className="text-sm font-bold text-ink">No Pending Requests</h3>
+          <p className="text-xs text-ink-2">
+            No stage transition requests match your selected filters.
+          </p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {filtered.map((item) => (
+            <Card key={item.id} className="border-hairline shadow-xs hover:border-action/30 transition-all">
+              <CardHeader className="pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-ink-2">Target Promotion:</span>
+                    <StageBadge stage={item.from_stage} />
+                    <span className="text-xs font-bold text-ink-2">→</span>
+                    <StageBadge stage={item.to_stage} />
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-warning-ink bg-warning-soft px-2.5 py-0.5 rounded-full border border-warning-line">
+                    <Clock className="h-3 w-3" />
+                    <span>Awaiting Decision</span>
+                  </span>
+                </div>
+
+                <CardTitle className="text-base font-bold text-ink mt-2">
+                  {item.project_title}
+                </CardTitle>
+                <CardDescription className="text-xs">
+                  Lead Student: <span className="font-semibold text-ink">{item.student_name}</span> • {item.department_name}
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="rounded-lg bg-fill p-3 border border-hairline text-xs text-ink">
+                  <p className="font-semibold text-ink mb-1">Student Narrative:</p>
+                  <p className="leading-relaxed">{item.progress_description || item.student_notes}</p>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-hairline">
+                  <div className="flex items-center gap-1.5 text-xs text-ink-2">
+                    <FileText className="h-3.5 w-3.5 text-link" />
+                    <span>{item.evidence_files.length} Evidence attachment{item.evidence_files.length !== 1 ? "s" : ""}</span>
+                  </div>
+
+                  <Button
+                    size="sm"
+                    onClick={() => setActiveItem(item)}
+                    className="h-8 text-xs font-semibold bg-action hover:bg-action-hover text-on-action gap-1.5"
+                  >
+                    <ClipboardCheck className="h-3.5 w-3.5" />
+                    <span>Open Review & Decide</span>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+      <AchievementReviewList />
+    </div>
+  );
+}
