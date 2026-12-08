@@ -29,3 +29,4 @@ Earlier fixed bugs are listed in [docs/CHANGELOG.md](docs/CHANGELOG.md).
 | BG24 | Download my data: mentor decisions and project comments are missing | export queried only rows the user owns | extra queries in `exportMyDataAction` | tests/unit/live-actions.test.ts | VERIFIED |
 | BG25 | Break a database rule while saving: the raw constraint text is shown | actions returned `error.message` unchanged | `dbMessage()` | tests/unit/db-error.test.ts | VERIFIED |
 | BG26 | A user with over 1000 notifications downloads their data: the rest is missing with no warning | one request per table | `fetchAll` paging | tests/unit/live-actions.test.ts | VERIFIED |
+| BG27 | 200 users reading: p95 6.1 s, 27 timeouts or errors | profile and achievement read policies ran a lookup for every candidate row | migration 20261207000027 | scripts/load-test.mjs (manual) | VERIFIED |

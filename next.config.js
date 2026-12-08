@@ -44,7 +44,8 @@ const securityHeaders = [
   },
   {
     key: "X-XSS-Protection",
-    value: "1; mode=block",
+    // "0" turns off the old browser filter, which could itself be abused; CSP covers script injection.
+    value: "0",
   },
   {
     key: "X-Frame-Options",
@@ -67,8 +68,7 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  // The app uses no next/image. Turning the optimizer off removes the /_next/image endpoint, which has
-  // known remote-code-execution advisories in the installed Next.js 14.
+  // The app uses no next/image, so the optimizer stays off: no /_next/image endpoint to attack.
   images: { unoptimized: true },
   // The cinematic 3D landing (built from ./landing into public/landing) is the front page.
   async rewrites() {

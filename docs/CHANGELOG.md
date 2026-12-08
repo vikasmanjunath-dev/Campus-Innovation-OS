@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `scripts/backup.sh` also copies evidence files when the service key is set, and warns when it cannot.
 - `scripts/backup-evidence.mjs` copies evidence files out of Storage, restores lost ones and can prune copies of deleted files.
 - Fixed: the data export stopped silently at 1000 rows per record type.
+- Fixed: reading profiles and achievements slowed badly under load (`20261207000027`).
 - Fixed: refused saves show a plain message instead of database error text.
 - Fixed: department reports counted no review decisions, and people could not read decisions about their own work (`20261201000026`).
 - Fixed: the personal data export now includes decisions and comments about the user's work.

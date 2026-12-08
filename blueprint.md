@@ -44,7 +44,7 @@ Boundary rule: the browser can call every `"use server"` export; the database is
 | Vitest 5, Playwright, SQL scenarios | one layer per risk | Cypress |
 
 ## 4. Data
-23 tables, 36 migrations [F]. Columns and policies: DATA_MODEL.
+23 tables, 37 migrations [F]. Columns and policies: DATA_MODEL.
 ```mermaid
 erDiagram
   institutions ||--o{ departments : has
@@ -94,13 +94,13 @@ sequenceDiagram
 ## 7. NFRs (targets are [A]; "measured" says what is true today)
 | ID | Target | Measured |
 |---|---|---|
-| N1 server action p50 / p95 | ≤300 ms / ≤800 ms | page loads only: ≤1.2 s locally; single actions untimed |
+| N1 server action p50 / p95 | ≤300 ms / ≤800 ms | database reads p95 41 ms with 200 simulated users, local, 5,000 projects [F]; server actions untimed |
 | N2 landing LCP p75, mid Android on 4G | ≤2.5 s | 0.48 s, emulated phone, local |
 | N3 availability, pilot | ≥99.5% | no |
 | N4 RPO / RTO | 24 h / 8 h | no (T-021) |
 | N5 department report, 5,000 projects | ≤2 s | overview page 1.1 s, local |
 | N6 accessibility | WCAG 2.2 AA | automated basics and one keyboard journey |
-| N7 capacity | 200 concurrent users | no |
+| N7 capacity | 200 concurrent users | local: 5,922 reads in 60 s, 0 errors (T-075); hosted untested |
 | N8 upload | ≤10 MB per file | enforced [F] |
 | N10 compressed script per page | ≤270–560 kB by page; architecture ≤1050 kB | enforced by `budget.spec.ts`; today 221–473, architecture 893 [F] |
 | N9 cost, pilot | ₹0 on free tiers; ask before any spend | n/a |
