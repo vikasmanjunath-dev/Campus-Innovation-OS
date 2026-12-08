@@ -94,3 +94,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-08: clean install and full local checks passed on the unpushed commits: type check, lint, 183 unit, build, 36 flow and 118 browser tests, 0 audit findings.
 - 2026-12-08: unit test added so repeated headers in vercel.json and next.config.js cannot drift; 184 unit tests pass.
 - 2026-12-08: pushed 8d0b294 to ci/snapshot; CI app, database and live jobs passed.
+- 2026-12-08: CI app job now also runs the page-claims and colour-contrast checks (both pass locally).
