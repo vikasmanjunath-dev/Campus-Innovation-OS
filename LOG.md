@@ -91,3 +91,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-07 23:42 | T-075, T-076; SQL + real backend 19 pass (2 skipped); load p95 6113->41 ms, errors 27->0 | commit 01ffedb
 - 2026-12-08: read queries timed as student and mentor with 5,000 projects (local): slowest 20 ms; no change needed.
 - 2026-12-08: X-XSS-Protection set to "0" (the old browser filter can be abused) in next.config.js and vercel.json; stale Next 14 comment corrected. Checked: config loads and returns the new value; no build or browser run.
+- 2026-12-08: clean install and full local checks passed on the unpushed commits: type check, lint, 183 unit, build, 36 flow and 118 browser tests, 0 audit findings.
