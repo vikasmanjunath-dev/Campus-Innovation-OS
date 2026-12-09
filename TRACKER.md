@@ -105,7 +105,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-090 | M4 | time the department summary in demo mode end to end (baseline for KR4.1) | measure | P2 | 3 | ✅ | — | 1 click, 0.1 s to a saved CSV from the department page (demo, local); a person still has to open it | KR4.1 |
 | T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ✅ | — | tests pass with both emulated | N6 |
 | T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ✅ | — | `npm outdated` output and policy written | R-010 |
-| T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ✅ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
+| T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ⬜ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
 | T-094 | M3 | decide who may read evidence: department admins can decide stage requests (RPC) but cannot open the file | security | P1 | 4 | ✅ | Q7 | policy and `decide_stage_transition` agree; access scenario updated | R-004 |
 | T-095 | M3 | call every server action with malformed input; none throws an unhandled error | security | P1 | 6 | ✅ | — | unit test: each action returns a typed failure | R-005 |
 | T-096 | M3 | per-mentor workload (pending, oldest wait) on the department page | feature | P1 | 5 | ✅ | — | unit test on the counts; flow shows the table | KR3.1, R-009 |
