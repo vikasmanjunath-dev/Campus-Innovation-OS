@@ -107,6 +107,14 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ✅ | — | `npm outdated` output and policy written | R-010 |
 | T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ⬜ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
 | T-094 | M3 | decide who may read evidence: department admins can decide stage requests (RPC) but cannot open the file | security | P1 | 4 | 🟥 | Q7 | policy and `decide_stage_transition` agree; access scenario updated | R-004 |
+| T-095 | M3 | call every server action with malformed input; none throws an unhandled error | security | P1 | 6 | ⬜ | — | unit test: each action returns a typed failure | R-005 |
+| T-096 | M3 | per-mentor workload (pending, oldest wait) on the department page | feature | P1 | 5 | ✅ | — | unit test on the counts; flow shows the table | KR3.1, R-009 |
+| T-097 | M4 | empty-state check: every list page shows a sentence and a next step with no data | ux | P2 | 5 | ⬜ | — | flow test on a fresh account lists pages with no empty message | KR2.1 |
+| T-098 | M3 | dates in the app use one zone and format (Asia/Kolkata) | quality | P2 | 4 | ⬜ | — | unit test on the date helper; grep finds no ad-hoc toLocale calls | KR3.1 |
+| T-099 | M3 | sitemap, robots and canonical tests | seo | P3 | 3 | ✅ | — | unit test: private routes excluded, public routes listed | R-012 |
+| T-100 | M3 | page-level load test against `next start` (not only the database) | perf | P2 | 5 | ⬜ | Docker | p95 per page recorded in blueprint N1 | N1, N7 |
+| T-101 | M3 | run flow suite on Firefox and WebKit | quality | P2 | 4 | 🟥 | owner OK to download browsers | both pass or defects logged | N6 |
+| T-102 | M4 | print stylesheet for the department summary and public profile | feature | P3 | 4 | ⬜ | — | print emulation shows no nav and fits A4 | KR4.1 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
