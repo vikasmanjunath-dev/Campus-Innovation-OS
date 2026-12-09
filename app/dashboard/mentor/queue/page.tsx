@@ -154,7 +154,7 @@ export default function MentorQueuePage() {
             <Card key={item.id} className="border-hairline shadow-xs hover:border-action/30 transition-all">
               <CardHeader className="pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-ink-2">Target Promotion:</span>
                     <StageBadge stage={item.from_stage} />
                     <span className="text-xs font-bold text-ink-2">→</span>

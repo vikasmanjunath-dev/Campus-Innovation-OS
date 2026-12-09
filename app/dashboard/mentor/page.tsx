@@ -157,7 +157,7 @@ export default function MentorDashboardPage() {
               >
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-bold text-ink-2">
                         Transition Request:
                       </span>
@@ -192,10 +192,10 @@ export default function MentorDashboardPage() {
                         {item.evidence_files.map((f) => (
                           <span
                             key={f.id}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-link bg-surface px-2.5 py-1 rounded border border-action/30 shadow-xs"
+                            className="inline-flex max-w-full items-center gap-1 text-xs font-semibold text-link bg-surface px-2.5 py-1 rounded border border-action/30 shadow-xs"
                           >
                             <FileText className="h-3 w-3 text-link" />
-                            <span>{f.file_name}</span>
+                            <span className="min-w-0 truncate">{f.file_name}</span>
                             <span className="text-xs text-ink-2">
                               ({(f.file_size / 1024 / 1024).toFixed(2)} MB)
                             </span>
@@ -307,7 +307,7 @@ export default function MentorDashboardPage() {
                   className="rounded-lg border border-hairline bg-surface p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-bold text-ink">
                         {hist.project_title || "Innovation Project"}
                       </span>

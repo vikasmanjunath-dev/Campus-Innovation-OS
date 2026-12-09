@@ -94,7 +94,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-079 | M4 | dashboard checklist: profile → project → evidence → stage request, hides when done | feature | P1 | 6 | ✅ | — | flow test: new student sees 4 steps, each tick on completion | KR2.1, KR2.3 |
 | T-080 | M4 | mentor hub marks requests waiting >5 days | feature | P1 | 4 | ✅ | — | unit test on the date rule; flow shows the mark | KR3.1, R-009 |
 | T-081 | M3 | WCAG 2.2 target size (≥24 px) check on every route in `tests/flows/a11y.spec.ts` | a11y | P2 | 5 | ✅ | — | test lists offenders; zero left | N6 |
-| T-082 | M3 | visible-focus and 320 px reflow check on every route | a11y | P2 | 5 | ⬜ | — | no horizontal scroll at 320 px; focus ring on every control | N6 |
+| T-082 | M3 | visible-focus and 320 px reflow check on every route | a11y | P2 | 5 | ✅ | — | no horizontal scroll at 320 px; focus ring on every control | N6 |
 | T-083 | M3 | time server actions locally (create project, submit request, decide) p50/p95 | perf | P2 | 6 | ⬜ | Docker | numbers recorded in blueprint N1 | N1 |
 | T-084 | M3 | department report timing at 5,000 projects on the real backend | perf | P2 | 4 | ⬜ | Docker | seconds recorded in blueprint N5 | N5 |
 | T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ⬜ | — | scenario fails if a table gains a policy gap | R-004 |
