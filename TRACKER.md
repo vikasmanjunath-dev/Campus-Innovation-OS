@@ -90,7 +90,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-075 | M3 | load test for 200 concurrent users (`scripts/load-test.mjs`) | perf | P2 | 2 | ✅ | — | local: p95 41 ms, 0 errors at 200 users | N1, N7 |
 | T-076 | M3 | read policies evaluated once per query (`20261207000027`) | perf | P1 | 2 | ✅ | T-075 | same visible rows for every user before and after; SQL and live suites pass | N7, BG27 |
 | T-077 | M3 | CI fails when `npm run docs:api` or `npm run db:consolidate` leaves a diff | ops | P1 | 2 | ✅ | — | job fails on a deliberate stale file, passes on clean | R-006 |
-| T-078 | M4 | `docs/REVIEW_PACK.md`: every policy, definer function, bucket rule, the test covering it, how to run | security | P1 | 4 | ⬜ | — | each policy row names a scenario; reviewer can start without help | R-004, T-027 |
+| T-078 | M4 | `docs/REVIEW_PACK.md`: every policy, definer function, bucket rule, the test covering it, how to run | security | P1 | 4 | ✅ | — | generated `docs/REVIEW_PACK.md` (23 tables, 83 policies, 54 definer functions); CI fails if stale, a table lacks RLS or a definer function lacks a fixed search_path | R-004, T-027 |
 | T-079 | M4 | dashboard checklist: profile → project → evidence → stage request, hides when done | feature | P1 | 6 | ⬜ | — | flow test: new student sees 4 steps, each tick on completion | KR2.1, KR2.3 |
 | T-080 | M4 | mentor hub marks requests waiting >5 days | feature | P1 | 4 | ⬜ | — | unit test on the date rule; flow shows the mark | KR3.1, R-009 |
 | T-081 | M3 | WCAG 2.2 target size (≥24 px) check on every route in `tests/flows/a11y.spec.ts` | a11y | P2 | 5 | ⬜ | — | test lists offenders; zero left | N6 |

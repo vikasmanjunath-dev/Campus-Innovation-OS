@@ -105,3 +105,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: landing size script now fails over the documented budgets (first-load JS 170 kB, 3D 600 kB gz) and runs in CI. Checked on the built files: passes at 8.7 and 167.8; a tightened budget fails. CI run pending.
 - 2026-12-09: all four CI jobs passed for a0252aa, including the landing size check.
 - 2026-12-09: T-077 done: CI step regenerates API docs and the consolidated schema and fails on a diff. Checked: both generators exit 0 and reproduce the committed files; a stale copy is rewritten clean. CI run pending.
+- 2026-12-09: T-078 done: scripts/review-pack.mjs writes docs/REVIEW_PACK.md; finds 0 problems in 23 tables, 83 policies, 54 definer functions. Checked: removing a search_path, a stale file both exit 1. CI run pending.
