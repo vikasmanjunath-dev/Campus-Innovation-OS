@@ -13,6 +13,7 @@
 
 Browser tests need Playwright's Chromium (`npx playwright install chromium`) or `CHROME_PATH`.
 
+The `access` scenario lists, per role and table, how many rows can be read and deleted, plus who may upload to the evidence bucket; any change to those numbers fails until reviewed.
 `tests/sql/expected/` holds the approved output. Lines starting `ERROR` there are attacks that must keep failing. After an intended change run `sh tests/sql/run.sh --update` and review the diff.
 
 CI (`.github/workflows/ci.yml`) runs all of the above, including the real-backend journey on a Supabase built from the migrations (added 1 Dec 2026; first GitHub run passed the same day), checks the generated files and fails on high or critical dependency advisories. First GitHub run passed on 28 Nov 2026.

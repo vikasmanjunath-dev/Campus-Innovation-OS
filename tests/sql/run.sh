@@ -24,11 +24,16 @@ sql consolidated -v ON_ERROR_STOP=1 -f "$ROOT/supabase/production_schema_consoli
 echo "ok consolidated schema"
 
 status=0
-for scenario in stages platform metrics; do
+for scenario in stages platform metrics access; do
   fresh "$scenario"
   for f in "$ROOT"/supabase/migrations/*.sql "$ROOT/supabase/seed.sql"; do
     sql "$scenario" -v ON_ERROR_STOP=1 -f "$f" >/dev/null 2>"$TMP/err" || { echo "FAIL $f"; cat "$TMP/err"; exit 1; }
   done
+  if [ "$scenario" = access ]; then
+    # Build real data with the stages scenario (its output is discarded), then run the access matrix in a new session.
+    cat "$T/vars.sql" "$T/stages.sql" > "$TMP/seed-$scenario.sql"
+    sql "$scenario" -v root="$ROOT" -f "$TMP/seed-$scenario.sql" >/dev/null 2>&1 || true
+  fi
   cat "$T/vars.sql" "$T/$scenario.sql" > "$TMP/$scenario.sql"
   # Strip file positions, generated IDs and PL/pgSQL line numbers so output is stable.
   sql "$scenario" -v root="$ROOT" -f "$TMP/$scenario.sql" 2>&1 \

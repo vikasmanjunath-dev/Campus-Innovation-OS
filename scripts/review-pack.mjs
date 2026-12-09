@@ -6,7 +6,9 @@ const tables = [...sql.matchAll(/CREATE TABLE (?:IF NOT EXISTS )?public\.(\w+)/g
 const rls = new Set([...sql.matchAll(/ALTER TABLE (?:ONLY )?public\.(\w+)\s+ENABLE ROW LEVEL SECURITY/gi)].map((m) => m[1]));
 const pol = new Map();
 for (const m of sql.matchAll(/CREATE POLICY "([^"]+)"\s+ON (?:public|storage)\.(\w+)\s+(?:AS (RESTRICTIVE|PERMISSIVE)\s+)?FOR (\w+)/gi)) {
-  const k = m[2]; pol.set(k, [...(pol.get(k) || []), [m[1], (m[3] === "RESTRICTIVE" ? "RESTRICTIVE " : "") + m[4].toUpperCase()]]);
+  const k = m[2], row = [m[1], (m[3] === "RESTRICTIVE" ? "RESTRICTIVE " : "") + m[4].toUpperCase()];
+  // The schema file repeats a policy when later migrations recreate it; list it once.
+  if (!(pol.get(k) || []).some((r) => r[0] === row[0] && r[1] === row[1])) pol.set(k, [...(pol.get(k) || []), row]);
 }
 const fns = [...sql.matchAll(/CREATE (?:OR REPLACE )?FUNCTION public\.(\w+)\(([^)]*)\)([\s\S]*?)(?:\$\$|\$[a-z_]+\$)/gi)]
   .map((m) => ({ name: m[1], definer: /SECURITY DEFINER/i.test(m[3]), path: /SET search_path/i.test(m[3]) }));

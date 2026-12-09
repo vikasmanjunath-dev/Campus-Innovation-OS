@@ -97,8 +97,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-082 | M3 | visible-focus and 320 px reflow check on every route | a11y | P2 | 5 | ✅ | — | no horizontal scroll at 320 px; focus ring on every control | N6 |
 | T-083 | M3 | time server actions locally (create project, submit request, decide) p50/p95 | perf | P2 | 6 | ⬜ | Docker | numbers recorded in blueprint N1 | N1 |
 | T-084 | M3 | department report timing at 5,000 projects on the real backend | perf | P2 | 4 | ⬜ | Docker | seconds recorded in blueprint N5 | N5 |
-| T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ⬜ | — | scenario fails if a table gains a policy gap | R-004 |
-| T-086 | M3 | storage rules scenario: evidence readable only by owner, mentor, department staff | security | P1 | 4 | ⬜ | — | scenario passes; other student refused | R-004, R-008 |
+| T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ✅ | — | scenario fails if a table gains a policy gap | R-004 |
+| T-086 | M3 | storage rules scenario: evidence readable only by owner, mentor, department staff | security | P1 | 4 | ✅ | — | scenario passes; other student refused | R-004, R-008 |
 | T-087 | M3 | input fuzz test for every server action schema (random and hostile strings) | security | P2 | 6 | ✅ | — | unit test: no schema accepts over-length or control input | R-005 |
 | T-088 | M4 | `docs/SURVEY.md`: trust survey (≥8 questions) and timed-report protocol | research | P1 | 3 | ✅ | — | questions map to KR3.3 and KR4.1 | KR3.3, KR4.1 |
 | T-089 | M3 | `scripts/health-check.mjs` for an external uptime monitor; runbook steps | ops | P2 | 3 | ✅ | — | exits 1 on non-200 or slow reply; test with local server | N3, R-013 |
@@ -106,6 +106,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ✅ | — | tests pass with both emulated | N6 |
 | T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ✅ | — | `npm outdated` output and policy written | R-010 |
 | T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ⬜ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
+| T-094 | M3 | decide who may read evidence: department admins can decide stage requests (RPC) but cannot open the file | security | P1 | 4 | 🟥 | Q7 | policy and `decide_stage_transition` agree; access scenario updated | R-004 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
@@ -114,6 +115,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | Q2 (B01) | Confirm: anonymise the person, keep verified decisions 3 years? (built on this default) | yes | T-024 |
 | Q3 (B03) | Which Supabase project and host? | free-tier Supabase Mumbai + Vercel, created by you; **deferred by you 2026-12-09 (will do later)** | T-020 |
 | Q5 (B02) | Email provider? | none for the pilot (D-003) | parked |
+| Q7 | May a department admin open the evidence of requests in their department? Today they can decide a request but cannot see its file (`tests/sql/expected/access.txt`). | no: keep files to the team and assigned mentor, and limit deciding to the assigned mentor | T-094 |
 
 ## Decision log
 D-001…D-007: blueprint §14.

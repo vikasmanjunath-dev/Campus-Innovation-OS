@@ -114,3 +114,5 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: T-088 done: docs/SURVEY.md (8 questions mapped to KR3.3, KR3.1; scoring rule; timed-report protocol for KR4.1).
 - 2026-12-09: T-091 closed as already covered: colour contrast checks dark pairs (scripts/contrast.mjs); e2e emulates dark and reduced motion (dialogs-a11y, focus specs).
 - 2026-12-09: T-090 done: department summary export takes 1 click and 108 ms in demo mode (local). Human time is measured in the pilot (docs/SURVEY.md).
+- 2026-12-09: T-085 done: SQL scenario `access` records rows each of 6 roles reads and can delete in every table after real data is built; found: department admin can decide a stage request but cannot read its evidence (T-094, Q7). Review pack lists each policy once.
+- 2026-12-09: T-086 done: access scenario also covers evidence uploads (other student, assigned mentor, anon all refused; own folder allowed). Changing an expected number makes the scenario fail (checked).
