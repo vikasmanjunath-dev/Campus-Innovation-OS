@@ -91,6 +91,7 @@ jobs:
           cache-dependency-path: landing/package-lock.json
       - run: npm ci
       - run: npm run build
+      - run: npm run size
       # The runner image ships Google Chrome, which the test config uses.
       - run: npm test
       - run: npm audit --audit-level=high

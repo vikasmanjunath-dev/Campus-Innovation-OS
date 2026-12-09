@@ -100,3 +100,6 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: CI app, database and live jobs passed for 46290d3.
 - 2026-12-09: all four CI jobs passed for b7e4839, including the first landing run.
 - 2026-12-09: CI token limited to reading code. Not yet run; verify on next push.
+- 2026-12-09: all four CI jobs passed for 00b5ec4 with the read-only token.
+- 2026-12-09 status: done T-058…T-076, CI (app, database, live, landing) green on 00b5ec4 · doing nothing unblocked · blocked T-020, T-021, T-047 (hosting, deferred by owner), T-024 (sponsor), T-027 (reviewer) · bugs open 0 (BG1–BG27 verified) · next: mentor test by 12-18, re-baseline M3 if hosting stays open.
+- 2026-12-09: landing size script now fails over the documented budgets (first-load JS 170 kB, 3D 600 kB gz) and runs in CI. Checked on the built files: passes at 8.7 and 167.8; a tightened budget fails. CI run pending.
