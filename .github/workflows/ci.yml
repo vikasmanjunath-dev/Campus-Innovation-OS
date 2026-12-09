@@ -21,6 +21,7 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - run: npm run size
       - run: npx playwright install --with-deps chromium
       - run: npm run test:claims
       - run: npm run test:contrast
@@ -72,6 +73,7 @@ jobs:
           echo "LIVE_MAIL_URL=$(sed -nE 's/^(MAILPIT|INBUCKET)_URL="(.*)"/\2/p' /tmp/keys.env | head -1)" >> "$GITHUB_ENV"
           echo "LIVE_DB_CONTAINER=$(docker ps --format '{{.Names}}' | grep '^supabase_db_')" >> "$GITHUB_ENV"
       - run: npm run build
+      - run: npm run size
       - name: Journey on the real backend
         run: |
           npx next start -p 3125 > /tmp/app.log 2>&1 &
@@ -91,6 +93,7 @@ jobs:
           cache-dependency-path: landing/package-lock.json
       - run: npm ci
       - run: npm run build
+      - run: npm run size
       # The runner image ships Google Chrome, which the test config uses.
       - run: npm test
       - run: npm audit --audit-level=high
