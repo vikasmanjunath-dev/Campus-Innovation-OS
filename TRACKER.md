@@ -95,8 +95,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-080 | M4 | mentor hub marks requests waiting >5 days | feature | P1 | 4 | ✅ | — | unit test on the date rule; flow shows the mark | KR3.1, R-009 |
 | T-081 | M3 | WCAG 2.2 target size (≥24 px) check on every route in `tests/flows/a11y.spec.ts` | a11y | P2 | 5 | ✅ | — | test lists offenders; zero left | N6 |
 | T-082 | M3 | visible-focus and 320 px reflow check on every route | a11y | P2 | 5 | ✅ | — | no horizontal scroll at 320 px; focus ring on every control | N6 |
-| T-083 | M3 | time server actions locally (create project, submit request, decide) p50/p95 | perf | P2 | 6 | ⬜ | Docker | numbers recorded in blueprint N1 | N1 |
-| T-084 | M3 | department report timing at 5,000 projects on the real backend | perf | P2 | 4 | ⬜ | Docker | seconds recorded in blueprint N5 | N5 |
+| T-083 | M3 | time server actions locally (create project, submit request, decide) p50/p95 | perf | P2 | 6 | ✅ | Docker | numbers recorded in blueprint N1 | N1 |
+| T-084 | M3 | department report timing at 5,000 projects on the real backend | perf | P2 | 4 | ✅ | Docker | seconds recorded in blueprint N5 | N5 |
 | T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ✅ | — | scenario fails if a table gains a policy gap | R-004 |
 | T-086 | M3 | storage rules scenario: evidence readable only by owner, mentor, department staff | security | P1 | 4 | ✅ | — | scenario passes; other student refused | R-004, R-008 |
 | T-087 | M3 | input fuzz test for every server action schema (random and hostile strings) | security | P2 | 6 | ✅ | — | unit test: no schema accepts over-length or control input | R-005 |
@@ -112,7 +112,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-097 | M4 | empty-state check: every list page shows a sentence and a next step with no data | ux | P2 | 5 | ✅ | — | flow test on a fresh account lists pages with no empty message | KR2.1 |
 | T-098 | M3 | dates in the app use one zone and format (Asia/Kolkata) | quality | P2 | 4 | ✅ | — | unit test on the date helper; grep finds no ad-hoc toLocale calls | KR3.1 |
 | T-099 | M3 | sitemap, robots and canonical tests | seo | P3 | 3 | ✅ | — | unit test: private routes excluded, public routes listed | R-012 |
-| T-100 | M3 | page-level load test against `next start` (not only the database) | perf | P2 | 5 | ⬜ | Docker | p95 per page recorded in blueprint N1 | N1, N7 |
+| T-100 | M3 | page-level load test against `next start` (not only the database) | perf | P2 | 5 | ✅ | Docker | p95 per page recorded in blueprint N1 | N1, N7 |
 | T-101 | M3 | run flow suite on Firefox and WebKit | quality | P2 | 4 | 🟥 | owner OK to download browsers | both pass or defects logged | N6 |
 | T-102 | M4 | print stylesheet for the department summary and public profile | feature | P3 | 4 | ✅ | — | print emulation shows no nav and fits A4 | KR4.1 |
 
