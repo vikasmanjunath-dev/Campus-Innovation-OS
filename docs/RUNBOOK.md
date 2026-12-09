@@ -54,7 +54,7 @@ The function also replaces the sign-in email, clears the stored name, ends sessi
 `pg_dump -Fc`, then `pg_restore` as `supabase_admin` into an empty database: no errors, row, policy, trigger and function counts matched, 1 s on seed-sized data. Restoring as `postgres` fails on Supabase's system objects. Evidence file contents are in Storage, not in this dump: see Evidence files below. Not yet done on a hosted project.
 
 ## Health and alerts
-Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
+From any machine with Node 22 (cron, a CI schedule): `node scripts/health-check.mjs https://<app url> 3000` prints OK or FAIL and exits 1 when the reply is not 200 with `ok`, is slower than 3000 ms, or does not arrive within 8 s. Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
 
 ## Backup
 `DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. `pg_dump` must be at least the server's major version (Supabase runs 17). With the service key set the script also copies evidence files to `<dir>/evidence`; without it, it warns that they are not backed up.
