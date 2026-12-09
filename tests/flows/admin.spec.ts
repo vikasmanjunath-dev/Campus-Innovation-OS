@@ -47,9 +47,12 @@ test("a department with members cannot be deleted", async ({ page }) => {
 
 test("search the roster and read the monthly trend", async ({ page }) => {
   await page.goto("/dashboard/department/members");
-  await page.getByRole("searchbox", { name: "Search members" }).fill("vikram");
+  // Retried: a fill typed before the page hydrates is lost (seen on WebKit).
+  await expect(async () => {
+    await page.getByRole("searchbox", { name: "Search members" }).fill("vikram");
+    await expect(page.getByText("Aarav Sharma", { exact: true })).toHaveCount(0, { timeout: 1000 });
+  }).toPass();
   await expect(page.getByRole("listitem").filter({ hasText: "Vikram Rathi" })).toBeVisible();
-  await expect(page.getByText("Aarav Sharma", { exact: true })).toHaveCount(0);
   await page.getByRole("searchbox", { name: "Search members" }).fill("nobody");
   await expect(page.getByText("No members match.")).toBeVisible();
   await page.goto("/dashboard/department");

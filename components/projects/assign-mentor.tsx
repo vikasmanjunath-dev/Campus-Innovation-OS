@@ -36,7 +36,7 @@ export function AssignMentor({ projectId, departmentId, onAssigned }: { projectI
         id="assign-mentor"
         value={mentorId}
         onChange={(e) => setMentorId(e.target.value)}
-        className="rounded-lg border border-hairline bg-surface px-2 py-1.5 text-ink"
+        className="rounded-lg border border-hairline bg-surface px-2 py-1.5 h-8 text-ink"
       >
         <option value="">Choose…</option>
         {mentors.map((m) => (
