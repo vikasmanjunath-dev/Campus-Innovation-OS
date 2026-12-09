@@ -100,3 +100,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: CI app, database and live jobs passed for 46290d3.
 - 2026-12-09: all four CI jobs passed for b7e4839, including the first landing run.
 - 2026-12-09: CI token limited to reading code. Not yet run; verify on next push.
+- 2026-12-09: all four CI jobs passed for 00b5ec4 with the read-only token.
