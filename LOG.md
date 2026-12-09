@@ -117,3 +117,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: T-085 done: SQL scenario `access` records rows each of 6 roles reads and can delete in every table after real data is built; found: department admin can decide a stage request but cannot read its evidence (T-094, Q7). Review pack lists each policy once.
 - 2026-12-09: T-086 done: access scenario also covers evidence uploads (other student, assigned mentor, anon all refused; own folder allowed). Changing an expected number makes the scenario fail (checked).
 - 2026-12-09: T-096 found already built (mentor workload table). T-099 done: sitemap now lists the three audience pages, robots skips /api/; 3 unit tests. 192 unit, tsc, eslint pass.
+- 2026-12-09: all four CI jobs passed for 333e3c8 (new tests, review pack, stale-file and access-matrix checks).
