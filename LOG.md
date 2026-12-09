@@ -119,3 +119,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: T-096 found already built (mentor workload table). T-099 done: sitemap now lists the three audience pages, robots skips /api/; 3 unit tests. 192 unit, tsc, eslint pass.
 - 2026-12-09: all four CI jobs passed for 333e3c8 (new tests, review pack, stale-file and access-matrix checks).
 - 2026-12-09: T-095 done: unit test calls all 61 public server actions with 11 hostile argument sets (demo mode); 4 crashed with a TypeError on missing input (searchStudents, reassignMentor, assignMentor, setMilestoneDone), now refuse. 253 unit, tsc, eslint pass. Live-mode paths not exercised.
+- 2026-12-09: T-098 done: lib/format.ts gives one date format (9 Dec 2026) and time in India time; replaced 7 viewer-locale calls (toLocaleDateString) so dates no longer differ by browser. 256 unit, 38 flow, 118 browser tests, build, tsc, eslint pass.

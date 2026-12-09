@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { Users, Clock, Send, Sparkles, Briefcase } from "lucide-react";
+import { formatDate } from "@/lib/format";
 
 interface OpportunityCardProps {
   opportunity: CollaborationOpportunity;
@@ -87,7 +88,7 @@ export function OpportunityCard({
         {/* Bottom CTA */}
         <div className="flex items-center justify-between pt-2 border-t border-hairline">
           <span className="text-xs text-ink-2">
-            Posted {new Date(opportunity.created_at).toLocaleDateString()}
+            Posted {formatDate(opportunity.created_at)}
           </span>
 
           <Button

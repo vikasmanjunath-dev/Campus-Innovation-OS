@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { SAMPLE_ACHIEVEMENTS } from "@/lib/department/sample";
+import { formatDate } from "@/lib/format";
 
 
 export default function DepartmentVerifiedAchievementsPage() {
@@ -124,7 +125,7 @@ export default function DepartmentVerifiedAchievementsPage() {
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-hairline text-xs text-ink-2">
-                <span>Achieved on {new Date(item.achieved_on).toLocaleDateString()}</span>
+                <span>Achieved on {formatDate(item.achieved_on)}</span>
                 <span className="text-success-ink font-semibold">Audited in Department Record</span>
               </div>
             </CardContent>
