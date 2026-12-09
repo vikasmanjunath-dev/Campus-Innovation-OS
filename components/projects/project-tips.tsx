@@ -144,7 +144,7 @@ export function ProjectTips({ projectId, stage, className = "" }: ProjectTipsPro
                   <button
                     type="button"
                     aria-label={isDone ? "Mark tip incomplete" : "Mark tip complete"}
-                    className="shrink-0 text-ink-2 group-hover:text-link transition-colors"
+                    className="inline-flex min-h-[24px] min-w-[24px] shrink-0 items-center justify-center text-ink-2 group-hover:text-link transition-colors"
                   >
                     {isDone ? (
                       <CheckCircle2 className="h-4 w-4 text-success-ink fill-success-soft" />

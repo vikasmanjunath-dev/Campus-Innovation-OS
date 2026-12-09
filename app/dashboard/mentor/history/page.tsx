@@ -51,7 +51,7 @@ export default function MentorHistoryPage() {
         <div>
           <Link
             href="/dashboard/mentor"
-            className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+            className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Overview</span>

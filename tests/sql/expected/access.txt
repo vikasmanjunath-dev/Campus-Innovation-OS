@@ -1,0 +1,24 @@
+legend: number = rows, -1 = permission denied
+READ
+anon achievements=0 audit_events=0 collaboration_applications=0 collaboration_invitations=0 collaboration_opportunities=0 deletion_requests=0 departments=0 evidence_files=0 institutions=0 memberships=0 notifications=-1 profiles=0 project_feedback=0 project_members=0 project_milestones=0 project_points=0 project_stage_history=0 projects=0 rate_events=0 reviews=0 stage_requests=0 stage_requirements=0 waitlist_signups=0 storage.objects=-1
+owner-student achievements=1 audit_events=0 collaboration_applications=0 collaboration_invitations=0 collaboration_opportunities=0 deletion_requests=0 departments=2 evidence_files=1 institutions=2 memberships=1 notifications=2 profiles=1 project_feedback=0 project_members=1 project_milestones=0 project_points=1 project_stage_history=1 projects=1 rate_events=0 reviews=2 stage_requests=1 stage_requirements=0 waitlist_signups=0 storage.objects=1
+other-student achievements=0 audit_events=0 collaboration_applications=0 collaboration_invitations=0 collaboration_opportunities=0 deletion_requests=0 departments=2 evidence_files=0 institutions=2 memberships=1 notifications=0 profiles=1 project_feedback=0 project_members=0 project_milestones=0 project_points=0 project_stage_history=0 projects=0 rate_events=0 reviews=0 stage_requests=0 stage_requirements=0 waitlist_signups=0 storage.objects=0
+assigned-mentor achievements=1 audit_events=0 collaboration_applications=0 collaboration_invitations=0 collaboration_opportunities=0 deletion_requests=0 departments=2 evidence_files=1 institutions=2 memberships=1 notifications=3 profiles=2 project_feedback=0 project_members=1 project_milestones=0 project_points=0 project_stage_history=1 projects=1 rate_events=0 reviews=1 stage_requests=1 stage_requirements=0 waitlist_signups=0 storage.objects=1
+other-mentor achievements=1 audit_events=0 collaboration_applications=0 collaboration_invitations=0 collaboration_opportunities=0 deletion_requests=0 departments=2 evidence_files=0 institutions=2 memberships=1 notifications=2 profiles=2 project_feedback=0 project_members=0 project_milestones=0 project_points=0 project_stage_history=0 projects=0 rate_events=0 reviews=1 stage_requests=0 stage_requirements=0 waitlist_signups=0 storage.objects=0
+department-admin achievements=1 audit_events=0 collaboration_applications=0 collaboration_invitations=0 collaboration_opportunities=0 deletion_requests=0 departments=2 evidence_files=0 institutions=2 memberships=5 notifications=0 profiles=5 project_feedback=0 project_members=1 project_milestones=0 project_points=0 project_stage_history=1 projects=1 rate_events=0 reviews=2 stage_requests=1 stage_requirements=0 waitlist_signups=0 storage.objects=0
+DELETE (rolled back)
+other-student notifications=-1
+other-mentor notifications=-1
+assigned-mentor notifications=-1
+owner-student notifications=-1
+department-admin notifications=-1
+anon notifications=-1 storage.objects=-1
+UPLOAD to the evidence bucket
+other-student writing into another student folder must fail
+ERROR:  new row violates row-level security policy for table "objects"
+other-student writing into own folder is allowed
+ok
+assigned mentor writing into another student folder must fail
+ERROR:  new row violates row-level security policy for table "objects"
+anon upload must fail
+ERROR:  permission denied for table objects

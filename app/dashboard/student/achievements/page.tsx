@@ -77,7 +77,7 @@ export default function StudentAchievementsPage() {
             <Link
               href="/dashboard/student"
               aria-label="Back"
-              className="text-ink-2 hover:text-ink-2 transition-colors"
+              className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink-2 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>

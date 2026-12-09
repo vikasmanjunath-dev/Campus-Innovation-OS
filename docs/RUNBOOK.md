@@ -54,7 +54,7 @@ The function also replaces the sign-in email, clears the stored name, ends sessi
 `pg_dump -Fc`, then `pg_restore` as `supabase_admin` into an empty database: no errors, row, policy, trigger and function counts matched, 1 s on seed-sized data. Restoring as `postgres` fails on Supabase's system objects. Evidence file contents are in Storage, not in this dump: see Evidence files below. Not yet done on a hosted project.
 
 ## Health and alerts
-Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
+From any machine with Node 22 (cron, a CI schedule): `node scripts/health-check.mjs https://<app url> 3000` prints OK or FAIL and exits 1 when the reply is not 200 with `ok`, is slower than 3000 ms, or does not arrive within 8 s. Point an uptime monitor at `/api/health`: 200 `{"ok":true}`, or 503 within 5 s when the database does not answer.
 
 ## Backup
 `DATABASE_URL=... sh scripts/backup.sh <dir>`; add `RESTORE_URL=<empty scratch database>` to prove the dump restores. Treat dumps as personal data. `pg_dump` must be at least the server's major version (Supabase runs 17). With the service key set the script also copies evidence files to `<dir>/evidence`; without it, it warns that they are not backed up.
@@ -87,3 +87,10 @@ Exit 1 lists files that could not be copied; treat a missing file as a guardrail
 
 ## Backup and rollback
 Use Supabase backups (plan dependent). There are no down migrations; restore from backup to roll back a schema change.
+
+## Dependencies (monthly)
+1. `npm audit --audit-level=high` (CI runs it on every push; must stay at 0).
+2. `npm outdated`; apply updates inside the allowed ranges with `npm update`, then run `npm test`, `npm run build`, `npm run test:e2e`, `npm run test:flows`, and push `ci/snapshot` to confirm CI.
+3. Majors one at a time on their own commit, with the suites above; never bundle them with fixes.
+
+State on 2026-12-09: audit 0 findings; 17 packages have in-range updates (including next 16.5.1, @supabase/supabase-js 2.120.0, @playwright/test 1.65.2); majors waiting: @hookform/resolvers 7, @supabase/ssr 0.12, eslint 10, framer-motion 15, jsdom 31, lucide-react 1, tailwindcss 4, typescript 7, @types/node 26, tailwind-merge 3.

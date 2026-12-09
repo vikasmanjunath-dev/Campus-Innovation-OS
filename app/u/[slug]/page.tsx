@@ -45,7 +45,7 @@ export default async function PublicProfilePage({ params }: Props) {
           <div className="pt-2">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-link hover:underline"
+              className="inline-flex min-h-[24px] items-center gap-1.5 text-xs font-semibold text-link hover:underline"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Campus Innovation OS</span>
@@ -68,7 +68,7 @@ export default async function PublicProfilePage({ params }: Props) {
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-link hover:text-link"
+            className="inline-flex min-h-[24px] items-center gap-1.5 text-xs font-semibold text-link hover:text-link"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Campus Innovation OS</span>
@@ -134,7 +134,7 @@ export default async function PublicProfilePage({ params }: Props) {
                   href={profile.github_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-ink font-medium"
+                  className="flex min-h-[24px] items-center gap-1.5 hover:text-ink font-medium"
                 >
                   <Github className="h-4 w-4" />
                   <span>GitHub</span>
@@ -145,7 +145,7 @@ export default async function PublicProfilePage({ params }: Props) {
                   href={profile.linkedin_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-ink font-medium"
+                  className="flex min-h-[24px] items-center gap-1.5 hover:text-ink font-medium"
                 >
                   <Linkedin className="h-4 w-4" />
                   <span>LinkedIn</span>
@@ -156,7 +156,7 @@ export default async function PublicProfilePage({ params }: Props) {
                   href={profile.website_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 hover:text-ink font-medium"
+                  className="flex min-h-[24px] items-center gap-1.5 hover:text-ink font-medium"
                 >
                   <Globe className="h-4 w-4" />
                   <span>Portfolio</span>

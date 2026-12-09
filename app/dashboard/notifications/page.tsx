@@ -22,7 +22,7 @@ export default function NotificationsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
         <h1 className="text-xl font-bold tracking-tight text-ink md:text-2xl">Notifications</h1>
         <div className="flex items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-ink">
+          <label className="flex min-h-[24px] items-center gap-2 text-xs text-ink">
             <input type="checkbox" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} />
             Unread only
           </label>

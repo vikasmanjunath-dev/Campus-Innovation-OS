@@ -10,12 +10,12 @@ export const userRoleSchema = z.enum([
 
 export const loginSchema = z.object({
   email: z.string().email("Valid institutional or registered email required"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  password: z.string().min(6, "Password must be at least 6 characters").max(128, "Password must be at most 128 characters"),
 });
 
 export const signupSchema = z.object({
   email: z.string().email("Valid institutional or registered email required"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
+  password: z.string().min(8, "Password must be at least 8 characters").max(128, "Password must be at most 128 characters"),
   displayName: z.string().min(2, "Full name must be at least 2 characters").max(60),
   role: z.enum(["student", "mentor"], {
     error: "Only student or faculty mentor roles can be requested during signup",

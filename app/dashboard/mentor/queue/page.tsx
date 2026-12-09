@@ -64,7 +64,7 @@ export default function MentorQueuePage() {
           <div className="flex items-center gap-2">
             <Link
               href="/dashboard/mentor"
-              className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+              className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Overview</span>
@@ -154,7 +154,7 @@ export default function MentorQueuePage() {
             <Card key={item.id} className="border-hairline shadow-xs hover:border-action/30 transition-all">
               <CardHeader className="pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <span className="text-xs font-bold text-ink-2">Target Promotion:</span>
                     <StageBadge stage={item.from_stage} />
                     <span className="text-xs font-bold text-ink-2">→</span>

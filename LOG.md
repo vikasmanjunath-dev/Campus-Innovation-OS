@@ -103,3 +103,17 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: all four CI jobs passed for 00b5ec4 with the read-only token.
 - 2026-12-09 status: done T-058…T-076, CI (app, database, live, landing) green on 00b5ec4 · doing nothing unblocked · blocked T-020, T-021, T-047 (hosting, deferred by owner), T-024 (sponsor), T-027 (reviewer) · bugs open 0 (BG1–BG27 verified) · next: mentor test by 12-18, re-baseline M3 if hosting stays open.
 - 2026-12-09: landing size script now fails over the documented budgets (first-load JS 170 kB, 3D 600 kB gz) and runs in CI. Checked on the built files: passes at 8.7 and 167.8; a tightened budget fails. CI run pending.
+- 2026-12-09: all four CI jobs passed for a0252aa, including the landing size check.
+- 2026-12-09: T-077 done: CI step regenerates API docs and the consolidated schema and fails on a diff. Checked: both generators exit 0 and reproduce the committed files; a stale copy is rewritten clean. CI run pending.
+- 2026-12-09: T-078 done: scripts/review-pack.mjs writes docs/REVIEW_PACK.md; finds 0 problems in 23 tables, 83 policies, 54 definer functions. Checked: removing a search_path, a stale file both exit 1. CI run pending.
+- 2026-12-09: T-081 done: new flow test for WCAG 2.2 target size found 24 undersized controls (icon buttons 12–16 px, text links 18 px, tabs 22 px, checkbox labels); fixed with 24 px minimums in 18 files. 37 flow, 184 unit tests, tsc, eslint pass; build ok.
+- 2026-12-09: T-082 done: new flow test (320 px reflow, focus ring) found sideways scrolling on 3 mentor/department pages; fixed wrapping, segmented control scroll and long file-name chip. 38 flow, 118 browser tests, tsc, eslint pass.
+- 2026-12-09: T-087 done: unit test walks every input schema and requires a limit on each text field; it found 7 unbounded fields (passwords, evidence file names and paths) now capped at 128, 255 and 512. 185 unit tests, tsc, eslint pass; removing a cap makes the test fail.
+- 2026-12-09: T-089 done: scripts/health-check.mjs (exit 1 on non-200, bad body, over 3000 ms, no reply); 4 unit tests against local servers; RUNBOOK step. 189 unit, tsc, eslint pass.
+- 2026-12-09: T-092 done: RUNBOOK monthly dependency steps and the 2026-12-09 state (audit 0; 17 in-range updates; 10 majors waiting). T-093 opened to apply the in-range updates.
+- 2026-12-09: T-088 done: docs/SURVEY.md (8 questions mapped to KR3.3, KR3.1; scoring rule; timed-report protocol for KR4.1).
+- 2026-12-09: T-091 closed as already covered: colour contrast checks dark pairs (scripts/contrast.mjs); e2e emulates dark and reduced motion (dialogs-a11y, focus specs).
+- 2026-12-09: T-090 done: department summary export takes 1 click and 108 ms in demo mode (local). Human time is measured in the pilot (docs/SURVEY.md).
+- 2026-12-09: T-085 done: SQL scenario `access` records rows each of 6 roles reads and can delete in every table after real data is built; found: department admin can decide a stage request but cannot read its evidence (T-094, Q7). Review pack lists each policy once.
+- 2026-12-09: T-086 done: access scenario also covers evidence uploads (other student, assigned mentor, anon all refused; own folder allowed). Changing an expected number makes the scenario fail (checked).
+- 2026-12-09: T-096 found already built (mentor workload table). T-099 done: sitemap now lists the three audience pages, robots skips /api/; 3 unit tests. 192 unit, tsc, eslint pass.

@@ -7,12 +7,13 @@
 | Unit | `npm test` | 183 passed |
 | Build | `npm run build` | compiles |
 | Browser | `npm run test:e2e` | 118 passed |
-| Demo journeys (after build) | `npm run test:flows` | 36 passed |
+| Demo journeys (after build) | `npm run test:flows` | 38 passed |
 | Real backend (local Supabase) | `npm run test:live` | 19 passed |
 | Database scenarios (needs local PostgreSQL tools on PATH) | `npm run test:sql` | pass; also applies the consolidated schema to a fresh database |
 
 Browser tests need Playwright's Chromium (`npx playwright install chromium`) or `CHROME_PATH`.
 
+The `access` scenario lists, per role and table, how many rows can be read and deleted, plus who may upload to the evidence bucket; any change to those numbers fails until reviewed.
 `tests/sql/expected/` holds the approved output. Lines starting `ERROR` there are attacks that must keep failing. After an intended change run `sh tests/sql/run.sh --update` and review the diff.
 
 CI (`.github/workflows/ci.yml`) runs all of the above, including the real-backend journey on a Supabase built from the migrations (added 1 Dec 2026; first GitHub run passed the same day), checks the generated files and fails on high or critical dependency advisories. First GitHub run passed on 28 Nov 2026.

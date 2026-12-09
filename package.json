@@ -11,6 +11,7 @@
     "test": "vitest run",
     "db:consolidate": "node scripts/consolidate-schema.mjs",
     "docs:api": "node scripts/gen-api-docs.mjs",
+    "docs:review": "node scripts/review-pack.mjs",
     "test:watch": "vitest",
     "test:contrast": "node scripts/contrast.mjs",
     "test:claims": "node scripts/check-claims.mjs",
