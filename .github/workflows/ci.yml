@@ -74,3 +74,20 @@ jobs:
           npx next start -p 3125 > /tmp/app.log 2>&1 &
           curl -sf --retry 20 --retry-delay 1 --retry-connrefused -o /dev/null http://localhost:3125/login
           npm run test:live
+  landing:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: landing
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: landing/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      # The runner image ships Google Chrome, which the test config uses.
+      - run: npm test
+      - run: npm audit --audit-level=high

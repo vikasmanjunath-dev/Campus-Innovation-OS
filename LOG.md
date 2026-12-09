@@ -95,3 +95,6 @@ Append-only: date, change, test result, commit.
 - 2026-12-08: unit test added so repeated headers in vercel.json and next.config.js cannot drift; 184 unit tests pass.
 - 2026-12-08: pushed 8d0b294 to ci/snapshot; CI app, database and live jobs passed.
 - 2026-12-08: CI app job now also runs the page-claims and colour-contrast checks (both pass locally).
+- 2026-12-09: pushed 46290d3 to ci/snapshot; tracker reconciled.
+- 2026-12-09: added a CI job for the landing page (build, its browser suite, audit). Not yet run; verify on next push.
+- 2026-12-09: CI app, database and live jobs passed for 46290d3.
