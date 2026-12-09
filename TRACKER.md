@@ -95,7 +95,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 |---|---|---|---|
 | Q1 | Which department and sponsor, starting when? | one CSE department, 25 students, from 2027-01-11 | T-024 |
 | Q2 (B01) | Confirm: anonymise the person, keep verified decisions 3 years? (built on this default) | yes | T-024 |
-| Q3 (B03) | Which Supabase project and host? | free-tier Supabase Mumbai + Vercel, created by you | T-020 |
+| Q3 (B03) | Which Supabase project and host? | free-tier Supabase Mumbai + Vercel, created by you; **you committed 2026-12-09: by 2026-12-12** | T-020 |
 | Q5 (B02) | Email provider? | none for the pilot (D-003) | parked |
 
 ## Decision log
