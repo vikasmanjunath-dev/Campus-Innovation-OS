@@ -21,6 +21,7 @@ import {
 import { useShowMore } from "@/components/ui/show-more";
 import { SAMPLE_ACHIEVEMENTS } from "@/lib/department/sample";
 import { formatDate } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 
 export default function DepartmentVerifiedAchievementsPage() {
@@ -86,6 +87,13 @@ export default function DepartmentVerifiedAchievementsPage() {
       </div>
 
       {/* Cards list */}
+      {filtered.length === 0 && (
+        <EmptyState
+          icon={Award}
+          title="No achievements to show"
+          description="Verified and submitted achievements from your department appear here. Change the filters or check back after students submit."
+        />
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {visible.map((item) => (
           <Card key={item.id} className="border-hairline shadow-xs flex flex-col justify-between">
