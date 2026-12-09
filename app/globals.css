@@ -389,3 +389,12 @@
 @media print {
   .mesh, .glass { display: none !important; }
 }
+
+/* ── Print and save-as-PDF (department summary, public profile): content only, on white, A4. */
+@page { size: A4; margin: 14mm; }
+@media print {
+  body { background: #fff !important; }
+  nav, main button, main [role="tab"], main [role="radiogroup"] { display: none !important; }
+  #main { max-width: none !important; padding: 0 !important; }
+  tr, article, section { break-inside: avoid; }
+}

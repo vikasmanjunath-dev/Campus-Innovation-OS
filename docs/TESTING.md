@@ -7,7 +7,7 @@
 | Unit | `npm test` | 183 passed |
 | Build | `npm run build` | compiles |
 | Browser | `npm run test:e2e` | 118 passed |
-| Demo journeys (after build) | `npm run test:flows` | 38 passed |
+| Demo journeys (after build) | `npm run test:flows` | 43 passed |
 | Real backend (local Supabase) | `npm run test:live` | 19 passed |
 | Database scenarios (needs local PostgreSQL tools on PATH) | `npm run test:sql` | pass; also applies the consolidated schema to a fresh database |
 

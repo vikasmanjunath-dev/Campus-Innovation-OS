@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
+import { formatDate } from "@/lib/format";
 
 export default function MentorProjectsPage() {
   const [projects, setProjects] = React.useState<Project[]>([]);
@@ -126,7 +127,7 @@ export default function MentorProjectsPage() {
 
                 <div className="flex items-center justify-between pt-2 border-t border-hairline">
                   <span className="text-xs text-ink-2">
-                    Updated {new Date(proj.updated_at).toLocaleDateString()}
+                    Updated {formatDate(proj.updated_at)}
                   </span>
 
                   <ButtonLink href={`/dashboard/student/projects/${proj.id}`} variant="tertiary" size="sm" chevron={false} className="gap-1.5">

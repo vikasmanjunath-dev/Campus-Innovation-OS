@@ -18,7 +18,8 @@ const type = async (page: Page, target: Locator, text: string) => {
   await page.keyboard.type(text);
 };
 
-test("create a project, request a stage and approve it with the keyboard only", async ({ page }) => {
+test("create a project, request a stage and approve it with the keyboard only", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari skips buttons when pressing Tab unless the user turns that on");
   const d = page.getByRole("dialog");
   await page.goto("/dashboard/student/projects?new=1");
   await type(page, d.getByLabel(/Project title/), "Keyboard Rover");

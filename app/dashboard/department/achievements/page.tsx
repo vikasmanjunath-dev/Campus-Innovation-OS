@@ -20,6 +20,8 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { SAMPLE_ACHIEVEMENTS } from "@/lib/department/sample";
+import { formatDate } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 
 export default function DepartmentVerifiedAchievementsPage() {
@@ -85,6 +87,13 @@ export default function DepartmentVerifiedAchievementsPage() {
       </div>
 
       {/* Cards list */}
+      {filtered.length === 0 && (
+        <EmptyState
+          icon={Award}
+          title="No achievements to show"
+          description="Verified and submitted achievements from your department appear here. Change the filters or check back after students submit."
+        />
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {visible.map((item) => (
           <Card key={item.id} className="border-hairline shadow-xs flex flex-col justify-between">
@@ -124,7 +133,7 @@ export default function DepartmentVerifiedAchievementsPage() {
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-hairline text-xs text-ink-2">
-                <span>Achieved on {new Date(item.achieved_on).toLocaleDateString()}</span>
+                <span>Achieved on {formatDate(item.achieved_on)}</span>
                 <span className="text-success-ink font-semibold">Audited in Department Record</span>
               </div>
             </CardContent>

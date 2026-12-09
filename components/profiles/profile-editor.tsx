@@ -212,7 +212,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               <label htmlFor="pf-studyYear" className="text-xs font-semibold text-ink">Current Study Year</label>
               <select id="pf-studyYear"
                 {...register("studyYear")}
-                className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-xs shadow-xs"
+                className="w-full rounded-md border border-hairline bg-surface px-3 py-2 h-8 text-xs shadow-xs"
               >
                 <option value={1}>1st Year</option>
                 <option value={2}>2nd Year</option>

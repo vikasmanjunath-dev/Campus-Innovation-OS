@@ -121,6 +121,13 @@ export default function DepartmentPipelinePage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-hairline text-ink">
+            {filtered.length === 0 && (
+              <tr>
+                <td colSpan={6} className="px-4 py-10 text-center text-sm text-ink-2">
+                  No projects match. Clear the search or the stage filter, or wait for students to start projects.
+                </td>
+              </tr>
+            )}
             {visible.map((p) => (
               <tr key={p.id} className="hover:bg-fill">
                 <td className="py-3 px-4 font-semibold text-ink">

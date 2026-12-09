@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { useLoad } from "@/lib/hooks";
 import { WaitingBadge } from "@/components/mentor/waiting-badge";
+import { formatDate } from "@/lib/format";
 
 export default function MentorDashboardPage() {
   const [queue, setQueue] = React.useState<ReviewQueueItem[]>([]);
@@ -329,7 +330,7 @@ export default function MentorDashboardPage() {
                   </div>
 
                   <span className="text-xs text-ink-2 shrink-0">
-                    {new Date(hist.reviewed_at).toLocaleDateString()}
+                    {formatDate(hist.reviewed_at)}
                   </span>
                 </div>
               ))}

@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { isDemoMode } from "@/lib/site";
@@ -177,6 +178,14 @@ export default function StudentAchievementsPage() {
           </span>
         </div>
 
+        {all.length === 0 && (
+          <EmptyState
+            icon={Award}
+            title="No achievements yet"
+            description="Add a hackathon, paper, certificate or award with a proof file. A faculty reviewer verifies it, and it then counts on your profile."
+            action={<Button onClick={() => setShowAchievementModal(true)}>Add an achievement</Button>}
+          />
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {all.map((ach) => (
             <AchievementCard

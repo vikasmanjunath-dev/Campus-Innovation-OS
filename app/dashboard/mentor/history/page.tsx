@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
+import { formatDate, formatTime } from "@/lib/format";
 
 export default function MentorHistoryPage() {
   const [history, setHistory] = React.useState<MentorReviewHistoryItem[]>([]);
@@ -155,7 +156,7 @@ export default function MentorHistoryPage() {
                 </div>
 
                 <CardDescription className="text-xs text-ink-2 mt-1">
-                  Decided on {new Date(item.reviewed_at).toLocaleDateString()} at {new Date(item.reviewed_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  Decided on {formatDate(item.reviewed_at)} at {formatTime(item.reviewed_at)}
                   {item.student_name && ` • Student Lead: ${item.student_name}`}
                 </CardDescription>
               </CardHeader>

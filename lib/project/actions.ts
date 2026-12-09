@@ -377,6 +377,7 @@ export async function getMyProjectsAction(): Promise<
 
 /** Sets the first mentor of a project. A database trigger rejects ineligible mentors and later changes. */
 export async function assignMentorAction(input: { projectId: string; mentorId: string }): Promise<{ success: boolean; error?: string }> {
+  if (!input || typeof input !== "object") return { success: false, error: "Choose a mentor." };
   const ok = idSchema().safeParse(input.projectId).success && idSchema().safeParse(input.mentorId).success;
   if (!ok) return { success: false, error: "Choose a mentor." };
   const { projectId, mentorId } = input;

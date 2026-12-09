@@ -25,8 +25,20 @@ async function showAll(page: Page) {
 }
 
 const pages: Record<string, Page> = {};
+
+// Server actions are POSTs to the app; their time to last byte is recorded for the summary printed at the end.
+const actionMs: number[] = [];
+async function freshPage(browser: Browser) {
+  const context = await browser.newContext();
+  context.on("requestfinished", (req) => {
+    if (req.method() !== "POST" || req.url().includes("/auth/v1/")) return;
+    const t = req.timing().responseEnd;
+    if (t > 0) actionMs.push(t);
+  });
+  return context.newPage();
+}
 async function signUp(browser: Browser, who: { name: string; email: string }, asMentor = false) {
-  const page = await (await browser.newContext()).newPage();
+  const page = await freshPage(browser);
   await page.goto("/signup");
   if (asMentor) await page.getByText("Faculty mentor", { exact: true }).click();
   await page.getByLabel(/Full name/).fill(who.name);
@@ -36,6 +48,13 @@ async function signUp(browser: Browser, who: { name: string; email: string }, as
   await expect(page).toHaveURL(/dashboard|verify-email/);
   return (pages[who.email] = page);
 }
+
+test.afterAll(() => {
+  if (!actionMs.length) return;
+  const sorted = [...actionMs].sort((a, b) => a - b);
+  const at = (q: number) => Math.round(sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]);
+  console.log(`ACTION TIMING n=${sorted.length} p50=${at(0.5)}ms p95=${at(0.95)}ms max=${at(1)}ms`);
+});
 
 test.describe.serial("live journey", () => {
   test("sign up four people and approve the mentor", async ({ browser }) => {
@@ -210,7 +229,7 @@ test.describe.serial("live journey", () => {
   });
 
   test("sign out, sign back in, and open private evidence", async ({ browser }) => {
-    const page = await (await browser.newContext()).newPage();
+    const page = await freshPage(browser);
     await page.goto("/dashboard/student");
     await expect(page).toHaveURL(/login/);
     await page.goto("/login");
@@ -263,7 +282,7 @@ test.describe.serial("live journey", () => {
   test("a public profile is visible to visitors", async ({ browser }) => {
     sql(`update public.profiles set visibility='public' where display_name='${student.name}'`);
     const slug = sql(`select slug from public.profiles where display_name='${student.name}'`);
-    const page = await (await browser.newContext()).newPage();
+    const page = await freshPage(browser);
     await page.goto(`/u/${slug}`);
     await expect(page.getByText(student.name).first()).toBeVisible();
     await expect(page.getByText(`Award ${run}`)).toHaveCount(0); // the award itself is still private
@@ -394,7 +413,7 @@ test.describe.serial("live journey", () => {
     expect((await exported).suggestedFilename()).toMatch(/^audit_log_.*\.csv$/);
 
     // With a second department, sign-up offers a choice.
-    const visitor = await (await browser.newContext()).newPage();
+    const visitor = await freshPage(browser);
     await visitor.goto("/signup");
     await expect(visitor.getByLabel(/^Department/)).toContainText(`Dept ${run}`);
     await page.goto("/dashboard/admin");
@@ -408,7 +427,7 @@ test.describe.serial("live journey", () => {
   test("reset a forgotten password by email", async ({ browser, request }) => {
     const mail = process.env.LIVE_MAIL_URL;
     test.skip(!mail, "no mail catcher");
-    const page = await (await browser.newContext()).newPage();
+    const page = await freshPage(browser);
     await page.goto("/login");
     await page.getByRole("link", { name: "Forgot your password?" }).click();
     await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
@@ -433,7 +452,7 @@ test.describe.serial("live journey", () => {
     await page.getByRole("button", { name: "Save password" }).click();
     await expect(page.getByText("Password changed.")).toBeVisible();
 
-    const fresh = await (await browser.newContext()).newPage();
+    const fresh = await freshPage(browser);
     await fresh.goto("/login");
     await fresh.getByLabel(/Institutional email/).fill(student.email);
     await fresh.getByLabel(/^Password/).fill(next);
