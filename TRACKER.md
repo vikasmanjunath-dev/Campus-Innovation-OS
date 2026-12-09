@@ -100,7 +100,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ⬜ | — | scenario fails if a table gains a policy gap | R-004 |
 | T-086 | M3 | storage rules scenario: evidence readable only by owner, mentor, department staff | security | P1 | 4 | ⬜ | — | scenario passes; other student refused | R-004, R-008 |
 | T-087 | M3 | input fuzz test for every server action schema (random and hostile strings) | security | P2 | 6 | ✅ | — | unit test: no schema accepts over-length or control input | R-005 |
-| T-088 | M4 | `docs/SURVEY.md`: trust survey (≥8 questions) and timed-report protocol | research | P1 | 3 | ⬜ | — | questions map to KR3.3 and KR4.1 | KR3.3, KR4.1 |
+| T-088 | M4 | `docs/SURVEY.md`: trust survey (≥8 questions) and timed-report protocol | research | P1 | 3 | ✅ | — | questions map to KR3.3 and KR4.1 | KR3.3, KR4.1 |
 | T-089 | M3 | `scripts/health-check.mjs` for an external uptime monitor; runbook steps | ops | P2 | 3 | ✅ | — | exits 1 on non-200 or slow reply; test with local server | N3, R-013 |
 | T-090 | M4 | time the department summary in demo mode end to end (baseline for KR4.1) | measure | P2 | 3 | ⬜ | — | seconds and clicks recorded | KR4.1 |
 | T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ⬜ | — | tests pass with both emulated | N6 |
