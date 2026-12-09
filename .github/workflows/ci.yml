@@ -2,6 +2,9 @@ name: ci
 on:
   push:
   pull_request:
+# The jobs only read the code, so the token gets nothing more.
+permissions:
+  contents: read
 jobs:
   app:
     runs-on: ubuntu-latest
