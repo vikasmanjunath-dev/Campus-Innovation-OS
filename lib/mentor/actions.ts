@@ -31,6 +31,8 @@ export interface ReviewQueueItem extends StageRequest {
   team_size: number;
   project_current_stage: LifecycleStage;
   evidence_files: EvidenceFile[];
+  /** False when the viewer may read the request but is not its assigned mentor. */
+  can_decide?: boolean;
 }
 
 export interface MentorReviewHistoryItem {
@@ -75,6 +77,7 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
       project:project_id(
         title,
         current_stage,
+        mentor_id,
         departments:department_id(name),
         profiles:created_by(display_name)
       ),
@@ -109,6 +112,7 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
     department_name: r.project?.departments?.name || "Engineering",
     student_name: r.project?.profiles?.display_name || "Student Lead",
     team_size: 2,
+    can_decide: r.project?.mentor_id === user.id,
     project_current_stage: r.project?.current_stage || r.from_stage,
     evidence_files: (r.evidence_files || []).map((f: any) => ({ ...f, signed_url: links.get(f.storage_path) ?? null })),
   }));

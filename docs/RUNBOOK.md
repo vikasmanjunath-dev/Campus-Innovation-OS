@@ -89,6 +89,8 @@ Exit 1 lists files that could not be copied; treat a missing file as a guardrail
 Use Supabase backups (plan dependent). There are no down migrations; restore from backup to roll back a schema change.
 
 ## Dependencies (monthly)
+
+CI runs npm 10 (Node 22). Write the lockfile with `npx npm@10 update` then `npx npm@10 install`, and check it with `npx npm@10 ci`.
 1. `npm audit --audit-level=high` (CI runs it on every push; must stay at 0).
 2. `npm outdated`; apply updates inside the allowed ranges with `npm update`, then run `npm test`, `npm run build`, `npm run test:e2e`, `npm run test:flows`, and push `ci/snapshot` to confirm CI.
 3. Majors one at a time on their own commit, with the suites above; never bundle them with fixes.

@@ -107,6 +107,17 @@ test.describe.serial("live journey", () => {
     await expect(d).toHaveCount(0);
   });
 
+  test("the department admin can read the request and its evidence but not decide it", async () => {
+    const a = pages[hod.email];
+    await a.goto("/dashboard/mentor/queue");
+    await expect(a.getByText(project).first()).toBeVisible();
+    await a.getByRole("button", { name: "Open Review & Decide" }).first().click();
+    const d = a.getByRole("dialog");
+    await expect(d.getByRole("link", { name: "Open chassis.pdf in a new tab" })).toBeVisible();
+    await expect(d.getByText(/Only the assigned mentor can decide/)).toBeVisible();
+    await expect(d.getByRole("button", { name: "Approve" })).toHaveCount(0);
+  });
+
   test("mentor approves; student gets points and a notification", async () => {
     const m = pages[mentor.email];
     await m.goto("/dashboard/mentor/queue");

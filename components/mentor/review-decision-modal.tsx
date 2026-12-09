@@ -62,6 +62,9 @@ export function ReviewDecisionModal({ request, onCancel, onSuccess }: ReviewDeci
       title={request.project_title}
       description={`${request.student_name} · team of ${request.team_size} · ${request.department_name}`}
       footer={
+        request.can_decide === false ? (
+          <p className="text-sm text-ink-2">Only the assigned mentor can decide this request. You can read it and its evidence.</p>
+        ) : (
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           <Button variant="destructive" disabled={busy} loading={pending === "rejected"} onClick={() => decide("rejected")}>
             Reject
@@ -78,6 +81,7 @@ export function ReviewDecisionModal({ request, onCancel, onSuccess }: ReviewDeci
             Approve
           </Button>
         </div>
+        )
       }
     >
       <div className="space-y-5">
