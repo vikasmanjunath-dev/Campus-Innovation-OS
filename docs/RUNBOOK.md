@@ -87,3 +87,10 @@ Exit 1 lists files that could not be copied; treat a missing file as a guardrail
 
 ## Backup and rollback
 Use Supabase backups (plan dependent). There are no down migrations; restore from backup to roll back a schema change.
+
+## Dependencies (monthly)
+1. `npm audit --audit-level=high` (CI runs it on every push; must stay at 0).
+2. `npm outdated`; apply updates inside the allowed ranges with `npm update`, then run `npm test`, `npm run build`, `npm run test:e2e`, `npm run test:flows`, and push `ci/snapshot` to confirm CI.
+3. Majors one at a time on their own commit, with the suites above; never bundle them with fixes.
+
+State on 2026-12-09: audit 0 findings; 17 packages have in-range updates (including next 16.5.1, @supabase/supabase-js 2.120.0, @playwright/test 1.65.2); majors waiting: @hookform/resolvers 7, @supabase/ssr 0.12, eslint 10, framer-motion 15, jsdom 31, lucide-react 1, tailwindcss 4, typescript 7, @types/node 26, tailwind-merge 3.

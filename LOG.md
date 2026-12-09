@@ -110,3 +110,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: T-082 done: new flow test (320 px reflow, focus ring) found sideways scrolling on 3 mentor/department pages; fixed wrapping, segmented control scroll and long file-name chip. 38 flow, 118 browser tests, tsc, eslint pass.
 - 2026-12-09: T-087 done: unit test walks every input schema and requires a limit on each text field; it found 7 unbounded fields (passwords, evidence file names and paths) now capped at 128, 255 and 512. 185 unit tests, tsc, eslint pass; removing a cap makes the test fail.
 - 2026-12-09: T-089 done: scripts/health-check.mjs (exit 1 on non-200, bad body, over 3000 ms, no reply); 4 unit tests against local servers; RUNBOOK step. 189 unit, tsc, eslint pass.
+- 2026-12-09: T-092 done: RUNBOOK monthly dependency steps and the 2026-12-09 state (audit 0; 17 in-range updates; 10 majors waiting). T-093 opened to apply the in-range updates.

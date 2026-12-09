@@ -104,7 +104,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-089 | M3 | `scripts/health-check.mjs` for an external uptime monitor; runbook steps | ops | P2 | 3 | ✅ | — | exits 1 on non-200 or slow reply; test with local server | N3, R-013 |
 | T-090 | M4 | time the department summary in demo mode end to end (baseline for KR4.1) | measure | P2 | 3 | ⬜ | — | seconds and clicks recorded | KR4.1 |
 | T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ⬜ | — | tests pass with both emulated | N6 |
-| T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ⬜ | — | `npm outdated` output and policy written | R-010 |
+| T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ✅ | — | `npm outdated` output and policy written | R-010 |
+| T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ⬜ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
