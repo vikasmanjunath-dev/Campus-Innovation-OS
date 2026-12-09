@@ -106,3 +106,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-09: all four CI jobs passed for a0252aa, including the landing size check.
 - 2026-12-09: T-077 done: CI step regenerates API docs and the consolidated schema and fails on a diff. Checked: both generators exit 0 and reproduce the committed files; a stale copy is rewritten clean. CI run pending.
 - 2026-12-09: T-078 done: scripts/review-pack.mjs writes docs/REVIEW_PACK.md; finds 0 problems in 23 tables, 83 policies, 54 definer functions. Checked: removing a search_path, a stale file both exit 1. CI run pending.
+- 2026-12-09: T-081 done: new flow test for WCAG 2.2 target size found 24 undersized controls (icon buttons 12–16 px, text links 18 px, tabs 22 px, checkbox labels); fixed with 24 px minimums in 18 files. 37 flow, 184 unit tests, tsc, eslint pass; build ok.

@@ -235,7 +235,7 @@ export default function MentorDashboardPage() {
             </h3>
             <Link
               href="/dashboard/mentor/projects"
-              className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+              className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="h-3 w-3" />
@@ -293,7 +293,7 @@ export default function MentorDashboardPage() {
               </h3>
               <Link
                 href="/dashboard/mentor/history"
-                className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+                className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
               >
                 <span>Full Audit Log</span>
                 <ArrowRight className="h-3 w-3" />

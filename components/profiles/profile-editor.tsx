@@ -258,7 +258,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                     type="button"
                     onClick={() => removeSkill(skill)}
                   aria-label={`Remove ${skill}`}
-                    className="text-ink-2 hover:text-ink"
+                    className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink"
                   >
                     <X className="h-3 w-3" />
                   </button>
