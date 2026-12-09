@@ -239,6 +239,7 @@ export async function getAssignableMentorsAction(): Promise<{ id: string; displa
 }
 
 export async function reassignMentorAction(input: { projectId: string; mentorId: string }): Promise<{ success: boolean; error?: string }> {
+  if (!input || typeof input !== "object") return { success: false, error: "Choose a mentor." };
   const { projectId, mentorId } = input;
   if (!idSchema().safeParse(projectId).success || !idSchema().safeParse(mentorId).success) {
     return { success: false, error: "Choose a mentor." };

@@ -52,6 +52,7 @@ export async function addMilestoneAction(input: { projectId: string; title: stri
 }
 
 export async function setMilestoneDoneAction(input: { projectId: string; milestoneId: string; done: boolean }): Promise<Result> {
+  if (!input || typeof input !== "object") return { success: false, error: "Invalid ID" };
   if (!idSchema().safeParse(input.milestoneId).success) return { success: false, error: "Invalid ID" };
   const done_at = input.done ? new Date().toISOString() : null;
   if (isDemoMode) {
