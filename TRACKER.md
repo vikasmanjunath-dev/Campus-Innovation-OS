@@ -114,7 +114,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-099 | M3 | sitemap, robots and canonical tests | seo | P3 | 3 | ✅ | — | unit test: private routes excluded, public routes listed | R-012 |
 | T-100 | M3 | page-level load test against `next start` (not only the database) | perf | P2 | 5 | ⬜ | Docker | p95 per page recorded in blueprint N1 | N1, N7 |
 | T-101 | M3 | run flow suite on Firefox and WebKit | quality | P2 | 4 | 🟥 | owner OK to download browsers | both pass or defects logged | N6 |
-| T-102 | M4 | print stylesheet for the department summary and public profile | feature | P3 | 4 | ⬜ | — | print emulation shows no nav and fits A4 | KR4.1 |
+| T-102 | M4 | print stylesheet for the department summary and public profile | feature | P3 | 4 | ✅ | — | print emulation shows no nav and fits A4 | KR4.1 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
