@@ -106,7 +106,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ✅ | — | tests pass with both emulated | N6 |
 | T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ✅ | — | `npm outdated` output and policy written | R-010 |
 | T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ✅ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
-| T-094 | M3 | decide who may read evidence: department admins can decide stage requests (RPC) but cannot open the file | security | P1 | 4 | 🟥 | Q7 | policy and `decide_stage_transition` agree; access scenario updated | R-004 |
+| T-094 | M3 | decide who may read evidence: department admins can decide stage requests (RPC) but cannot open the file | security | P1 | 4 | ✅ | Q7 | policy and `decide_stage_transition` agree; access scenario updated | R-004 |
 | T-095 | M3 | call every server action with malformed input; none throws an unhandled error | security | P1 | 6 | ✅ | — | unit test: each action returns a typed failure | R-005 |
 | T-096 | M3 | per-mentor workload (pending, oldest wait) on the department page | feature | P1 | 5 | ✅ | — | unit test on the counts; flow shows the table | KR3.1, R-009 |
 | T-097 | M4 | empty-state check: every list page shows a sentence and a next step with no data | ux | P2 | 5 | ✅ | — | flow test on a fresh account lists pages with no empty message | KR2.1 |
@@ -123,7 +123,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | Q2 (B01) | Confirm: anonymise the person, keep verified decisions 3 years? (built on this default) | yes | T-024 |
 | Q3 (B03) | Which Supabase project and host? | free-tier Supabase Mumbai + Vercel, created by you; **deferred by you 2026-12-09 (will do later)** | T-020 |
 | Q5 (B02) | Email provider? | none for the pilot (D-003) | parked |
-| Q7 | May a department admin open the evidence of requests in their department? Today they can decide a request but cannot see its file (`tests/sql/expected/access.txt`). | no: keep files to the team and assigned mentor, and limit deciding to the assigned mentor | T-094 |
+| Q7 (answered 2026-12-10: admins read evidence; only the assigned mentor decides) | May a department admin open the evidence of requests in their department? Today they can decide a request but cannot see its file (`tests/sql/expected/access.txt`). | no: keep files to the team and assigned mentor, and limit deciding to the assigned mentor | T-094 |
 
 ## Decision log
 D-001…D-007: blueprint §14.

@@ -27,7 +27,7 @@ T9_skip_stage_must_fail
 ERROR:  Invalid stage progression
 T10_submit_ok
 T11_self_approve_must_fail
-ERROR:  Unauthorized: only the assigned mentor or department admin may decide
+ERROR:  Unauthorized: only the assigned mentor may decide
 T12_self_points_must_fail
 ERROR:  new row violates row-level security policy for table "project_points"
 T13_outsider_reads_0_and_cannot_decide
@@ -35,7 +35,7 @@ T13_outsider_reads_0_and_cannot_decide
 -------
      0
 (1 row)
-ERROR:  Unauthorized: only the assigned mentor or department admin may decide
+ERROR:  Unauthorized: only the assigned mentor may decide
 T14_unassigned_mentor_reads_0
  count 
 -------
