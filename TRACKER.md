@@ -5,7 +5,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
 **Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 54/57 · M4 0/4 · M5 1/3
 
-**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024
+**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024 · by 2026-12-18: mentor test (goals §Cheapest test), sponsor named
 
 **Blockers:** hosting accounts (Q3), sponsor (Q1), institution retention confirmation (Q2), second reviewer (T-027)
 
@@ -90,7 +90,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-075 | M3 | load test for 200 concurrent users (`scripts/load-test.mjs`) | perf | P2 | 2 | ✅ | — | local: p95 41 ms, 0 errors at 200 users | N1, N7 |
 | T-076 | M3 | read policies evaluated once per query (`20261207000027`) | perf | P1 | 2 | ✅ | T-075 | same visible rows for every user before and after; SQL and live suites pass | N7, BG27 |
 
-## Needs you (due 2026-12-04; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
+## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
 |---|---|---|---|
 | Q1 | Which department and sponsor, starting when? | one CSE department, 25 students, from 2027-01-11 | T-024 |
@@ -105,6 +105,7 @@ D-001…D-007: blueprint §14.
 Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010. Lowered: R-011 (10). New: R-012, R-013. Accepted for the pilot: R-008.
 
 ## Changelog
+- 2026-12-09: reconciled. Since 11-30: T-058 to T-076 done; CI gained claim, contrast and header checks (pushed). Drift: owner answers are 5 days overdue; T-020, T-021, T-047 (15 h) wait on Q3 with 9 days to 12-18. If Q3 is still open on 12-12, re-baseline M3 with an ADR.
 - 2026-11-30: loop pass: T-055 to T-057 done; BG17 fixed. N10 added.
 - 2026-11-30: T-053, T-054 done. Remaining open tasks all need the owner or another person.
 - 2026-11-30: T-050 to T-052 done (preparation for T-046, T-047, T-021); T-053 opened.
