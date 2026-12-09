@@ -89,6 +89,22 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-074 | M3 | CI fails on high or critical dependency advisories | security | P2 | 1 | ✅ | — | `npm audit --audit-level=high` exits 0 locally; GitHub run pending push | R-004 |
 | T-075 | M3 | load test for 200 concurrent users (`scripts/load-test.mjs`) | perf | P2 | 2 | ✅ | — | local: p95 41 ms, 0 errors at 200 users | N1, N7 |
 | T-076 | M3 | read policies evaluated once per query (`20261207000027`) | perf | P1 | 2 | ✅ | T-075 | same visible rows for every user before and after; SQL and live suites pass | N7, BG27 |
+| T-077 | M3 | CI fails when `npm run docs:api` or `npm run db:consolidate` leaves a diff | ops | P1 | 2 | ✅ | — | job fails on a deliberate stale file, passes on clean | R-006 |
+| T-078 | M4 | `docs/REVIEW_PACK.md`: every policy, definer function, bucket rule, the test covering it, how to run | security | P1 | 4 | ⬜ | — | each policy row names a scenario; reviewer can start without help | R-004, T-027 |
+| T-079 | M4 | dashboard checklist: profile → project → evidence → stage request, hides when done | feature | P1 | 6 | ⬜ | — | flow test: new student sees 4 steps, each tick on completion | KR2.1, KR2.3 |
+| T-080 | M4 | mentor hub marks requests waiting >5 days | feature | P1 | 4 | ⬜ | — | unit test on the date rule; flow shows the mark | KR3.1, R-009 |
+| T-081 | M3 | WCAG 2.2 target size (≥24 px) check on every route in `tests/flows/a11y.spec.ts` | a11y | P2 | 5 | ⬜ | — | test lists offenders; zero left | N6 |
+| T-082 | M3 | visible-focus and 320 px reflow check on every route | a11y | P2 | 5 | ⬜ | — | no horizontal scroll at 320 px; focus ring on every control | N6 |
+| T-083 | M3 | time server actions locally (create project, submit request, decide) p50/p95 | perf | P2 | 6 | ⬜ | Docker | numbers recorded in blueprint N1 | N1 |
+| T-084 | M3 | department report timing at 5,000 projects on the real backend | perf | P2 | 4 | ⬜ | Docker | seconds recorded in blueprint N5 | N5 |
+| T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ⬜ | — | scenario fails if a table gains a policy gap | R-004 |
+| T-086 | M3 | storage rules scenario: evidence readable only by owner, mentor, department staff | security | P1 | 4 | ⬜ | — | scenario passes; other student refused | R-004, R-008 |
+| T-087 | M3 | input fuzz test for every server action schema (random and hostile strings) | security | P2 | 6 | ⬜ | — | unit test: no schema accepts over-length or control input | R-005 |
+| T-088 | M4 | `docs/SURVEY.md`: trust survey (≥8 questions) and timed-report protocol | research | P1 | 3 | ⬜ | — | questions map to KR3.3 and KR4.1 | KR3.3, KR4.1 |
+| T-089 | M3 | `scripts/health-check.mjs` for an external uptime monitor; runbook steps | ops | P2 | 3 | ⬜ | — | exits 1 on non-200 or slow reply; test with local server | N3, R-013 |
+| T-090 | M4 | time the department summary in demo mode end to end (baseline for KR4.1) | measure | P2 | 3 | ⬜ | — | seconds and clicks recorded | KR4.1 |
+| T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ⬜ | — | tests pass with both emulated | N6 |
+| T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ⬜ | — | `npm outdated` output and policy written | R-010 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

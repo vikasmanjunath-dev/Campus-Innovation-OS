@@ -17,6 +17,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Generated files must match their sources.
+      - run: npm run docs:api && npm run db:consolidate
+      - run: git diff --exit-code -- docs/API.md supabase/production_schema_consolidated.sql
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
