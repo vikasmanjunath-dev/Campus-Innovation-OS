@@ -121,6 +121,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-106 | M3 | copy the public profile link from settings (PROF-06) | feature | P3 | 1 | ✅ | — | link on clipboard | PROF-06 |
 | T-107 | M4 | export a mentor's filtered review history as CSV | feature | P3 | 2 | ✅ | — | as T-103 | MENT |
 | T-108 | M5 | email notifications (NOTIF-04) | feature | P3 | 8 | 🟥 | email provider account and key (owner) | mail on each decision | NOTIF-04 |
+| T-109 | M3 | open dated milestones on the student dashboard, overdue marked | feature | P2 | 3 | ✅ | — | overdue milestone appears with its date | PROJ-08 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

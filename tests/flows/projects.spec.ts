@@ -31,3 +31,19 @@ test("submit an achievement with two files", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Two file award" })).toBeVisible();
   await expect(page.getByText("scores.pdf")).toBeVisible();
 });
+
+test("an overdue milestone shows on the student dashboard", async ({ page }) => {
+  await page.goto("/dashboard/student/projects");
+  await page.getByRole("link", { name: /AeroMesh/ }).first().click();
+  const box = page.getByRole("textbox", { name: "New milestone" });
+  await expect(async () => {
+    await box.fill("Overdue flight test");
+    await page.getByLabel("Due date").fill("2026-01-15");
+    await page.getByRole("button", { name: "Add", exact: true }).click();
+    await expect(page.getByText("Overdue flight test").first()).toBeVisible({ timeout: 1500 });
+  }).toPass();
+  await page.goto("/dashboard/student");
+  const card = page.getByRole("link", { name: /Overdue flight test/ });
+  await expect(card).toBeVisible();
+  await expect(page.getByText("Overdue · 15 Jan 2026")).toBeVisible();
+});

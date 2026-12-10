@@ -7,6 +7,7 @@ import { z } from "zod";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { idSchema } from "@/lib/validation/id";
+import { demo } from "@/lib/demo/store";
 
 export interface Milestone {
   id: string;
@@ -65,4 +66,34 @@ export async function setMilestoneDoneAction(input: { projectId: string; milesto
   }
   revalidatePath(`/dashboard/student/projects/${input.projectId}`);
   return { success: true };
+}
+
+export interface DueMilestone {
+  id: string;
+  title: string;
+  due_on: string;
+  project_id: string;
+  project_title: string;
+}
+
+/** The caller's open milestones that have a date, soonest first. Row security limits them to their teams. */
+export async function getDueMilestonesAction(): Promise<DueMilestone[]> {
+  if (isDemoMode) {
+    return Object.entries(g.__ciosMilestones ?? {})
+      .flatMap(([projectId, list]) =>
+        list
+          .filter((m) => m.due_on && !m.done_at)
+          .map((m) => ({ id: m.id, title: m.title, due_on: m.due_on!, project_id: projectId, project_title: demo.projects.find((p) => p.id === projectId)?.title ?? "Project" })),
+      )
+      .sort((a, b) => a.due_on.localeCompare(b.due_on))
+      .slice(0, 5);
+  }
+  const data = orThrow(await createClient()
+    .from("project_milestones")
+    .select("id, title, due_on, project_id, project:project_id(title)")
+    .is("done_at", null)
+    .not("due_on", "is", null)
+    .order("due_on")
+    .limit(5));
+  return (data ?? []).map((m: any) => ({ id: m.id, title: m.title, due_on: m.due_on, project_id: m.project_id, project_title: m.project?.title ?? "Project" }));
 }
