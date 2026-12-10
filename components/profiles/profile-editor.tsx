@@ -41,8 +41,9 @@ function CopyProfileLink({ slug }: { slug: string }) {
         variant="tertiary"
         size="sm"
         chevron={false}
+        // The clipboard is missing on insecure origins; the refusal path shows the address instead.
         onClick={() =>
-          navigator.clipboard.writeText(`${window.location.origin}/u/${slug}`).then(
+          Promise.resolve().then(() => navigator.clipboard.writeText(`${window.location.origin}/u/${slug}`)).then(
             () => setNote("Link copied. It works once your changes are saved."),
             () => setNote(`Copy this address: ${window.location.origin}/u/${slug}`),
           )

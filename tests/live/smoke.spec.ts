@@ -126,6 +126,10 @@ test.describe.serial("live journey", () => {
     await m.getByLabel(/Your feedback/).fill("Evidence checks out, good work.");
     await m.getByRole("button", { name: "Approve" }).click();
     await expect(m.getByRole("dialog")).toHaveCount(0);
+    // The history says what was decided and for whom, not just that something was.
+    await m.goto("/dashboard/mentor/history");
+    await expect(m.getByRole("heading", { name: project }).or(m.getByText(project, { exact: true })).first()).toBeVisible();
+    await expect(m.getByText(`Student Lead: ${student.name}`).first()).toBeVisible();
 
     const s = pages[student.email];
     await s.goto("/dashboard/student/projects");
