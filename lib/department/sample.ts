@@ -1,6 +1,9 @@
 /** Demo-mode department records, shared by the screens and the CSV export so they cannot drift apart. */
 import type { PipelineProject, VerifiedAchievementItem } from "./metrics";
 
+// Relative to today, so the stale filter has something to show in demo mode.
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+
 export const SAMPLE_PROJECTS: PipelineProject[] = [
   {
     id: "mock-project-aeromesh",
@@ -11,6 +14,7 @@ export const SAMPLE_PROJECTS: PipelineProject[] = [
     team_size: 3,
     status: "Active",
     technology_stack: ["Embedded C++", "LoRaWAN", "Next.js"],
+    last_activity: daysAgo(2),
   },
   {
     id: "mock-project-biosync",
@@ -21,6 +25,7 @@ export const SAMPLE_PROJECTS: PipelineProject[] = [
     team_size: 1,
     status: "Active",
     technology_stack: ["Analog Circuits", "Python", "ARM Cortex"],
+    last_activity: daysAgo(45),
   },
   {
     id: "proj-waste-mgmt",
@@ -31,6 +36,7 @@ export const SAMPLE_PROJECTS: PipelineProject[] = [
     team_size: 4,
     status: "Active",
     technology_stack: ["Computer Vision", "Python", "Raspberry Pi"],
+    last_activity: daysAgo(5),
   },
   {
     id: "proj-micro-inverter",
@@ -41,6 +47,7 @@ export const SAMPLE_PROJECTS: PipelineProject[] = [
     team_size: 2,
     status: "Operational",
     technology_stack: ["Power Electronics", "MATLAB", "STM32"],
+    last_activity: daysAgo(12),
   },
   {
     id: "proj-lib-occ",
@@ -51,6 +58,7 @@ export const SAMPLE_PROJECTS: PipelineProject[] = [
     team_size: 2,
     status: "Active",
     technology_stack: ["FastAPI", "Next.js", "PostgreSQL"],
+    last_activity: daysAgo(60),
   },
 ];
 

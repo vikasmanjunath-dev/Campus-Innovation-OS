@@ -127,7 +127,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
   const depts = (mine ?? []).map((m: any) => m.department_id as string);
   const department = (mine ?? []).map((m: any) => m.department?.name).filter(Boolean).join(", ");
 
-  const rows: ReportRows = { projects: [], members: [], requests: [], achievements: [], reviews: [], profiles: [], evidence: [] };
+  const rows: ReportRows = { projects: [], members: [], milestones: [], requests: [], achievements: [], reviews: [], profiles: [], evidence: [] };
   if (depts.length) {
     [rows.projects, rows.achievements] = await Promise.all([
       fetchAll<ReportRows["projects"][number]>((from, to) =>
@@ -142,7 +142,10 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
     rows.achievements.sort((a, b) => String(b.achieved_on).localeCompare(String(a.achieved_on)));
     const projectIds = rows.projects.map((p) => p.id);
     const achievementIds = rows.achievements.map((a) => a.id);
-    const [members, requests, reviews, evidence] = await Promise.all([
+    const [milestones, members, requests, reviews, evidence] = await Promise.all([
+      fetchAllByIds<NonNullable<ReportRows["milestones"]>[number]>(projectIds, (ids, from, to) =>
+        supabase.from("project_milestones").select("project_id, created_at, done_at").in("project_id", ids).order("id").range(from, to)
+      ),
       fetchAllByIds<ReportRows["members"][number]>(projectIds, (ids, from, to) =>
         supabase.from("project_members").select("project_id, user_id").in("project_id", ids).order("id").range(from, to)
       ),
@@ -156,6 +159,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
         supabase.from("evidence_files").select("achievement_id, file_name").in("achievement_id", ids).order("id").range(from, to)
       ),
     ]);
+    rows.milestones = milestones;
     rows.members = members;
     rows.requests = requests;
     const targets = new Set<string>([...achievementIds, ...requests.map((r) => r.id)]);

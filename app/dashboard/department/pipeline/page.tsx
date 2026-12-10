@@ -4,8 +4,9 @@ import { isDemoMode } from "@/lib/site";
 import { useThrowAsync } from "@/components/department/use-load";
 import { ReassignMentor } from "@/components/department/reassign-mentor";
 import { getAssignableMentorsAction, getDepartmentListsAction } from "@/lib/department/actions";
-import type { PipelineProject } from "@/lib/department/metrics";
+import { isStale, STALE_DAYS, type PipelineProject } from "@/lib/department/metrics";
 import * as React from "react";
+import { ExportCsv } from "@/components/ui/export-csv";
 import { useShowMore } from "@/components/ui/show-more";
 import Link from "next/link";
 import { StageBadge } from "@/components/ui/stage-badge";
@@ -26,6 +27,7 @@ import { SAMPLE_PROJECTS } from "@/lib/department/sample";
 export default function DepartmentPipelinePage() {
   const [filterStage, setFilterStage] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
+  const [staleOnly, setStaleOnly] = React.useState(false);
 
   const [live, setLive] = React.useState<PipelineProject[]>([]);
   const fail = useThrowAsync();
@@ -45,7 +47,7 @@ export default function DepartmentPipelinePage() {
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.student_lead.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.mentor_name.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesStage && matchesSearch;
+    return matchesStage && matchesSearch && (!staleOnly || isStale(p.last_activity));
   });
 
   // Rendering thousands of rows at once is slow; the filters still search all of them.
@@ -71,9 +73,16 @@ export default function DepartmentPipelinePage() {
           </p>
         </div>
 
-        <span className="text-xs font-bold text-link bg-action/10 px-3 py-1 rounded-full">
-          {projects.length} Active Projects
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-link bg-action/10 px-3 py-1 rounded-full">
+            {projects.length} Active Projects
+          </span>
+          <ExportCsv
+            name="department-pipeline"
+            header={["Project", "Stage", "Lead student", "Mentor", "Status", "Team size", "Last activity"]}
+            rows={filtered.map((p) => [p.title, p.current_stage, p.student_lead, p.mentor_name, p.status, p.team_size, p.last_activity?.slice(0, 10) ?? ""])}
+          />
+        </div>
       </div>
 
       {/* Filter and Search */}
@@ -92,6 +101,16 @@ export default function DepartmentPipelinePage() {
               {stage}
             </button>
           ))}
+          <button
+            type="button"
+            aria-pressed={staleOnly}
+            onClick={() => setStaleOnly((v) => !v)}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold whitespace-nowrap ${
+              staleOnly ? "bg-action text-on-action shadow-xs" : "bg-surface border border-hairline text-ink-2 hover:bg-fill-2"
+            }`}
+          >
+            No activity in {STALE_DAYS}+ days
+          </button>
         </div>
 
         <div className="relative w-full sm:w-64">
@@ -124,7 +143,7 @@ export default function DepartmentPipelinePage() {
             {filtered.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-4 py-10 text-center text-sm text-ink-2">
-                  No projects match. Clear the search or the stage filter, or wait for students to start projects.
+                  No projects match. Clear the search or the filters, or wait for students to start projects.
                 </td>
               </tr>
             )}

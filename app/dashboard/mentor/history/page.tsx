@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ExportCsv } from "@/components/ui/export-csv";
 import Link from "next/link";
 import { getMentorHistoryAction, MentorReviewHistoryItem } from "@/lib/mentor/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -64,6 +65,12 @@ export default function MentorHistoryPage() {
             Tamper-evident log of all stage transition decisions, structured feedback, and timestamps
           </p>
         </div>
+
+        <ExportCsv
+          name="review-history"
+          header={["Project", "Student", "From", "To", "Decision", "Feedback", "Decided on"]}
+          rows={filtered.map((h) => [h.project_title ?? "", h.student_name ?? "", h.from_stage ?? "", h.to_stage ?? "", h.decision, h.feedback, h.reviewed_at.slice(0, 10)])}
+        />
 
         <div className="flex items-center gap-1.5 text-xs text-ink-2 bg-fill-2 px-3 py-1.5 rounded-lg border border-hairline">
           <ShieldCheck className="h-4 w-4 text-link" />

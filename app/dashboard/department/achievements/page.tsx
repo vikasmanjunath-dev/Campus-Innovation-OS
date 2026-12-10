@@ -5,6 +5,7 @@ import { useThrowAsync } from "@/components/department/use-load";
 import { getDepartmentListsAction } from "@/lib/department/actions";
 import type { VerifiedAchievementItem } from "@/lib/department/metrics";
 import * as React from "react";
+import { ExportCsv } from "@/components/ui/export-csv";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -72,7 +73,7 @@ export default function DepartmentVerifiedAchievementsPage() {
       </div>
 
       {/* Search */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:w-72">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
           <input
@@ -84,6 +85,11 @@ export default function DepartmentVerifiedAchievementsPage() {
             className="w-full rounded-lg border border-hairline bg-surface pl-8 pr-3 py-1.5 text-xs shadow-xs placeholder:text-ink-2"
           />
         </div>
+        <ExportCsv
+          name="verified-achievements"
+          header={["Student", "Programme", "Year", "Title", "Type", "Achieved on", "Verified by", "Evidence file"]}
+          rows={filtered.map((a) => [a.student_name, a.programme, a.study_year, a.title, a.achievement_type, a.achieved_on, a.verified_by, a.evidence_file])}
+        />
       </div>
 
       {/* Cards list */}
