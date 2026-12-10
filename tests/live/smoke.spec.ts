@@ -114,6 +114,7 @@ test.describe.serial("live journey", () => {
     await a.getByRole("button", { name: "Open Review & Decide" }).first().click();
     const d = a.getByRole("dialog");
     await expect(d.getByRole("link", { name: "Open chassis.pdf in a new tab" })).toBeVisible();
+    await expect(d.getByText(/team of 1 /)).toBeVisible();
     await expect(d.getByText(/Only the assigned mentor can decide/)).toBeVisible();
     await expect(d.getByRole("button", { name: "Approve" })).toHaveCount(0);
   });

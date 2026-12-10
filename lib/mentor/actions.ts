@@ -79,7 +79,8 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
         current_stage,
         mentor_id,
         departments:department_id(name),
-        profiles:created_by(display_name)
+        profiles:created_by(display_name),
+        project_members(count)
       ),
       evidence_files(*)
     `)
@@ -111,7 +112,8 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
     project_title: r.project?.title || "Project",
     department_name: r.project?.departments?.name || "Engineering",
     student_name: r.project?.profiles?.display_name || "Student Lead",
-    team_size: 2,
+    // The creator counts even if no membership row exists.
+    team_size: Math.max(1, r.project?.project_members?.[0]?.count ?? 0),
     can_decide: r.project?.mentor_id === user.id,
     project_current_stage: r.project?.current_stage || r.from_stage,
     evidence_files: (r.evidence_files || []).map((f: any) => ({ ...f, signed_url: links.get(f.storage_path) ?? null })),
