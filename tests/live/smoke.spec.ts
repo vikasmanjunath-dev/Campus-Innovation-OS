@@ -328,6 +328,16 @@ test.describe.serial("live journey", () => {
     await s.getByRole("button", { name: "Add", exact: true }).click();
     await s.getByRole("checkbox", { name: /First test/ }).check();
     await expect(s.getByText("Milestones (1/1)")).toBeVisible();
+    // An open, dated milestone appears on the dashboard (the card is hidden if its query fails).
+    await s.getByRole("textbox", { name: "New milestone" }).fill("Late test");
+    await s.getByLabel("Due date").fill("2026-01-15");
+    await s.getByRole("button", { name: "Add", exact: true }).click();
+    await expect(s.getByText("Milestones (1/2)")).toBeVisible();
+    const workspace = s.url();
+    await s.goto("/dashboard/student");
+    await expect(s.getByRole("link", { name: new RegExp(`Late test.*Edited ${run}`) })).toBeVisible();
+    await expect(s.getByText("Overdue · 15 Jan 2026")).toBeVisible();
+    await s.goto(workspace);
     await s.getByRole("button", { name: "Archive project" }).click();
     await s.getByRole("button", { name: "Archive", exact: true }).click();
     await expect(s.getByText("This project is archived.", { exact: false })).toBeVisible();
