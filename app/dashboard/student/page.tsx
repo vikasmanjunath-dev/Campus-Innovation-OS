@@ -11,6 +11,7 @@ import { StageBadge } from "@/components/ui/stage-badge";
 import { Avatar } from "@/components/ui/avatar";
 import { ProfileEditor } from "@/components/profiles/profile-editor";
 import { NextStepsCard } from "@/components/profiles/next-steps-card";
+import { DueMilestones } from "@/components/projects/due-milestones";
 import { getDemoStateAction, getMyAchievementsAction } from "@/lib/profile/actions";
 import { AchievementModal } from "@/components/profiles/achievement-modal";
 import { AchievementCard } from "@/components/profiles/achievement-card";
@@ -167,6 +168,7 @@ export default function StudentDashboardPage() {
       ) : (
         <div className="space-y-8">
           <NextStepsCard key={all.length} onEditProfile={() => setActiveTab("edit_profile")} />
+          <DueMilestones />
           {/* Section: Achievements Modal Dialog */}
           {showAchievementModal && (
               <AchievementModal

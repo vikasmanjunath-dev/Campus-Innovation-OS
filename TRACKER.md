@@ -115,6 +115,15 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-100 | M3 | page-level load test against `next start` (not only the database) | perf | P2 | 5 | ✅ | Docker | p95 per page recorded in blueprint N1 | N1, N7 |
 | T-101 | M3 | run flow suite on Firefox and WebKit | quality | P2 | 4 | ✅ | owner OK to download browsers | both pass or defects logged | N6 |
 | T-102 | M4 | print stylesheet for the department summary and public profile | feature | P3 | 4 | ✅ | — | print emulation shows no nav and fits A4 | KR4.1 |
+| T-103 | M4 | export the filtered department pipeline as CSV | feature | P2 | 2 | ✅ | — | file holds the filtered rows, formulas neutralised | KR3.3 |
+| T-104 | M4 | export the filtered verified achievements as CSV | feature | P2 | 2 | ✅ | — | as above | KR3.3 |
+| T-105 | M4 | pipeline filter for projects with no activity in 30+ days | feature | P2 | 3 | ✅ | — | filter shows only stale rows | O2 |
+| T-106 | M3 | copy the public profile link from settings (PROF-06) | feature | P3 | 1 | ✅ | — | link on clipboard | PROF-06 |
+| T-107 | M4 | export a mentor's filtered review history as CSV | feature | P3 | 2 | ✅ | — | as T-103 | MENT |
+| T-108 | M5 | email notifications (NOTIF-04) | feature | P3 | 8 | 🟥 | email provider account and key (owner) | mail on each decision | NOTIF-04 |
+| T-109 | M3 | open dated milestones on the student dashboard, overdue marked | feature | P2 | 3 | ✅ | — | overdue milestone appears with its date | PROJ-08 |
+| T-110 | M3 | live review history shows what each decision was about (titles, stages, student) | bug | P1 | 3 | ✅ | — | unit test on the live path; live journey step | MENT |
+| T-111 | M3 | review queue showed every team as 2 people on a real backend | bug | P2 | 1 | ✅ | — | unit test; live journey step | MENT |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

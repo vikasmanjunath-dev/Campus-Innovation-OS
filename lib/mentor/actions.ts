@@ -1,7 +1,7 @@
 "use server";
 
 import { dbMessage } from "@/lib/db-error";
-import { fetchAll } from "@/lib/supabase/fetch-all";
+import { fetchAll, fetchAllByIds } from "@/lib/supabase/fetch-all";
 import { isDemoMode } from "@/lib/site";
 import { demo, demoId, demoProject, isPending, DEMO_MENTOR } from "@/lib/demo/store";
 import { createClient } from "@/lib/supabase/server";
@@ -79,7 +79,8 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
         current_stage,
         mentor_id,
         departments:department_id(name),
-        profiles:created_by(display_name)
+        profiles:created_by(display_name),
+        project_members(count)
       ),
       evidence_files(*)
     `)
@@ -111,7 +112,8 @@ export async function getMentorQueueAction(): Promise<ReviewQueueItem[]> {
     project_title: r.project?.title || "Project",
     department_name: r.project?.departments?.name || "Engineering",
     student_name: r.project?.profiles?.display_name || "Student Lead",
-    team_size: 2,
+    // The creator counts even if no membership row exists.
+    team_size: Math.max(1, r.project?.project_members?.[0]?.count ?? 0),
     can_decide: r.project?.mentor_id === user.id,
     project_current_stage: r.project?.current_stage || r.from_stage,
     evidence_files: (r.evidence_files || []).map((f: any) => ({ ...f, signed_url: links.get(f.storage_path) ?? null })),
@@ -162,7 +164,34 @@ export async function getMentorHistoryAction(): Promise<MentorReviewHistoryItem[
       .range(from, to)
   );
 
+  // Reviews hold only the target's id. Row security may hide a target, for example after a reassignment.
+  const idsOf = (type: string) => reviews.filter((r: any) => r.target_type === type).map((r: any) => r.target_id as string);
+  const [requests, achievements] = await Promise.all([
+    fetchAllByIds<any>(idsOf("stage_request"), (ids, from, to) =>
+      supabase
+        .from("stage_requests")
+        .select("id, from_stage, to_stage, project:project_id(title, profiles:created_by(display_name))")
+        .in("id", ids)
+        .order("id")
+        .range(from, to)
+    ),
+    fetchAllByIds<any>(idsOf("achievement"), (ids, from, to) =>
+      supabase.from("achievements").select("id, title, profiles:user_id(display_name)").in("id", ids).order("id").range(from, to)
+    ),
+  ]);
+  const about = new Map<string, Partial<MentorReviewHistoryItem>>([
+    ...requests.map((s: any): [string, Partial<MentorReviewHistoryItem>] => [
+      s.id,
+      { project_title: s.project?.title, student_name: s.project?.profiles?.display_name, from_stage: s.from_stage, to_stage: s.to_stage },
+    ]),
+    ...achievements.map((a: any): [string, Partial<MentorReviewHistoryItem>] => [
+      a.id,
+      { project_title: a.title, student_name: a.profiles?.display_name },
+    ]),
+  ]);
+
   return reviews.map((r: any) => ({
+    ...about.get(r.target_id),
     id: r.id,
     target_id: r.target_id,
     target_type: r.target_type,

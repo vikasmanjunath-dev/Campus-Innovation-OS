@@ -31,6 +31,31 @@ interface ProfileEditorProps {
   initialProfile: ProfileEditInput;
 }
 
+/** Copies the public address of the profile, and says so (or says why it could not). */
+function CopyProfileLink({ slug }: { slug: string }) {
+  const [note, setNote] = React.useState("");
+  return (
+    <p className="flex flex-wrap items-center gap-2">
+      <Button
+        type="button"
+        variant="tertiary"
+        size="sm"
+        chevron={false}
+        // The clipboard is missing on insecure origins; the refusal path shows the address instead.
+        onClick={() =>
+          Promise.resolve().then(() => navigator.clipboard.writeText(`${window.location.origin}/u/${slug}`)).then(
+            () => setNote("Link copied. It works once your changes are saved."),
+            () => setNote(`Copy this address: ${window.location.origin}/u/${slug}`),
+          )
+        }
+      >
+        Copy profile link
+      </Button>
+      <span role="status" className="text-xs text-ink-2">{note}</span>
+    </p>
+  );
+}
+
 export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
   const [isSaving, setIsSaving] = React.useState(false);
   const [feedback, setFeedback] = React.useState<{ type: "success" | "error"; message: string } | null>(null);
@@ -180,6 +205,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                 Public Profile Handle (/u/[slug])
               </label>
               <Input id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
+              {watchedVisibility === "public" && currentValues.slug && <CopyProfileLink slug={currentValues.slug} />}
               {errors.slug && (
                 <p className="text-xs text-danger-ink">{errors.slug.message}</p>
               )}

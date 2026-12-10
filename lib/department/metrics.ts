@@ -6,6 +6,7 @@ import type { DepartmentFilterInput } from "@/lib/validation/department";
 export interface ReportRows {
   projects: { id: string; title: string; current_stage: LifecycleStage; status: string; technology_stack: string[]; created_by: string; mentor_id: string | null; created_at?: string; updated_at?: string }[];
   members: { project_id: string; user_id: string }[];
+  milestones?: { project_id: string; created_at: string; done_at: string | null }[];
   requests: { project_id: string; status: string; created_at: string; reviewed_at: string | null }[];
   achievements: { id: string; user_id: string; title: string; achievement_type: string; description: string; achieved_on: string; verification_status: string }[];
   reviews: { reviewer_id: string; target_type: string; target_id: string; decision: string; created_at: string }[];
@@ -22,6 +23,8 @@ export interface PipelineProject {
   team_size: number;
   status: string;
   technology_stack: string[];
+  /** Newest of: project edit, stage request or decision, milestone added or done. */
+  last_activity?: string;
 }
 
 export interface VerifiedAchievementItem {
@@ -139,6 +142,11 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     team_size: Math.max(1, rows.members.filter((m) => m.project_id === p.id).length),
     status: p.status.replace(/^./, (c) => c.toUpperCase()),
     technology_stack: p.technology_stack,
+    last_activity: latest(
+      p.updated_at,
+      ...rows.requests.filter((r) => r.project_id === p.id).flatMap((r) => [r.created_at, r.reviewed_at]),
+      ...(rows.milestones ?? []).filter((x) => x.project_id === p.id).flatMap((x) => [x.created_at, x.done_at]),
+    ),
   }));
 
   const achievements: VerifiedAchievementItem[] = verified.map((a) => {
@@ -171,6 +179,25 @@ export function monthlyTrend(rows: Pick<ReportRows, "projects" | "requests">, no
       advanced: rows.requests.filter((r) => r.status === "verified" && r.reviewed_at?.startsWith(month)).length,
     };
   });
+}
+
+/** A table as CSV text, every cell escaped. */
+export function toCsv(header: string[], rows: (string | number)[][]): string {
+  return [header, ...rows].map((cells) => cells.map(csvCell).join(",")).join("\r\n");
+}
+
+export const STALE_DAYS = 30;
+
+/** The most recent of some ISO dates; undefined when none is readable. */
+export function latest(...dates: (string | null | undefined)[]): string | undefined {
+  const times = dates.map((d) => Date.parse(d ?? "")).filter(Number.isFinite);
+  return times.length ? new Date(Math.max(...times)).toISOString() : undefined;
+}
+
+/** True when nothing about the project has changed for STALE_DAYS. Unknown dates are not stale. */
+export function isStale(lastActivity: string | undefined, now = Date.now()): boolean {
+  const t = Date.parse(lastActivity ?? "");
+  return Number.isFinite(t) && now - t > STALE_DAYS * 86_400_000;
 }
 
 /** Quotes a cell and neutralises spreadsheet formulas typed by users. */

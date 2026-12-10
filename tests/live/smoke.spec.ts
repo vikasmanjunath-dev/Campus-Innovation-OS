@@ -114,6 +114,7 @@ test.describe.serial("live journey", () => {
     await a.getByRole("button", { name: "Open Review & Decide" }).first().click();
     const d = a.getByRole("dialog");
     await expect(d.getByRole("link", { name: "Open chassis.pdf in a new tab" })).toBeVisible();
+    await expect(d.getByText(/team of 1 /)).toBeVisible();
     await expect(d.getByText(/Only the assigned mentor can decide/)).toBeVisible();
     await expect(d.getByRole("button", { name: "Approve" })).toHaveCount(0);
   });
@@ -126,6 +127,10 @@ test.describe.serial("live journey", () => {
     await m.getByLabel(/Your feedback/).fill("Evidence checks out, good work.");
     await m.getByRole("button", { name: "Approve" }).click();
     await expect(m.getByRole("dialog")).toHaveCount(0);
+    // The history says what was decided and for whom, not just that something was.
+    await m.goto("/dashboard/mentor/history");
+    await expect(m.getByRole("heading", { name: project }).or(m.getByText(project, { exact: true })).first()).toBeVisible();
+    await expect(m.getByText(`Student Lead: ${student.name}`).first()).toBeVisible();
 
     const s = pages[student.email];
     await s.goto("/dashboard/student/projects");
@@ -323,6 +328,16 @@ test.describe.serial("live journey", () => {
     await s.getByRole("button", { name: "Add", exact: true }).click();
     await s.getByRole("checkbox", { name: /First test/ }).check();
     await expect(s.getByText("Milestones (1/1)")).toBeVisible();
+    // An open, dated milestone appears on the dashboard (the card is hidden if its query fails).
+    await s.getByRole("textbox", { name: "New milestone" }).fill("Late test");
+    await s.getByLabel("Due date").fill("2026-01-15");
+    await s.getByRole("button", { name: "Add", exact: true }).click();
+    await expect(s.getByText("Milestones (1/2)")).toBeVisible();
+    const workspace = s.url();
+    await s.goto("/dashboard/student");
+    await expect(s.getByRole("link", { name: new RegExp(`Late test.*Edited ${run}`) })).toBeVisible();
+    await expect(s.getByText("Overdue · 15 Jan 2026")).toBeVisible();
+    await s.goto(workspace);
     await s.getByRole("button", { name: "Archive project" }).click();
     await s.getByRole("button", { name: "Archive", exact: true }).click();
     await expect(s.getByText("This project is archived.", { exact: false })).toBeVisible();
