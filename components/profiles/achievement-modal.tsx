@@ -1,5 +1,6 @@
 "use client";
 
+import { isoDay } from "@/lib/format";
 import type { z } from "zod";
 import * as React from "react";
 import { useForm } from "react-hook-form";
@@ -41,7 +42,7 @@ export function AchievementModal({ onSuccess, onCancel }: AchievementModalProps)
     defaultValues: {
       title: "",
       achievementType: "hackathon",
-      achievedOn: new Date().toISOString().split("T")[0],
+      achievedOn: isoDay(new Date()),
       description: "",
       visibility: "private",
     },
@@ -159,7 +160,7 @@ export function AchievementModal({ onSuccess, onCancel }: AchievementModalProps)
             </Select>
           </Field>
           <Field label="Date achieved" required error={errors.achievedOn?.message}>
-            <Input type="date" max={new Date().toISOString().split("T")[0]} {...register("achievedOn")} />
+            <Input type="date" max={isoDay(new Date())} {...register("achievedOn")} />
           </Field>
         </div>
 

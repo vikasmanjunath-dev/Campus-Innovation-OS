@@ -140,6 +140,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-125 | M3 | exports never tested on Firefox and WebKit | test | P2 | 1 | ✅ | — | exports spec passes on both; WebKit 47 passed, Firefox 48 passed | audit |
 | T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | ⬜ | — | numbers recorded | audit |
 | T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | ⬜ | — | all steps pass | audit |
+| T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

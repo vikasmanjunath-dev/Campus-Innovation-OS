@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate } from "@/lib/format";
 import * as React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -54,7 +55,7 @@ export function ProjectFeedback({ projectId, canWrite = false }: { projectId: st
         {items.map((f) => (
           <div key={f.id} className="rounded-lg border border-hairline p-3 text-xs">
             <p className="whitespace-pre-wrap break-words text-ink">{f.body}</p>
-            <p className="mt-1 text-ink-2">{f.author_name} · {f.created_at.slice(0, 10)}</p>
+            <p className="mt-1 text-ink-2">{f.author_name} · {formatDate(f.created_at)}</p>
           </div>
         ))}
       </CardContent>

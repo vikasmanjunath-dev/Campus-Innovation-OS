@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate } from "@/lib/format";
 import * as React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,7 @@ export default function NotificationsPage() {
           <li key={n.id} className="py-3">
             <Link href={n.href} className="block text-sm text-ink hover:underline">
               <span className={n.read_at ? "" : "font-semibold"}>{n.message}</span>
-              <span className="block text-xs text-ink-2">{n.created_at.slice(0, 10)}{n.read_at ? "" : " · unread"}</span>
+              <span className="block text-xs text-ink-2">{formatDate(n.created_at)}{n.read_at ? "" : " · unread"}</span>
             </Link>
           </li>
         ))}

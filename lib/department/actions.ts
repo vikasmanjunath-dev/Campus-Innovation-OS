@@ -1,5 +1,6 @@
 "use server";
 
+import { isoDay } from "@/lib/format";
 import { dbMessage } from "@/lib/db-error";
 import { isDemoMode } from "@/lib/site";
 import { demo, DEMO_MENTORS } from "@/lib/demo/store";
@@ -216,7 +217,7 @@ export async function exportDepartmentPulseCSVAction(
   const range = parsed.success ? parsed.data.dateRange : "academic_year";
   const label = DATE_RANGE_LABELS[range];
 
-  const timestamp = new Date().toISOString().split("T")[0];
+  const timestamp = isoDay(Date.now());
   const filename = `department_pulse_cse_${range}_${timestamp}.csv`;
 
   if (!isDemoMode) {

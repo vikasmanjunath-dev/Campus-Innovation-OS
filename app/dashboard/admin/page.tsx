@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import { listAuditAction, listDepartmentsAction, listMembershipsAction } from "@/lib/admin/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -123,7 +124,7 @@ export default async function PlatformAdminPage() {
                   <span className="font-bold text-ink">{event.action}</span> <span className="text-ink-2">{event.actor}</span>
                   <p className="break-words text-ink-2">{event.target}</p>
                 </div>
-                <time dateTime={event.created_at} className="text-ink-2">{event.created_at.slice(0, 10)}</time>
+                <time dateTime={event.created_at} className="text-ink-2">{formatDate(event.created_at)}</time>
               </div>
             ))}
           </div>

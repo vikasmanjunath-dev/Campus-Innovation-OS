@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import Link from "next/link";
 import { ExportAudit } from "@/components/mentor/export-audit";
 import { listAuditAction } from "@/lib/admin/actions";
@@ -82,7 +83,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                   </div>
                   <p className="break-words text-ink-2">{event.target}</p>
                 </div>
-                <time dateTime={event.created_at} className="text-ink-2">{event.created_at.slice(0, 10)}</time>
+                <time dateTime={event.created_at} className="text-ink-2">{formatDate(event.created_at)}</time>
               </div>
             ))}
           </div>
