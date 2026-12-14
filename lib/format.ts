@@ -19,3 +19,11 @@ export function formatTime(v: string | number | Date | null | undefined): string
   const d = v == null ? null : valid(v);
   return d ? time.format(d) : "";
 }
+
+const iso = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE });
+
+/** "2026-12-09", the calendar day in India: for CSV cells and comparisons with date-only columns. */
+export function isoDay(v: string | number | Date | null | undefined): string {
+  const d = v == null ? null : valid(v);
+  return d ? iso.format(d) : "";
+}

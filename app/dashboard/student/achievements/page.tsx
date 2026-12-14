@@ -58,13 +58,14 @@ export default function StudentAchievementsPage() {
     },
   ]);
 
-  const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>>>({ live: false, items: [] });
+  const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>> | null>(null);
   const load = React.useCallback(() => {
     getMyAchievementsAction().then(setMine);
   }, []);
   React.useEffect(load, [load]);
   // Live mode shows only database records; the demo keeps its samples below new submissions
-  const all = isDemoMode ? [...mine.items, ...achievements] : mine.items;
+  const loading = !isDemoMode && mine === null;
+  const all = isDemoMode ? [...(mine?.items ?? []), ...achievements] : (mine?.items ?? []);
 
   const verifiedCount = all.filter((a) => a.verification_status === "verified").length;
   const pendingCount = all.filter((a) => ["submitted", "under_review"].includes(a.verification_status ?? "")).length;
@@ -178,7 +179,8 @@ export default function StudentAchievementsPage() {
           </span>
         </div>
 
-        {all.length === 0 && (
+        {loading && <p role="status" className="text-sm text-ink-2">Loading your achievements…</p>}
+        {!loading && all.length === 0 && (
           <EmptyState
             icon={Award}
             title="No achievements yet"
@@ -191,7 +193,7 @@ export default function StudentAchievementsPage() {
             <AchievementCard
               key={ach.id}
               // Sample rows are read-only.
-              onChanged={mine.items.some((m) => m.id === ach.id) ? load : undefined}
+              onChanged={mine?.items.some((m) => m.id === ach.id) ? load : undefined}
               achievement={ach}
               evidenceFileName={ach.evidenceFileName}
               files={"files" in ach ? (ach.files as { id?: string; name: string }[] | undefined) : undefined}

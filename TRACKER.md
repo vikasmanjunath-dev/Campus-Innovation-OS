@@ -124,6 +124,22 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-109 | M3 | open dated milestones on the student dashboard, overdue marked | feature | P2 | 3 | ✅ | — | overdue milestone appears with its date | PROJ-08 |
 | T-110 | M3 | live review history shows what each decision was about (titles, stages, student) | bug | P1 | 3 | ✅ | — | unit test on the live path; live journey step | MENT |
 | T-111 | M3 | review queue showed every team as 2 people on a real backend | bug | P2 | 1 | ✅ | — | unit test; live journey step | MENT |
+| T-112 | M3 | milestones card shows other teams' milestones to mentors and admins (scoped by row security only) | bug | P1 | 2 | ✅ | — | only the caller's teams; unit test; unit test on the live query | audit |
+| T-113 | M3 | archived projects' milestones stay on the card as overdue | bug | P2 | 1 | ✅ | — | excluded; unit test; unit test on the live query | audit |
+| T-114 | M3 | card silently stops at five milestones | ux | P3 | 1 | ✅ | — | says how many more; unit test (count of rest) | audit |
+| T-115 | M3 | lists claim to be empty while live data is still loading | bug | P1 | 3 | ✅ | — | loading row until data arrives; unit test; unit tests, three pages | audit |
+| T-116 | M4 | stale filter ignores mentor feedback | bug | P2 | 1 | ✅ | — | feedback counts as activity; unit test | audit |
+| T-117 | M4 | stale filter flags archived projects | bug | P2 | 1 | ✅ | — | never stale; unit test; unit test | audit |
+| T-118 | M4 | report building scans every row once per project | perf | P2 | 2 | ✅ | — | one pass per table; one pass per table; overview skips activity reads | audit |
+| T-119 | M4 | CSV dates are UTC while screens show India time | bug | P2 | 1 | ✅ | — | same day on both; unit test; unit test | audit |
+| T-120 | M4 | CSV formula guard misses newline and full-width signs | security | P2 | 1 | ✅ | — | unit test; unit test, 11 cases | audit |
+| T-121 | M4 | history CSV lacks review type; achievements CSV lacks verified date; file names lack date | ux | P3 | 2 | ✅ | — | columns and dated names; unit, typecheck, export flows | audit |
+| T-122 | M3 | read-only viewers still get a feedback box and a Decide button label | bug | P2 | 2 | 🟦 | — | labels say view; no inputs; code done; live journey step pending | audit |
+| T-123 | M3 | copy link offered for an invalid handle; old Copied note stays after edits | bug | P3 | 1 | ✅ | — | hidden when invalid; note resets; typecheck, export flows | audit |
+| T-124 | M3 | accreditation claims on department screens contradict goals.md Won't | docs | P2 | 1 | 🟥 | owner: keep or remove the claim | claims removed | audit |
+| T-125 | M3 | exports never tested on Firefox and WebKit | test | P2 | 1 | ✅ | — | exports spec passes on both; WebKit 47 passed, Firefox 48 passed | audit |
+| T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | ⬜ | — | numbers recorded | audit |
+| T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | ⬜ | — | all steps pass | audit |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

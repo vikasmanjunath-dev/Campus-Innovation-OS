@@ -28,12 +28,13 @@ import { EmptyState } from "@/components/ui/empty-state";
 export default function DepartmentVerifiedAchievementsPage() {
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  const [live, setLive] = React.useState<VerifiedAchievementItem[]>([]);
+  const [live, setLive] = React.useState<VerifiedAchievementItem[] | null>(null);
   const fail = useThrowAsync();
   React.useEffect(() => {
     if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.achievements)).catch(fail);
   }, [fail]);
-  const achievements = isDemoMode ? SAMPLE_ACHIEVEMENTS : live;
+  const loading = !isDemoMode && live === null;
+  const achievements = isDemoMode ? SAMPLE_ACHIEVEMENTS : (live ?? []);
 
   const filtered = achievements.filter(
     (a) =>
@@ -87,13 +88,14 @@ export default function DepartmentVerifiedAchievementsPage() {
         </div>
         <ExportCsv
           name="verified-achievements"
-          header={["Student", "Programme", "Year", "Title", "Type", "Achieved on", "Verified by", "Evidence file"]}
-          rows={filtered.map((a) => [a.student_name, a.programme, a.study_year, a.title, a.achievement_type, a.achieved_on, a.verified_by, a.evidence_file])}
+          header={["Student", "Programme", "Year", "Title", "Type", "Achieved on", "Verified on", "Verified by", "Evidence file"]}
+          rows={filtered.map((a) => [a.student_name, a.programme, a.study_year, a.title, a.achievement_type, a.achieved_on, a.verified_on ?? "", a.verified_by, a.evidence_file])}
         />
       </div>
 
       {/* Cards list */}
-      {filtered.length === 0 && (
+      {loading && <p role="status" className="text-sm text-ink-2">Loading achievements…</p>}
+      {!loading && filtered.length === 0 && (
         <EmptyState
           icon={Award}
           title="No achievements to show"

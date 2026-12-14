@@ -37,6 +37,7 @@ test("an overdue milestone shows on the student dashboard", async ({ page }) => 
   await page.getByRole("link", { name: /AeroMesh/ }).first().click();
   const box = page.getByRole("textbox", { name: "New milestone" });
   await expect(async () => {
+    await box.fill("");
     await box.fill("Overdue flight test");
     await page.getByLabel("Due date").fill("2026-01-15");
     await page.getByRole("button", { name: "Add", exact: true }).click();

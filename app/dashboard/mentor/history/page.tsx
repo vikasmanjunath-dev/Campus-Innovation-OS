@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
-import { formatDate, formatTime } from "@/lib/format";
+import { formatDate, formatTime, isoDay } from "@/lib/format";
 
 export default function MentorHistoryPage() {
   const [history, setHistory] = React.useState<MentorReviewHistoryItem[]>([]);
@@ -68,8 +68,8 @@ export default function MentorHistoryPage() {
 
         <ExportCsv
           name="review-history"
-          header={["Project", "Student", "From", "To", "Decision", "Feedback", "Decided on"]}
-          rows={filtered.map((h) => [h.project_title ?? "", h.student_name ?? "", h.from_stage ?? "", h.to_stage ?? "", h.decision, h.feedback, h.reviewed_at.slice(0, 10)])}
+          header={["Project", "Student", "Review of", "From", "To", "Decision", "Feedback", "Decided on"]}
+          rows={filtered.map((h) => [h.project_title ?? "", h.student_name ?? "", h.target_type === "achievement" ? "Achievement" : "Stage request", h.from_stage ?? "", h.to_stage ?? "", h.decision.replace(/_/g, " "), h.feedback, isoDay(h.reviewed_at)])}
         />
 
         <div className="flex items-center gap-1.5 text-xs text-ink-2 bg-fill-2 px-3 py-1.5 rounded-lg border border-hairline">

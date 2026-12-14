@@ -188,7 +188,7 @@ export default function MentorQueuePage() {
                     className="h-8 text-xs font-semibold bg-action hover:bg-action-hover text-on-action gap-1.5"
                   >
                     <ClipboardCheck className="h-3.5 w-3.5" />
-                    <span>Open Review & Decide</span>
+                    <span>{item.can_decide === false ? "View request" : "Open Review & Decide"}</span>
                   </Button>
                 </div>
               </CardContent>

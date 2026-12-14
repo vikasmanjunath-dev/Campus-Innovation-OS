@@ -9,6 +9,7 @@ async function exported(page: Page) {
 test("the pipeline exports what the search shows", async ({ page }) => {
   await page.goto("/dashboard/department/pipeline");
   await expect(async () => {
+    await page.getByLabel("Search projects or leads").fill("");
     await page.getByLabel("Search projects or leads").fill("AeroMesh");
     await expect(page.locator("tbody tr")).toHaveCount(1, { timeout: 1000 });
   }).toPass();
@@ -38,8 +39,10 @@ for (const path of ["/dashboard/department/achievements", "/dashboard/mentor/his
   });
 }
 
-test("the public profile link can be copied", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("the public profile link can be copied", async ({ page, context, browserName }) => {
+  // Only Chromium lets a test grant and read the clipboard; elsewhere the address may be shown instead.
+  const chromium = browserName === "chromium";
+  if (chromium) await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.goto("/dashboard/student/settings");
   const copy = page.getByRole("button", { name: "Copy profile link" });
   // Only a public profile has a link to share.
@@ -48,6 +51,6 @@ test("the public profile link can be copied", async ({ page, context }) => {
     await expect(copy).toBeVisible({ timeout: 1000 });
   }).toPass();
   await copy.click();
-  await expect(page.getByText("Link copied.")).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/u/");
+  await expect(page.getByText(chromium ? /Link copied\./ : /Link copied\.|Copy this address: .*\/u\//)).toBeVisible();
+  if (chromium) expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("/u/");
 });

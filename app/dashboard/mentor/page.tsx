@@ -218,7 +218,7 @@ export default function MentorDashboardPage() {
                       className="bg-action hover:bg-action-hover text-on-action font-semibold text-xs gap-1.5 shadow-xs"
                     >
                       <ClipboardCheck className="h-3.5 w-3.5" />
-                      <span>Review Stage Evidence & Decide</span>
+                      <span>{item.can_decide === false ? "View stage evidence" : "Review Stage Evidence & Decide"}</span>
                     </Button>
                   </div>
                 </CardContent>

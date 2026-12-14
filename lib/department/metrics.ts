@@ -1,12 +1,14 @@
 /** Pure department reporting: raw rows in, figures and CSV out. No I/O, so it is unit tested. */
 import type { LifecycleStage } from "@/types";
 import type { DepartmentMetrics } from "./actions";
+import { isoDay } from "@/lib/format";
 import type { DepartmentFilterInput } from "@/lib/validation/department";
 
 export interface ReportRows {
   projects: { id: string; title: string; current_stage: LifecycleStage; status: string; technology_stack: string[]; created_by: string; mentor_id: string | null; created_at?: string; updated_at?: string }[];
   members: { project_id: string; user_id: string }[];
   milestones?: { project_id: string; created_at: string; done_at: string | null }[];
+  feedback?: { project_id: string; created_at: string }[];
   requests: { project_id: string; status: string; created_at: string; reviewed_at: string | null }[];
   achievements: { id: string; user_id: string; title: string; achievement_type: string; description: string; achieved_on: string; verification_status: string }[];
   reviews: { reviewer_id: string; target_type: string; target_id: string; decision: string; created_at: string }[];
@@ -23,7 +25,7 @@ export interface PipelineProject {
   team_size: number;
   status: string;
   technology_stack: string[];
-  /** Newest of: project edit, stage request or decision, milestone added or done. */
+  /** Newest of: project edit, stage request or decision, milestone, mentor feedback. */
   last_activity?: string;
 }
 
@@ -133,20 +135,26 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     monthly: monthlyTrend(rows, now),
   };
 
+  // Newest dated event per project, found in one pass over each table.
+  const activity = new Map<string, string | undefined>();
+  const seen = (id: string, ...dates: (string | null)[]) => activity.set(id, latest(activity.get(id), ...dates));
+  for (const r of rows.requests) seen(r.project_id, r.created_at, r.reviewed_at);
+  for (const x of rows.milestones ?? []) seen(x.project_id, x.created_at, x.done_at);
+  for (const f of rows.feedback ?? []) seen(f.project_id, f.created_at);
+
+  const teams = new Map<string, number>();
+  for (const m of rows.members) teams.set(m.project_id, (teams.get(m.project_id) ?? 0) + 1);
+
   const projects: PipelineProject[] = rows.projects.map((p) => ({
     id: p.id,
     title: p.title,
     current_stage: p.current_stage,
     mentor_name: p.mentor_id ? name(p.mentor_id) : "Not assigned",
     student_lead: name(p.created_by),
-    team_size: Math.max(1, rows.members.filter((m) => m.project_id === p.id).length),
+    team_size: Math.max(1, teams.get(p.id) ?? 0),
     status: p.status.replace(/^./, (c) => c.toUpperCase()),
     technology_stack: p.technology_stack,
-    last_activity: latest(
-      p.updated_at,
-      ...rows.requests.filter((r) => r.project_id === p.id).flatMap((r) => [r.created_at, r.reviewed_at]),
-      ...(rows.milestones ?? []).filter((x) => x.project_id === p.id).flatMap((x) => [x.created_at, x.done_at]),
-    ),
+    last_activity: latest(p.updated_at, activity.get(p.id)),
   }));
 
   const achievements: VerifiedAchievementItem[] = verified.map((a) => {
@@ -161,7 +169,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
       description: a.description,
       achieved_on: a.achieved_on,
       verified_by: review ? name(review.reviewer_id) : "Faculty",
-      verified_on: review?.created_at.slice(0, 10) ?? "",
+      verified_on: isoDay(review?.created_at),
       evidence_file: rows.evidence.find((e) => e.achievement_id === a.id)?.file_name ?? "",
     };
   });
@@ -200,10 +208,15 @@ export function isStale(lastActivity: string | undefined, now = Date.now()): boo
   return Number.isFinite(t) && now - t > STALE_DAYS * 86_400_000;
 }
 
+/** A project that has gone quiet. Archived projects are finished, so they never count. */
+export function isStalled(p: { status: string; last_activity?: string }, now = Date.now()): boolean {
+  return p.status.toLowerCase() !== "archived" && isStale(p.last_activity, now);
+}
+
 /** Quotes a cell and neutralises spreadsheet formulas typed by users. */
 export function csvCell(value: string | number): string {
   const s = String(value);
-  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+  return `"${(/^[=+\-@\t\r\n＝＋－＠]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 }
 
 export function reportCsv(report: DepartmentReport, meta: { department: string; period: string; exportedAt: string }): string {

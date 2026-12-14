@@ -4,8 +4,9 @@ import { isDemoMode } from "@/lib/site";
 import { useThrowAsync } from "@/components/department/use-load";
 import { ReassignMentor } from "@/components/department/reassign-mentor";
 import { getAssignableMentorsAction, getDepartmentListsAction } from "@/lib/department/actions";
-import { isStale, STALE_DAYS, type PipelineProject } from "@/lib/department/metrics";
+import { isStalled, STALE_DAYS, type PipelineProject } from "@/lib/department/metrics";
 import * as React from "react";
+import { isoDay } from "@/lib/format";
 import { ExportCsv } from "@/components/ui/export-csv";
 import { useShowMore } from "@/components/ui/show-more";
 import Link from "next/link";
@@ -29,7 +30,8 @@ export default function DepartmentPipelinePage() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [staleOnly, setStaleOnly] = React.useState(false);
 
-  const [live, setLive] = React.useState<PipelineProject[]>([]);
+  // null until the first load finishes, so an empty table is never shown as the answer too early.
+  const [live, setLive] = React.useState<PipelineProject[] | null>(null);
   const fail = useThrowAsync();
   const [mentors, setMentors] = React.useState<{ id: string; display_name: string }[]>([]);
   React.useEffect(() => {
@@ -38,7 +40,8 @@ export default function DepartmentPipelinePage() {
   React.useEffect(() => {
     if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.projects)).catch(fail);
   }, [fail]);
-  const projects = isDemoMode ? SAMPLE_PROJECTS : live;
+  const loading = !isDemoMode && live === null;
+  const projects = isDemoMode ? SAMPLE_PROJECTS : (live ?? []);
 
   const filtered = projects.filter((p) => {
     const matchesStage = filterStage === "all" || p.current_stage === filterStage;
@@ -47,7 +50,7 @@ export default function DepartmentPipelinePage() {
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.student_lead.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.mentor_name.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesStage && matchesSearch && (!staleOnly || isStale(p.last_activity));
+    return matchesStage && matchesSearch && (!staleOnly || isStalled(p));
   });
 
   // Rendering thousands of rows at once is slow; the filters still search all of them.
@@ -75,12 +78,12 @@ export default function DepartmentPipelinePage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-bold text-link bg-action/10 px-3 py-1 rounded-full">
-            {projects.length} Active Projects
+            {loading ? "Loading…" : `${projects.length} Active Projects`}
           </span>
           <ExportCsv
             name="department-pipeline"
             header={["Project", "Stage", "Lead student", "Mentor", "Status", "Team size", "Last activity"]}
-            rows={filtered.map((p) => [p.title, p.current_stage, p.student_lead, p.mentor_name, p.status, p.team_size, p.last_activity?.slice(0, 10) ?? ""])}
+            rows={filtered.map((p) => [p.title, p.current_stage, p.student_lead, p.mentor_name, p.status, p.team_size, isoDay(p.last_activity)])}
           />
         </div>
       </div>
@@ -143,7 +146,7 @@ export default function DepartmentPipelinePage() {
             {filtered.length === 0 && (
               <tr>
                 <td colSpan={6} className="px-4 py-10 text-center text-sm text-ink-2">
-                  No projects match. Clear the search or the filters, or wait for students to start projects.
+                  {loading ? "Loading projects…" : "No projects match. Clear the search or the filters, or wait for students to start projects."}
                 </td>
               </tr>
             )}

@@ -113,7 +113,8 @@ const mockAnalyticsData: DepartmentMetrics = {
 };
 
 /** Rows of the departments the caller administers, shaped into a report. Row security still applies. */
-async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promise<DepartmentReport & { department: string }> {
+// `withActivity` also reads feedback and milestones, which only the pipeline's last-activity column needs.
+async function loadLiveReport(range: DepartmentFilterInput["dateRange"], withActivity = false): Promise<DepartmentReport & { department: string }> {
   const supabase = createClient();
   const {
     data: { user },
@@ -127,7 +128,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
   const depts = (mine ?? []).map((m: any) => m.department_id as string);
   const department = (mine ?? []).map((m: any) => m.department?.name).filter(Boolean).join(", ");
 
-  const rows: ReportRows = { projects: [], members: [], milestones: [], requests: [], achievements: [], reviews: [], profiles: [], evidence: [] };
+  const rows: ReportRows = { projects: [], members: [], milestones: [], feedback: [], requests: [], achievements: [], reviews: [], profiles: [], evidence: [] };
   if (depts.length) {
     [rows.projects, rows.achievements] = await Promise.all([
       fetchAll<ReportRows["projects"][number]>((from, to) =>
@@ -142,8 +143,11 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
     rows.achievements.sort((a, b) => String(b.achieved_on).localeCompare(String(a.achieved_on)));
     const projectIds = rows.projects.map((p) => p.id);
     const achievementIds = rows.achievements.map((a) => a.id);
-    const [milestones, members, requests, reviews, evidence] = await Promise.all([
-      fetchAllByIds<NonNullable<ReportRows["milestones"]>[number]>(projectIds, (ids, from, to) =>
+    const [feedback, milestones, members, requests, reviews, evidence] = await Promise.all([
+      fetchAllByIds<NonNullable<ReportRows["feedback"]>[number]>(withActivity ? projectIds : [], (ids, from, to) =>
+        supabase.from("project_feedback").select("project_id, created_at").in("project_id", ids).order("id").range(from, to)
+      ),
+      fetchAllByIds<NonNullable<ReportRows["milestones"]>[number]>(withActivity ? projectIds : [], (ids, from, to) =>
         supabase.from("project_milestones").select("project_id, created_at, done_at").in("project_id", ids).order("id").range(from, to)
       ),
       fetchAllByIds<ReportRows["members"][number]>(projectIds, (ids, from, to) =>
@@ -159,6 +163,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
         supabase.from("evidence_files").select("achievement_id, file_name").in("achievement_id", ids).order("id").range(from, to)
       ),
     ]);
+    rows.feedback = feedback;
     rows.milestones = milestones;
     rows.members = members;
     rows.requests = requests;
@@ -184,7 +189,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
 /** Pipeline and verified-achievement lists for the department pages (live mode). */
 export async function getDepartmentListsAction(): Promise<Pick<DepartmentReport, "projects" | "achievements">> {
   if (isDemoMode) return { projects: [], achievements: [] };
-  const { projects, achievements } = await loadLiveReport("all");
+  const { projects, achievements } = await loadLiveReport("all", true);
   return { projects, achievements };
 }
 

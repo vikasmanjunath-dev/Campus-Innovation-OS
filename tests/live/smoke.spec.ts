@@ -111,12 +111,13 @@ test.describe.serial("live journey", () => {
     const a = pages[hod.email];
     await a.goto("/dashboard/mentor/queue");
     await expect(a.getByText(project).first()).toBeVisible();
-    await a.getByRole("button", { name: "Open Review & Decide" }).first().click();
+    await a.getByRole("button", { name: "View request" }).first().click();
     const d = a.getByRole("dialog");
     await expect(d.getByRole("link", { name: "Open chassis.pdf in a new tab" })).toBeVisible();
     await expect(d.getByText(/team of 1 /)).toBeVisible();
     await expect(d.getByText(/Only the assigned mentor can decide/)).toBeVisible();
     await expect(d.getByRole("button", { name: "Approve" })).toHaveCount(0);
+    await expect(d.getByRole("textbox")).toHaveCount(0);
   });
 
   test("mentor approves; student gets points and a notification", async () => {
@@ -225,7 +226,9 @@ test.describe.serial("live journey", () => {
     expect(report.suggestedFilename()).toContain(".csv");
     // Verification date and reviewer come from review rows, which the department admin must be able to read.
     const verified = readFileSync(await report.path(), "utf8").split("\n").find((line) => line.includes(`Award ${run}`));
-    expect(verified).toContain(`"${mentor.name}","${new Date().toISOString().slice(0, 10)}"`);
+    // Dates in exports are the India calendar day, as on screen, not the UTC one.
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+    expect(verified).toContain(`"${mentor.name}","${today}"`);
 
     const m = pages[mentor.email];
     await m.goto("/dashboard/mentor/projects");
@@ -337,6 +340,14 @@ test.describe.serial("live journey", () => {
     await s.goto("/dashboard/student");
     await expect(s.getByRole("link", { name: new RegExp(`Late test.*Edited ${run}`) })).toBeVisible();
     await expect(s.getByText("Overdue · 15 Jan 2026")).toBeVisible();
+    // The department admin may read this milestone, but it is not their team's, so it is not on their dashboard.
+    const a = pages[hod.email];
+    await a.goto("/dashboard/student");
+    await a.waitForLoadState("networkidle");
+    await expect(a.getByRole("link", { name: /Late test/ })).toHaveCount(0);
+    // The pipeline reads milestones and feedback to date each project's last activity.
+    await a.goto("/dashboard/department/pipeline");
+    await expect(a.getByRole("cell", { name: project, exact: true })).toBeVisible();
     await s.goto(workspace);
     await s.getByRole("button", { name: "Archive project" }).click();
     await s.getByRole("button", { name: "Archive", exact: true }).click();

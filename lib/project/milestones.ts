@@ -76,24 +76,39 @@ export interface DueMilestone {
   project_title: string;
 }
 
-/** The caller's open milestones that have a date, soonest first. Row security limits them to their teams. */
-export async function getDueMilestonesAction(): Promise<DueMilestone[]> {
+const DUE_SHOWN = 5;
+
+/** Open, dated milestones of the caller's own live projects, soonest first, with the number not shown. */
+export async function getDueMilestonesAction(): Promise<{ items: DueMilestone[]; more: number }> {
   if (isDemoMode) {
-    return Object.entries(g.__ciosMilestones ?? {})
-      .flatMap(([projectId, list]) =>
-        list
+    const all = Object.entries(g.__ciosMilestones ?? {})
+      .flatMap(([projectId, list]) => {
+        const project = demo.projects.find((p) => p.id === projectId);
+        if (project?.status === "archived") return [];
+        return list
           .filter((m) => m.due_on && !m.done_at)
-          .map((m) => ({ id: m.id, title: m.title, due_on: m.due_on!, project_id: projectId, project_title: demo.projects.find((p) => p.id === projectId)?.title ?? "Project" })),
-      )
-      .sort((a, b) => a.due_on.localeCompare(b.due_on))
-      .slice(0, 5);
+          .map((m) => ({ id: m.id, title: m.title, due_on: m.due_on!, project_id: projectId, project_title: project?.title ?? "Project" }));
+      })
+      .sort((a, b) => a.due_on.localeCompare(b.due_on));
+    return { items: all.slice(0, DUE_SHOWN), more: Math.max(0, all.length - DUE_SHOWN) };
   }
-  const data = orThrow(await createClient()
+  const supabase = createClient();
+  const user = (await supabase.auth.getUser()).data.user;
+  if (!user) return { items: [], more: 0 };
+  // Row security also lets mentors and admins read other teams' milestones, so scope to membership here.
+  const mine = orThrow(await supabase.from("project_members").select("project_id").eq("user_id", user.id)) ?? [];
+  if (mine.length === 0) return { items: [], more: 0 };
+  const { data, count, error } = await supabase
     .from("project_milestones")
-    .select("id, title, due_on, project_id, project:project_id(title)")
+    .select("id, title, due_on, project_id, project:project_id!inner(title, status)", { count: "exact" })
+    .in("project_id", mine.map((m: any) => m.project_id))
+    .neq("project.status", "archived")
     .is("done_at", null)
     .not("due_on", "is", null)
     .order("due_on")
-    .limit(5));
-  return (data ?? []).map((m: any) => ({ id: m.id, title: m.title, due_on: m.due_on, project_id: m.project_id, project_title: m.project?.title ?? "Project" }));
+    .order("id")
+    .limit(DUE_SHOWN);
+  orThrow({ data, error });
+  const items = (data ?? []).map((m: any) => ({ id: m.id, title: m.title, due_on: m.due_on, project_id: m.project_id, project_title: m.project?.title ?? "Project" }));
+  return { items, more: Math.max(0, (count ?? items.length) - items.length) };
 }

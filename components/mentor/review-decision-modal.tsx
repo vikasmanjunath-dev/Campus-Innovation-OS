@@ -139,20 +139,22 @@ export function ReviewDecisionModal({ request, onCancel, onSuccess }: ReviewDeci
           )}
         </section>
 
-        <Field
-          label="Your feedback"
-          required
-          hint="Saved to the audit trail and shown to the student team."
-          error={fieldError}
-        >
-          <Textarea
-            rows={4}
-            value={feedback}
-            onChange={(e) => setFeedback(e.target.value)}
-            onBlur={() => setTouched(true)}
-            data-autofocus
-          />
-        </Field>
+        {request.can_decide !== false && (
+          <Field
+            label="Your feedback"
+            required
+            hint="Saved to the audit trail and shown to the student team."
+            error={fieldError}
+          >
+            <Textarea
+              rows={4}
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+              onBlur={() => setTouched(true)}
+              data-autofocus
+            />
+          </Field>
+        )}
       </div>
     </Modal>
   );

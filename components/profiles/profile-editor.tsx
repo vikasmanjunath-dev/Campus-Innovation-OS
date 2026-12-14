@@ -205,7 +205,10 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                 Public Profile Handle (/u/[slug])
               </label>
               <Input id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
-              {watchedVisibility === "public" && currentValues.slug && <CopyProfileLink slug={currentValues.slug} />}
+              {/* Keyed by the handle, so an old "copied" note does not stay after an edit. */}
+              {watchedVisibility === "public" && profileEditSchema.shape.slug.safeParse(currentValues.slug).success && (
+                <CopyProfileLink key={currentValues.slug} slug={currentValues.slug!} />
+              )}
               {errors.slug && (
                 <p className="text-xs text-danger-ink">{errors.slug.message}</p>
               )}
