@@ -142,7 +142,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | ✅ | — | all steps pass; 20/20 on local Supabase | audit |
 | T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
 | T-129 | M3 | profile links pointed at an empty address until the profile loaded | bug | P2 | 1 | ✅ | — | no link before load; unit test; live journey | audit |
-| T-130 | M3 | pipeline page is slower at 5,000 projects since it dates activity from milestones and feedback | perf | P3 | 3 | ⬜ | — | compare at equal load; if over 0.5 s slower, date activity in the database | T-126 |
+| T-130 | M3 | pipeline page is slower at 5,000 projects since it dates activity from milestones and feedback | perf | P3 | 3 | ✅ | — | compare at equal load; if over 0.5 s slower, date activity in the database; joined query: 2.2 s to 1.6 s at 5,000 projects | T-126 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

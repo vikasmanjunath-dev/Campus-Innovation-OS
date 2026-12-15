@@ -145,12 +145,17 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"], withAct
     const projectIds = rows.projects.map((p) => p.id);
     const achievementIds = rows.achievements.map((a) => a.id);
     const [feedback, milestones, members, requests, reviews, evidence] = await Promise.all([
-      fetchAllByIds<NonNullable<ReportRows["feedback"]>[number]>(withActivity ? projectIds : [], (ids, from, to) =>
-        supabase.from("project_feedback").select("project_id, created_at").in("project_id", ids).order("id").range(from, to)
-      ),
-      fetchAllByIds<NonNullable<ReportRows["milestones"]>[number]>(withActivity ? projectIds : [], (ids, from, to) =>
-        supabase.from("project_milestones").select("project_id, created_at, done_at").in("project_id", ids).order("id").range(from, to)
-      ),
+      // Joined on the department, not batched by project id: one request per thousand rows.
+      withActivity
+        ? fetchAll<NonNullable<ReportRows["feedback"]>[number]>((from, to) =>
+            supabase.from("project_feedback").select("project_id, created_at, project:project_id!inner(department_id)").in("project.department_id", depts).order("id").range(from, to)
+          )
+        : [],
+      withActivity
+        ? fetchAll<NonNullable<ReportRows["milestones"]>[number]>((from, to) =>
+            supabase.from("project_milestones").select("project_id, created_at, done_at, project:project_id!inner(department_id)").in("project.department_id", depts).order("id").range(from, to)
+          )
+        : [],
       fetchAllByIds<ReportRows["members"][number]>(projectIds, (ids, from, to) =>
         supabase.from("project_members").select("project_id, user_id").in("project_id", ids).order("id").range(from, to)
       ),
