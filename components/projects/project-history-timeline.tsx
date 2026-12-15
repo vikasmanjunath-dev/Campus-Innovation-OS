@@ -2,6 +2,7 @@ import * as React from "react";
 import { ProjectStageHistory } from "@/types";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { History, CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
+import { formatDate } from "@/lib/format";
 
 interface ProjectHistoryTimelineProps {
   history: ProjectStageHistory[];
@@ -44,11 +45,7 @@ export function ProjectHistoryTimeline({ history }: ProjectHistoryTimelineProps)
               <StageBadge stage={record.to_stage} />
               <span className="text-ink-2">•</span>
               <span className="text-xs text-ink-2">
-                {new Date(record.created_at).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
+                {formatDate(record.created_at)}
               </span>
             </div>
 

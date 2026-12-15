@@ -11,6 +11,7 @@ import { StageBadge } from "@/components/ui/stage-badge";
 import { Avatar } from "@/components/ui/avatar";
 import { ProfileEditor } from "@/components/profiles/profile-editor";
 import { NextStepsCard } from "@/components/profiles/next-steps-card";
+import { DueMilestones } from "@/components/projects/due-milestones";
 import { getDemoStateAction, getMyAchievementsAction } from "@/lib/profile/actions";
 import { AchievementModal } from "@/components/profiles/achievement-modal";
 import { AchievementCard } from "@/components/profiles/achievement-card";
@@ -152,11 +153,14 @@ export default function StudentDashboardPage() {
               <Edit3 aria-hidden className="h-4 w-4" strokeWidth={1.75} />
               {activeTab === "overview" ? "Edit profile" : "Back to overview"}
             </Button>
-            <ButtonLink href={`/u/${profile.slug}`} target="_blank" className="gap-2">
-              Public page
-              <ExternalLink aria-hidden className="h-4 w-4" strokeWidth={1.75} />
-              <span className="sr-only">(opens in a new tab)</span>
-            </ButtonLink>
+            {/* No handle until the profile has loaded. */}
+            {profile.slug && (
+              <ButtonLink href={`/u/${profile.slug}`} target="_blank" className="gap-2">
+                Public page
+                <ExternalLink aria-hidden className="h-4 w-4" strokeWidth={1.75} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </ButtonLink>
+            )}
           </div>
         </div>
       </section>
@@ -167,6 +171,7 @@ export default function StudentDashboardPage() {
       ) : (
         <div className="space-y-8">
           <NextStepsCard key={all.length} onEditProfile={() => setActiveTab("edit_profile")} />
+          <DueMilestones />
           {/* Section: Achievements Modal Dialog */}
           {showAchievementModal && (
               <AchievementModal
@@ -280,7 +285,7 @@ export default function StudentDashboardPage() {
                   className="h-8 text-xs gap-1 rounded-xl border-hairline hover:bg-fill"
                 >
                   <PlusCircle className="h-3.5 w-3.5 text-link" />
-                  <span>Submit</span>
+                  <span>Add evidence</span>
                 </Button>
               </div>
 

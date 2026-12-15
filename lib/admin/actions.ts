@@ -1,5 +1,6 @@
 "use server";
 
+import { isoDay } from "@/lib/format";
 import { dbMessage } from "@/lib/db-error";
 import { orThrow } from "@/lib/supabase/or-throw";
 import { revalidatePath } from "next/cache";
@@ -192,7 +193,7 @@ export async function exportAuditCsvAction(): Promise<{ filename: string; csv: s
   const rows = await listAuditAction(5000);
   const lines = [["Time", "Action", "Actor", "Target"], ...rows.map((r) => [r.created_at, r.action, r.actor, r.target])];
   return {
-    filename: `audit_log_${new Date().toISOString().slice(0, 10)}.csv`,
+    filename: `audit_log_${isoDay(Date.now())}.csv`,
     csv: lines.map((cells) => cells.map(csvCell).join(",")).join("\r\n"),
   };
 }

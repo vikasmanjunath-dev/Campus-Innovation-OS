@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import { useLoad } from "@/lib/hooks";
 import { WaitingBadge } from "@/components/mentor/waiting-badge";
+import { formatDate } from "@/lib/format";
 
 export default function MentorDashboardPage() {
   const [queue, setQueue] = React.useState<ReviewQueueItem[]>([]);
@@ -157,7 +158,7 @@ export default function MentorDashboardPage() {
               >
                 <CardHeader className="pb-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-bold text-ink-2">
                         Transition Request:
                       </span>
@@ -192,10 +193,10 @@ export default function MentorDashboardPage() {
                         {item.evidence_files.map((f) => (
                           <span
                             key={f.id}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-link bg-surface px-2.5 py-1 rounded border border-action/30 shadow-xs"
+                            className="inline-flex max-w-full items-center gap-1 text-xs font-semibold text-link bg-surface px-2.5 py-1 rounded border border-action/30 shadow-xs"
                           >
                             <FileText className="h-3 w-3 text-link" />
-                            <span>{f.file_name}</span>
+                            <span className="min-w-0 truncate">{f.file_name}</span>
                             <span className="text-xs text-ink-2">
                               ({(f.file_size / 1024 / 1024).toFixed(2)} MB)
                             </span>
@@ -217,7 +218,7 @@ export default function MentorDashboardPage() {
                       className="bg-action hover:bg-action-hover text-on-action font-semibold text-xs gap-1.5 shadow-xs"
                     >
                       <ClipboardCheck className="h-3.5 w-3.5" />
-                      <span>Review Stage Evidence & Decide</span>
+                      <span>{item.can_decide === false ? "View stage evidence" : "Review Stage Evidence & Decide"}</span>
                     </Button>
                   </div>
                 </CardContent>
@@ -235,7 +236,7 @@ export default function MentorDashboardPage() {
             </h3>
             <Link
               href="/dashboard/mentor/projects"
-              className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+              className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
             >
               <span>View All</span>
               <ArrowRight className="h-3 w-3" />
@@ -293,7 +294,7 @@ export default function MentorDashboardPage() {
               </h3>
               <Link
                 href="/dashboard/mentor/history"
-                className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+                className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
               >
                 <span>Full Audit Log</span>
                 <ArrowRight className="h-3 w-3" />
@@ -307,7 +308,7 @@ export default function MentorDashboardPage() {
                   className="rounded-lg border border-hairline bg-surface p-3 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
                   <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="font-bold text-ink">
                         {hist.project_title || "Innovation Project"}
                       </span>
@@ -329,7 +330,7 @@ export default function MentorDashboardPage() {
                   </div>
 
                   <span className="text-xs text-ink-2 shrink-0">
-                    {new Date(hist.reviewed_at).toLocaleDateString()}
+                    {formatDate(hist.reviewed_at)}
                   </span>
                 </div>
               ))}

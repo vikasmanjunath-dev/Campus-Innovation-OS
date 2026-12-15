@@ -44,7 +44,7 @@ export const achievementSubmissionSchema = z.object({
   description: z.string().min(10, "Please provide at least a brief description").max(1000),
   visibility: z.enum(["private", "institution_only", "public"] as const).default("private"),
   // Evidence attachment metadata
-  evidenceFileName: z.string().optional(),
+  evidenceFileName: z.string().max(255).optional(),
   evidenceMimeType: z
     .enum(["application/pdf", "image/png", "image/jpeg", "image/webp"])
     .optional(),
@@ -52,14 +52,14 @@ export const achievementSubmissionSchema = z.object({
     .number()
     .max(10485760, "File size cannot exceed 10MB")
     .optional(),
-  evidenceStoragePath: z.string().optional(),
+  evidenceStoragePath: z.string().max(512).optional(),
   extraEvidence: z
     .array(
       z.object({
         name: z.string().min(1).max(255),
         mimeType: z.enum(["application/pdf", "image/png", "image/jpeg", "image/webp"]),
         size: z.number().max(10485760, "File size cannot exceed 10MB"),
-        path: z.string().min(1),
+        path: z.string().min(1).max(512),
       })
     )
     .max(4, "Attach at most 5 files")

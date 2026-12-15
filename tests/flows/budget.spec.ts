@@ -6,7 +6,8 @@ const LIMITS: [string, number][] = [
   ["/dashboard/mentor", 430], ["/dashboard/department", 560], ["/dashboard/admin", 410], ["/architecture", 1050],
 ];
 
-test("pages stay within their script budget", async ({ browser }) => {
+test("pages stay within their script budget", async ({ browser, browserName }) => {
+  test.skip(browserName !== "chromium", "measured through the Chrome DevTools protocol");
   const over: string[] = [];
   for (const [path, limit] of LIMITS) {
     const context = await browser.newContext();

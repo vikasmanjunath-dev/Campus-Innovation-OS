@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate } from "@/lib/format";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -69,7 +70,7 @@ export function NotificationBell() {
               className="block rounded-lg px-3 py-2 text-xs text-ink hover:bg-fill-2"
             >
               <span className={n.read_at ? "" : "font-semibold"}>{n.message}</span>
-              <span className="block text-ink-2">{n.created_at.slice(0, 10)}</span>
+              <span className="block text-ink-2">{formatDate(n.created_at)}</span>
             </Link>
           ))}
         </div>

@@ -1,5 +1,6 @@
 "use server";
 
+import { isoDay } from "@/lib/format";
 import { fetchAll, fetchAllByIds } from "@/lib/supabase/fetch-all";
 import { dbMessage } from "@/lib/db-error";
 import { adminDemo } from "@/lib/admin/store";
@@ -424,7 +425,7 @@ export async function getMyAchievementsAction(): Promise<{
 
 /** Everything the platform holds about the signed-in user, as JSON (files are listed, not included). */
 export async function exportMyDataAction(): Promise<{ filename: string; json: string } | { error: string }> {
-  const filename = `my-campus-data-${new Date().toISOString().slice(0, 10)}.json`;
+  const filename = `my-campus-data-${isoDay(Date.now())}.json`;
   if (isDemoMode) {
     const data = { note: "Demo data", profile: demo.profile, achievements: demo.achievements };
     return { filename, json: JSON.stringify(data, null, 2) };

@@ -25,8 +25,20 @@ async function showAll(page: Page) {
 }
 
 const pages: Record<string, Page> = {};
+
+// Server actions are POSTs to the app; their time to last byte is recorded for the summary printed at the end.
+const actionMs: number[] = [];
+async function freshPage(browser: Browser) {
+  const context = await browser.newContext();
+  context.on("requestfinished", (req) => {
+    if (req.method() !== "POST" || req.url().includes("/auth/v1/")) return;
+    const t = req.timing().responseEnd;
+    if (t > 0) actionMs.push(t);
+  });
+  return context.newPage();
+}
 async function signUp(browser: Browser, who: { name: string; email: string }, asMentor = false) {
-  const page = await (await browser.newContext()).newPage();
+  const page = await freshPage(browser);
   await page.goto("/signup");
   if (asMentor) await page.getByText("Faculty mentor", { exact: true }).click();
   await page.getByLabel(/Full name/).fill(who.name);
@@ -36,6 +48,13 @@ async function signUp(browser: Browser, who: { name: string; email: string }, as
   await expect(page).toHaveURL(/dashboard|verify-email/);
   return (pages[who.email] = page);
 }
+
+test.afterAll(() => {
+  if (!actionMs.length) return;
+  const sorted = [...actionMs].sort((a, b) => a - b);
+  const at = (q: number) => Math.round(sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]);
+  console.log(`ACTION TIMING n=${sorted.length} p50=${at(0.5)}ms p95=${at(0.95)}ms max=${at(1)}ms`);
+});
 
 test.describe.serial("live journey", () => {
   test("sign up four people and approve the mentor", async ({ browser }) => {
@@ -88,6 +107,19 @@ test.describe.serial("live journey", () => {
     await expect(d).toHaveCount(0);
   });
 
+  test("the department admin can read the request and its evidence but not decide it", async () => {
+    const a = pages[hod.email];
+    await a.goto("/dashboard/mentor/queue");
+    await expect(a.getByText(project).first()).toBeVisible();
+    await a.getByRole("button", { name: "View request" }).first().click();
+    const d = a.getByRole("dialog");
+    await expect(d.getByRole("link", { name: "Open chassis.pdf in a new tab" })).toBeVisible();
+    await expect(d.getByText(/team of 1 /)).toBeVisible();
+    await expect(d.getByText(/Only the assigned mentor can decide/)).toBeVisible();
+    await expect(d.getByRole("button", { name: "Approve" })).toHaveCount(0);
+    await expect(d.getByRole("textbox")).toHaveCount(0);
+  });
+
   test("mentor approves; student gets points and a notification", async () => {
     const m = pages[mentor.email];
     await m.goto("/dashboard/mentor/queue");
@@ -96,6 +128,10 @@ test.describe.serial("live journey", () => {
     await m.getByLabel(/Your feedback/).fill("Evidence checks out, good work.");
     await m.getByRole("button", { name: "Approve" }).click();
     await expect(m.getByRole("dialog")).toHaveCount(0);
+    // The history says what was decided and for whom, not just that something was.
+    await m.goto("/dashboard/mentor/history");
+    await expect(m.getByRole("heading", { name: project }).or(m.getByText(project, { exact: true })).first()).toBeVisible();
+    await expect(m.getByText(`Student Lead: ${student.name}`).first()).toBeVisible();
 
     const s = pages[student.email];
     await s.goto("/dashboard/student/projects");
@@ -190,7 +226,9 @@ test.describe.serial("live journey", () => {
     expect(report.suggestedFilename()).toContain(".csv");
     // Verification date and reviewer come from review rows, which the department admin must be able to read.
     const verified = readFileSync(await report.path(), "utf8").split("\n").find((line) => line.includes(`Award ${run}`));
-    expect(verified).toContain(`"${mentor.name}","${new Date().toISOString().slice(0, 10)}"`);
+    // Dates in exports are the India calendar day, as on screen, not the UTC one.
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+    expect(verified).toContain(`"${mentor.name}","${today}"`);
 
     const m = pages[mentor.email];
     await m.goto("/dashboard/mentor/projects");
@@ -210,7 +248,7 @@ test.describe.serial("live journey", () => {
   });
 
   test("sign out, sign back in, and open private evidence", async ({ browser }) => {
-    const page = await (await browser.newContext()).newPage();
+    const page = await freshPage(browser);
     await page.goto("/dashboard/student");
     await expect(page).toHaveURL(/login/);
     await page.goto("/login");
@@ -263,7 +301,7 @@ test.describe.serial("live journey", () => {
   test("a public profile is visible to visitors", async ({ browser }) => {
     sql(`update public.profiles set visibility='public' where display_name='${student.name}'`);
     const slug = sql(`select slug from public.profiles where display_name='${student.name}'`);
-    const page = await (await browser.newContext()).newPage();
+    const page = await freshPage(browser);
     await page.goto(`/u/${slug}`);
     await expect(page.getByText(student.name).first()).toBeVisible();
     await expect(page.getByText(`Award ${run}`)).toHaveCount(0); // the award itself is still private
@@ -293,6 +331,24 @@ test.describe.serial("live journey", () => {
     await s.getByRole("button", { name: "Add", exact: true }).click();
     await s.getByRole("checkbox", { name: /First test/ }).check();
     await expect(s.getByText("Milestones (1/1)")).toBeVisible();
+    // An open, dated milestone appears on the dashboard (the card is hidden if its query fails).
+    await s.getByRole("textbox", { name: "New milestone" }).fill("Late test");
+    await s.getByLabel("Due date").fill("2026-01-15");
+    await s.getByRole("button", { name: "Add", exact: true }).click();
+    await expect(s.getByText("Milestones (1/2)")).toBeVisible();
+    const workspace = s.url();
+    await s.goto("/dashboard/student");
+    await expect(s.getByRole("link", { name: new RegExp(`Late test.*Edited ${run}`) })).toBeVisible();
+    await expect(s.getByText("Overdue · 15 Jan 2026")).toBeVisible();
+    // The department admin may read this milestone, but it is not their team's, so it is not on their dashboard.
+    const a = pages[hod.email];
+    await a.goto("/dashboard/student");
+    await a.waitForLoadState("networkidle");
+    await expect(a.getByRole("link", { name: /Late test/ })).toHaveCount(0);
+    // The pipeline reads milestones and feedback to date each project's last activity.
+    await a.goto("/dashboard/department/pipeline");
+    await expect(a.getByRole("cell", { name: project, exact: true })).toBeVisible();
+    await s.goto(workspace);
     await s.getByRole("button", { name: "Archive project" }).click();
     await s.getByRole("button", { name: "Archive", exact: true }).click();
     await expect(s.getByText("This project is archived.", { exact: false })).toBeVisible();
@@ -394,7 +450,7 @@ test.describe.serial("live journey", () => {
     expect((await exported).suggestedFilename()).toMatch(/^audit_log_.*\.csv$/);
 
     // With a second department, sign-up offers a choice.
-    const visitor = await (await browser.newContext()).newPage();
+    const visitor = await freshPage(browser);
     await visitor.goto("/signup");
     await expect(visitor.getByLabel(/^Department/)).toContainText(`Dept ${run}`);
     await page.goto("/dashboard/admin");
@@ -408,7 +464,7 @@ test.describe.serial("live journey", () => {
   test("reset a forgotten password by email", async ({ browser, request }) => {
     const mail = process.env.LIVE_MAIL_URL;
     test.skip(!mail, "no mail catcher");
-    const page = await (await browser.newContext()).newPage();
+    const page = await freshPage(browser);
     await page.goto("/login");
     await page.getByRole("link", { name: "Forgot your password?" }).click();
     await expect(page.getByRole("heading", { name: "Reset your password" })).toBeVisible();
@@ -433,7 +489,7 @@ test.describe.serial("live journey", () => {
     await page.getByRole("button", { name: "Save password" }).click();
     await expect(page.getByText("Password changed.")).toBeVisible();
 
-    const fresh = await (await browser.newContext()).newPage();
+    const fresh = await freshPage(browser);
     await fresh.goto("/login");
     await fresh.getByLabel(/Institutional email/).fill(student.email);
     await fresh.getByLabel(/^Password/).fill(next);

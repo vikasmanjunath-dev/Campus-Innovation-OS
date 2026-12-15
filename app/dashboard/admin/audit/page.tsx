@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/format";
 import Link from "next/link";
 import { ExportAudit } from "@/components/mentor/export-audit";
 import { listAuditAction } from "@/lib/admin/actions";
@@ -28,7 +29,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
             <Link
               href="/dashboard/admin"
               aria-label="Back"
-              className="text-ink-2 hover:text-ink-2 transition-colors"
+              className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink-2 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
@@ -82,7 +83,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
                   </div>
                   <p className="break-words text-ink-2">{event.target}</p>
                 </div>
-                <time dateTime={event.created_at} className="text-ink-2">{event.created_at.slice(0, 10)}</time>
+                <time dateTime={event.created_at} className="text-ink-2">{formatDate(event.created_at)}</time>
               </div>
             ))}
           </div>

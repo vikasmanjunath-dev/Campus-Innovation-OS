@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
+import { formatDate } from "@/lib/format";
 
 export default function MentorProjectsPage() {
   const [projects, setProjects] = React.useState<Project[]>([]);
@@ -53,7 +54,7 @@ export default function MentorProjectsPage() {
         <div>
           <Link
             href="/dashboard/mentor"
-            className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+            className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Overview</span>
@@ -126,7 +127,7 @@ export default function MentorProjectsPage() {
 
                 <div className="flex items-center justify-between pt-2 border-t border-hairline">
                   <span className="text-xs text-ink-2">
-                    Updated {new Date(proj.updated_at).toLocaleDateString()}
+                    Updated {formatDate(proj.updated_at)}
                   </span>
 
                   <ButtonLink href={`/dashboard/student/projects/${proj.id}`} variant="tertiary" size="sm" chevron={false} className="gap-1.5">
@@ -136,12 +137,12 @@ export default function MentorProjectsPage() {
                 </div>
 
                 <details className="text-xs" onToggle={(e) => e.currentTarget.open && setMilestonesFor(proj.id)}>
-                  <summary className="cursor-pointer font-semibold text-link">Milestones</summary>
+                  <summary className="cursor-pointer py-1 font-semibold text-link">Milestones</summary>
                   <div className="mt-2">{milestonesFor.includes(proj.id) && <Milestones projectId={proj.id} readOnly />}</div>
                 </details>
 
                 <details className="text-xs">
-                  <summary className="cursor-pointer font-semibold text-link">Feedback for the team</summary>
+                  <summary className="cursor-pointer py-1 font-semibold text-link">Feedback for the team</summary>
                   <div className="mt-2">
                     <ProjectFeedback projectId={proj.id} canWrite />
                   </div>

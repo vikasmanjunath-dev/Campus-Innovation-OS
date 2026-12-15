@@ -318,7 +318,7 @@ export default function CollaborationHubPage() {
             </span>
             <button
               onClick={() => setSelectedSkill("all")}
-              className={`rounded-md px-2 py-0.5 text-xs font-medium transition-all ${
+              className={`rounded-md px-2 py-1 text-xs font-medium transition-all ${
                 selectedSkill === "all"
                   ? "bg-inverse text-on-inverse"
                   : "bg-fill-2 text-ink-2 hover:bg-fill-3"
@@ -330,7 +330,7 @@ export default function CollaborationHubPage() {
               <button
                 key={sk}
                 onClick={() => setSelectedSkill(selectedSkill === sk ? "all" : sk)}
-                className={`rounded-md px-2 py-0.5 text-xs font-medium transition-all shrink-0 ${
+                className={`rounded-md px-2 py-1 text-xs font-medium transition-all shrink-0 ${
                   selectedSkill === sk
                     ? "bg-action text-on-action"
                     : "bg-fill-2 text-ink-2 hover:bg-fill-3"

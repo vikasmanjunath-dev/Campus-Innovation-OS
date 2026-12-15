@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { isDemoMode } from "@/lib/site";
@@ -57,13 +58,14 @@ export default function StudentAchievementsPage() {
     },
   ]);
 
-  const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>>>({ live: false, items: [] });
+  const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>> | null>(null);
   const load = React.useCallback(() => {
     getMyAchievementsAction().then(setMine);
   }, []);
   React.useEffect(load, [load]);
   // Live mode shows only database records; the demo keeps its samples below new submissions
-  const all = isDemoMode ? [...mine.items, ...achievements] : mine.items;
+  const loading = !isDemoMode && mine === null;
+  const all = isDemoMode ? [...(mine?.items ?? []), ...achievements] : (mine?.items ?? []);
 
   const verifiedCount = all.filter((a) => a.verification_status === "verified").length;
   const pendingCount = all.filter((a) => ["submitted", "under_review"].includes(a.verification_status ?? "")).length;
@@ -77,7 +79,7 @@ export default function StudentAchievementsPage() {
             <Link
               href="/dashboard/student"
               aria-label="Back"
-              className="text-ink-2 hover:text-ink-2 transition-colors"
+              className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink-2 transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
             </Link>
@@ -177,12 +179,21 @@ export default function StudentAchievementsPage() {
           </span>
         </div>
 
+        {loading && <p role="status" className="text-sm text-ink-2">Loading your achievements…</p>}
+        {!loading && all.length === 0 && (
+          <EmptyState
+            icon={Award}
+            title="No achievements yet"
+            description="Add a hackathon, paper, certificate or award with a proof file. A faculty reviewer verifies it, and it then counts on your profile."
+            action={<Button onClick={() => setShowAchievementModal(true)}>Add an achievement</Button>}
+          />
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {all.map((ach) => (
             <AchievementCard
               key={ach.id}
               // Sample rows are read-only.
-              onChanged={mine.items.some((m) => m.id === ach.id) ? load : undefined}
+              onChanged={mine?.items.some((m) => m.id === ach.id) ? load : undefined}
               achievement={ach}
               evidenceFileName={ach.evidenceFileName}
               files={"files" in ach ? (ach.files as { id?: string; name: string }[] | undefined) : undefined}

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate } from "@/lib/format";
 import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/projects/confirm-button";
@@ -21,7 +22,7 @@ export function DeletionRequest() {
       </p>
       {since ? (
         <>
-          <p role="status" className="text-xs">Requested on {since.slice(0, 10)}.</p>
+          <p role="status" className="text-xs">Requested on {formatDate(since)}.</p>
           <Button size="sm" variant="secondary" onClick={() => setDeletionRequestAction(false).then(load)}>Withdraw request</Button>
         </>
       ) : (

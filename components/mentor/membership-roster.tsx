@@ -73,7 +73,7 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
             onChange={(e) => setQuery(e.target.value)}
             className="min-w-0 flex-1 rounded-lg border border-hairline bg-surface px-3 py-1.5 text-xs text-ink"
           />
-          <select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-hairline bg-surface px-2 py-1.5 text-xs text-ink">
+          <select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-lg border border-hairline bg-surface px-2 py-1.5 h-6 text-xs text-ink">
             <option value="all">All statuses</option>
             <option value="pending">Pending</option>
             <option value="active">Active</option>
@@ -97,7 +97,7 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
                     value={r.role}
                     disabled={busy === r.id}
                     onChange={(e) => changeRole(r.id, e.target.value)}
-                    className="rounded-lg border border-hairline bg-surface px-2 py-1 text-xs text-ink"
+                    className="rounded-lg border border-hairline bg-surface px-2 py-1 h-6 text-xs text-ink"
                   >
                     <option value="student">Student</option>
                     <option value="mentor">Mentor</option>

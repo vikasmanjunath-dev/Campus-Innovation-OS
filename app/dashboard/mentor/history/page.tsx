@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { ExportCsv } from "@/components/ui/export-csv";
 import Link from "next/link";
 import { getMentorHistoryAction, MentorReviewHistoryItem } from "@/lib/mentor/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -18,6 +19,7 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
+import { formatDate, formatTime, isoDay } from "@/lib/format";
 
 export default function MentorHistoryPage() {
   const [history, setHistory] = React.useState<MentorReviewHistoryItem[]>([]);
@@ -51,7 +53,7 @@ export default function MentorHistoryPage() {
         <div>
           <Link
             href="/dashboard/mentor"
-            className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+            className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Overview</span>
@@ -63,6 +65,12 @@ export default function MentorHistoryPage() {
             Tamper-evident log of all stage transition decisions, structured feedback, and timestamps
           </p>
         </div>
+
+        <ExportCsv
+          name="review-history"
+          header={["Project", "Student", "Review of", "From", "To", "Decision", "Feedback", "Decided on"]}
+          rows={filtered.map((h) => [h.project_title ?? "", h.student_name ?? "", h.target_type === "achievement" ? "Achievement" : "Stage request", h.from_stage ?? "", h.to_stage ?? "", h.decision.replace(/_/g, " "), h.feedback, isoDay(h.reviewed_at)])}
+        />
 
         <div className="flex items-center gap-1.5 text-xs text-ink-2 bg-fill-2 px-3 py-1.5 rounded-lg border border-hairline">
           <ShieldCheck className="h-4 w-4 text-link" />
@@ -155,7 +163,7 @@ export default function MentorHistoryPage() {
                 </div>
 
                 <CardDescription className="text-xs text-ink-2 mt-1">
-                  Decided on {new Date(item.reviewed_at).toLocaleDateString()} at {new Date(item.reviewed_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  Decided on {formatDate(item.reviewed_at)} at {formatTime(item.reviewed_at)}
                   {item.student_name && ` • Student Lead: ${item.student_name}`}
                 </CardDescription>
               </CardHeader>

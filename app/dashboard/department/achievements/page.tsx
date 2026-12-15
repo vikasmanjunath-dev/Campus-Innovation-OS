@@ -5,6 +5,7 @@ import { useThrowAsync } from "@/components/department/use-load";
 import { getDepartmentListsAction } from "@/lib/department/actions";
 import type { VerifiedAchievementItem } from "@/lib/department/metrics";
 import * as React from "react";
+import { ExportCsv } from "@/components/ui/export-csv";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -20,17 +21,20 @@ import {
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { SAMPLE_ACHIEVEMENTS } from "@/lib/department/sample";
+import { formatDate } from "@/lib/format";
+import { EmptyState } from "@/components/ui/empty-state";
 
 
 export default function DepartmentVerifiedAchievementsPage() {
   const [searchQuery, setSearchQuery] = React.useState("");
 
-  const [live, setLive] = React.useState<VerifiedAchievementItem[]>([]);
+  const [live, setLive] = React.useState<VerifiedAchievementItem[] | null>(null);
   const fail = useThrowAsync();
   React.useEffect(() => {
     if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.achievements)).catch(fail);
   }, [fail]);
-  const achievements = isDemoMode ? SAMPLE_ACHIEVEMENTS : live;
+  const loading = !isDemoMode && live === null;
+  const achievements = isDemoMode ? SAMPLE_ACHIEVEMENTS : (live ?? []);
 
   const filtered = achievements.filter(
     (a) =>
@@ -50,7 +54,7 @@ export default function DepartmentVerifiedAchievementsPage() {
         <div>
           <Link
             href="/dashboard/department"
-            className="text-xs font-semibold text-link hover:text-link flex items-center gap-1"
+            className="min-h-[24px] text-xs font-semibold text-link hover:text-link flex items-center gap-1"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to Department Pulse</span>
@@ -70,7 +74,7 @@ export default function DepartmentVerifiedAchievementsPage() {
       </div>
 
       {/* Search */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:w-72">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
           <input
@@ -82,9 +86,22 @@ export default function DepartmentVerifiedAchievementsPage() {
             className="w-full rounded-lg border border-hairline bg-surface pl-8 pr-3 py-1.5 text-xs shadow-xs placeholder:text-ink-2"
           />
         </div>
+        <ExportCsv
+          name="verified-achievements"
+          header={["Student", "Programme", "Year", "Title", "Type", "Achieved on", "Verified on", "Verified by", "Evidence file"]}
+          rows={filtered.map((a) => [a.student_name, a.programme, a.study_year, a.title, a.achievement_type, a.achieved_on, a.verified_on ?? "", a.verified_by, a.evidence_file])}
+        />
       </div>
 
       {/* Cards list */}
+      {loading && <p role="status" className="text-sm text-ink-2">Loading achievements…</p>}
+      {!loading && filtered.length === 0 && (
+        <EmptyState
+          icon={Award}
+          title="No achievements to show"
+          description="Verified and submitted achievements from your department appear here. Change the filters or check back after students submit."
+        />
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {visible.map((item) => (
           <Card key={item.id} className="border-hairline shadow-xs flex flex-col justify-between">
@@ -124,7 +141,7 @@ export default function DepartmentVerifiedAchievementsPage() {
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-hairline text-xs text-ink-2">
-                <span>Achieved on {new Date(item.achieved_on).toLocaleDateString()}</span>
+                <span>Achieved on {formatDate(item.achieved_on)}</span>
                 <span className="text-success-ink font-semibold">Audited in Department Record</span>
               </div>
             </CardContent>

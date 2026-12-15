@@ -99,7 +99,7 @@ sequenceDiagram
 | N3 availability, pilot | ≥99.5% | no |
 | N4 RPO / RTO | 24 h / 8 h | no (T-021) |
 | N5 department report, 5,000 projects | ≤2 s | overview page 1.1 s, local |
-| N6 accessibility | WCAG 2.2 AA | automated basics and one keyboard journey |
+| N6 accessibility | WCAG 2.2 AA | automated basics, one keyboard journey, 24 px target size on all 24 routes (`target-size.spec.ts`) |
 | N7 capacity | 200 concurrent users | local: 5,922 reads in 60 s, 0 errors (T-075); hosted untested |
 | N8 upload | ≤10 MB per file | enforced [F] |
 | N10 compressed script per page | ≤270–560 kB by page; architecture ≤1050 kB | enforced by `budget.spec.ts`; today 221–473, architecture 893 [F] |

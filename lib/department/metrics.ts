@@ -1,11 +1,14 @@
 /** Pure department reporting: raw rows in, figures and CSV out. No I/O, so it is unit tested. */
 import type { LifecycleStage } from "@/types";
 import type { DepartmentMetrics } from "./actions";
+import { isoDay } from "@/lib/format";
 import type { DepartmentFilterInput } from "@/lib/validation/department";
 
 export interface ReportRows {
   projects: { id: string; title: string; current_stage: LifecycleStage; status: string; technology_stack: string[]; created_by: string; mentor_id: string | null; created_at?: string; updated_at?: string }[];
   members: { project_id: string; user_id: string }[];
+  milestones?: { project_id: string; created_at: string; done_at: string | null }[];
+  feedback?: { project_id: string; created_at: string }[];
   requests: { project_id: string; status: string; created_at: string; reviewed_at: string | null }[];
   achievements: { id: string; user_id: string; title: string; achievement_type: string; description: string; achieved_on: string; verification_status: string }[];
   reviews: { reviewer_id: string; target_type: string; target_id: string; decision: string; created_at: string }[];
@@ -22,6 +25,8 @@ export interface PipelineProject {
   team_size: number;
   status: string;
   technology_stack: string[];
+  /** Newest of: project edit, stage request or decision, milestone, mentor feedback. */
+  last_activity?: string;
 }
 
 export interface VerifiedAchievementItem {
@@ -44,15 +49,14 @@ export interface DepartmentReport {
   achievements: VerifiedAchievementItem[];
 }
 
-const STAGES: [LifecycleStage, string, string][] = [
-  ["idea", "1. Idea", "#64748b"],
-  ["prototype", "2. Prototype", "#4338ca"],
-  ["validation", "3. Validation", "#d97706"],
-  ["pilot", "4. Pilot", "#059669"],
-  ["launched", "5. Launched", "#ea580c"],
+const STAGES: [LifecycleStage, string][] = [
+  ["idea", "1. Idea"],
+  ["prototype", "2. Prototype"],
+  ["validation", "3. Validation"],
+  ["pilot", "4. Pilot"],
+  ["launched", "5. Launched"],
 ];
 const stageIndex = (stage: LifecycleStage) => STAGES.findIndex(([s]) => s === stage);
-const CATEGORY_COLORS = ["#4338ca", "#059669", "#d97706", "#7c3aed", "#0891b2", "#be185d"];
 const DAY = 86_400_000;
 
 /** Start of the reporting window; the academic year begins on 1 July. */
@@ -110,12 +114,11 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     pendingReview: rows.achievements.filter((a) => ["submitted", "under_review"].includes(a.verification_status)).length,
     stageAdvancements: decided.filter((r) => r.status === "verified").length,
     medianTurnaroundDays: round1(median(decided.map(days))),
-    stageDistribution: STAGES.map(([stage, label, color], i) => {
+    stageDistribution: STAGES.map(([stage, label], i) => {
       const reached = rows.projects.filter((p) => stageIndex(p.current_stage) >= i).length;
       return {
         stage,
         name: label,
-        color,
         count: rows.projects.filter((p) => p.current_stage === stage).length,
         conversionPct: `${pct(reached, total)}%`,
       };
@@ -124,11 +127,20 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
       category: t,
       label: t.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()),
       count: verified.filter((a) => a.achievement_type === t).length,
-      color: CATEGORY_COLORS[i % CATEGORY_COLORS.length],
     })),
     mentorWorkloads,
     monthly: monthlyTrend(rows, now),
   };
+
+  // Newest dated event per project, found in one pass over each table.
+  const activity = new Map<string, string | undefined>();
+  const seen = (id: string, ...dates: (string | null)[]) => activity.set(id, latest(activity.get(id), ...dates));
+  for (const r of rows.requests) seen(r.project_id, r.created_at, r.reviewed_at);
+  for (const x of rows.milestones ?? []) seen(x.project_id, x.created_at, x.done_at);
+  for (const f of rows.feedback ?? []) seen(f.project_id, f.created_at);
+
+  const teams = new Map<string, number>();
+  for (const m of rows.members) teams.set(m.project_id, (teams.get(m.project_id) ?? 0) + 1);
 
   const projects: PipelineProject[] = rows.projects.map((p) => ({
     id: p.id,
@@ -136,9 +148,10 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     current_stage: p.current_stage,
     mentor_name: p.mentor_id ? name(p.mentor_id) : "Not assigned",
     student_lead: name(p.created_by),
-    team_size: Math.max(1, rows.members.filter((m) => m.project_id === p.id).length),
+    team_size: Math.max(1, teams.get(p.id) ?? 0),
     status: p.status.replace(/^./, (c) => c.toUpperCase()),
     technology_stack: p.technology_stack,
+    last_activity: latest(p.updated_at, activity.get(p.id)),
   }));
 
   const achievements: VerifiedAchievementItem[] = verified.map((a) => {
@@ -153,7 +166,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
       description: a.description,
       achieved_on: a.achieved_on,
       verified_by: review ? name(review.reviewer_id) : "Faculty",
-      verified_on: review?.created_at.slice(0, 10) ?? "",
+      verified_on: isoDay(review?.created_at),
       evidence_file: rows.evidence.find((e) => e.achievement_id === a.id)?.file_name ?? "",
     };
   });
@@ -173,10 +186,34 @@ export function monthlyTrend(rows: Pick<ReportRows, "projects" | "requests">, no
   });
 }
 
+/** A table as CSV text, every cell escaped. */
+export function toCsv(header: string[], rows: (string | number)[][]): string {
+  return [header, ...rows].map((cells) => cells.map(csvCell).join(",")).join("\r\n");
+}
+
+export const STALE_DAYS = 30;
+
+/** The most recent of some ISO dates; undefined when none is readable. */
+export function latest(...dates: (string | null | undefined)[]): string | undefined {
+  const times = dates.map((d) => Date.parse(d ?? "")).filter(Number.isFinite);
+  return times.length ? new Date(Math.max(...times)).toISOString() : undefined;
+}
+
+/** True when nothing about the project has changed for STALE_DAYS. Unknown dates are not stale. */
+export function isStale(lastActivity: string | undefined, now = Date.now()): boolean {
+  const t = Date.parse(lastActivity ?? "");
+  return Number.isFinite(t) && now - t > STALE_DAYS * 86_400_000;
+}
+
+/** A project that has gone quiet. Archived projects are finished, so they never count. */
+export function isStalled(p: { status: string; last_activity?: string }, now = Date.now()): boolean {
+  return p.status.toLowerCase() !== "archived" && isStale(p.last_activity, now);
+}
+
 /** Quotes a cell and neutralises spreadsheet formulas typed by users. */
 export function csvCell(value: string | number): string {
   const s = String(value);
-  return `"${(/^[=+\-@\t\r]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
+  return `"${(/^[=+\-@\t\r\n＝＋－＠]/.test(s) ? `'${s}` : s).replace(/"/g, '""')}"`;
 }
 
 export function reportCsv(report: DepartmentReport, meta: { department: string; period: string; exportedAt: string }): string {

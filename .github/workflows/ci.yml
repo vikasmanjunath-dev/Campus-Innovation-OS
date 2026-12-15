@@ -2,6 +2,9 @@ name: ci
 on:
   push:
   pull_request:
+# The jobs only read the code, so the token gets nothing more.
+permissions:
+  contents: read
 jobs:
   app:
     runs-on: ubuntu-latest
@@ -14,6 +17,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Generated files must match their sources.
+      - run: npm run docs:api && npm run db:consolidate && npm run docs:review
+      - run: git diff --exit-code -- docs/API.md supabase/production_schema_consolidated.sql docs/REVIEW_PACK.md
+      - run: node scripts/review-pack.mjs --check
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
@@ -88,6 +95,7 @@ jobs:
           cache-dependency-path: landing/package-lock.json
       - run: npm ci
       - run: npm run build
+      - run: npm run size
       # The runner image ships Google Chrome, which the test config uses.
       - run: npm test
       - run: npm audit --audit-level=high

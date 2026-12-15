@@ -8,9 +8,9 @@ import {
   YAxis,
   Tooltip,
   ResponsiveContainer,
-  Cell,
 } from "recharts";
 import { LifecycleStage } from "@/types";
+import { useReducedMotion } from "framer-motion";
 import { useMounted } from "@/lib/hooks";
 
 interface StageDistributionChartProps {
@@ -18,13 +18,13 @@ interface StageDistributionChartProps {
     stage: LifecycleStage;
     name: string;
     count: number;
-    color: string;
     conversionPct: string;
   }[];
 }
 
 export function StageDistributionChart({ data }: StageDistributionChartProps) {
   const mounted = useMounted();
+  const reduceMotion = useReducedMotion();
 
   if (!mounted) {
     return <div className="h-64 w-full bg-fill animate-pulse rounded-lg" />;
@@ -39,17 +39,18 @@ export function StageDistributionChart({ data }: StageDistributionChartProps) {
         >
           <XAxis
             dataKey="name"
-            tick={{ fill: "#64748b", fontSize: 11, fontWeight: 500 }}
-            axisLine={{ stroke: "#e2e8f0" }}
+            tick={{ fill: "rgb(var(--ink-2))", fontSize: 11, fontWeight: 500 }}
+            axisLine={{ stroke: "var(--hairline)" }}
             tickLine={false}
           />
           <YAxis
-            tick={{ fill: "#64748b", fontSize: 11 }}
-            axisLine={{ stroke: "#e2e8f0" }}
+            tick={{ fill: "rgb(var(--ink-2))", fontSize: 11 }}
+            axisLine={{ stroke: "var(--hairline)" }}
             tickLine={false}
             allowDecimals={false}
           />
           <Tooltip
+            cursor={{ fill: "var(--fill)" }}
             content={({ active, payload }) => {
               if (active && payload && payload.length) {
                 const item = payload[0].payload;
@@ -68,11 +69,7 @@ export function StageDistributionChart({ data }: StageDistributionChartProps) {
               return null;
             }}
           />
-          <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-            {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={entry.color} />
-            ))}
-          </Bar>
+          <Bar dataKey="count" fill="rgb(var(--action))" radius={[6, 6, 0, 0]} isAnimationActive={!reduceMotion} />
         </BarChart>
       </ResponsiveContainer>
     </div>

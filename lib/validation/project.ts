@@ -68,10 +68,10 @@ export const stageTransitionRequestSchema = z.object({
     .max(2000),
   studentNotes: z.string().max(1000).optional().or(z.literal("")),
   // Supporting evidence
-  evidenceFileName: z.string().min(1, "Evidence file attachment is required for stage transition"),
+  evidenceFileName: z.string().min(1, "Evidence file attachment is required for stage transition").max(255),
   evidenceMimeType: z.enum(["application/pdf", "image/png", "image/jpeg", "image/webp"]),
   evidenceFileSize: z.number().max(10485760, "Evidence file cannot exceed 10MB"),
-  evidenceStoragePath: z.string().min(1),
+  evidenceStoragePath: z.string().min(1).max(512),
 });
 
 export type ProjectCreationInput = z.infer<typeof projectCreationSchema>;

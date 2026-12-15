@@ -9,19 +9,23 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
+import { useReducedMotion } from "framer-motion";
 import { useMounted } from "@/lib/hooks";
+
+// Theme tokens, so every slice stays visible in light, dark and forced colours.
+const SERIES = ["action", "success-ink", "warning-ink", "danger-ink", "ink-2", "ink"].map((t) => `rgb(var(--${t}))`);
 
 interface AchievementCategoryChartProps {
   data: {
     category: string;
     label: string;
     count: number;
-    color: string;
   }[];
 }
 
 export function AchievementCategoryChart({ data }: AchievementCategoryChartProps) {
   const mounted = useMounted();
+  const reduceMotion = useReducedMotion();
 
   if (!mounted) {
     return <div className="h-64 w-full bg-fill animate-pulse rounded-lg" />;
@@ -71,9 +75,10 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
             innerRadius={55}
             outerRadius={80}
             paddingAngle={3}
+            isAnimationActive={!reduceMotion}
           >
             {data.map((entry, index) => (
-              <Cell key={`cell-${index}`} fill={entry.color} />
+              <Cell key={`cell-${index}`} fill={SERIES[index % SERIES.length]} stroke="rgb(var(--surface))" />
             ))}
           </Pie>
         </PieChart>

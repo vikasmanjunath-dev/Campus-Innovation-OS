@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate } from "@/lib/format";
 import * as React from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -22,7 +23,7 @@ export default function NotificationsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-4">
         <h1 className="text-xl font-bold tracking-tight text-ink md:text-2xl">Notifications</h1>
         <div className="flex items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-ink">
+          <label className="flex min-h-[24px] items-center gap-2 text-xs text-ink">
             <input type="checkbox" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} />
             Unread only
           </label>
@@ -38,7 +39,7 @@ export default function NotificationsPage() {
           <li key={n.id} className="py-3">
             <Link href={n.href} className="block text-sm text-ink hover:underline">
               <span className={n.read_at ? "" : "font-semibold"}>{n.message}</span>
-              <span className="block text-xs text-ink-2">{n.created_at.slice(0, 10)}{n.read_at ? "" : " · unread"}</span>
+              <span className="block text-xs text-ink-2">{formatDate(n.created_at)}{n.read_at ? "" : " · unread"}</span>
             </Link>
           </li>
         ))}

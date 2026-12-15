@@ -1,5 +1,6 @@
 "use client";
 
+import { formatDate } from "@/lib/format";
 import * as React from "react";
 import { listDeletionRequestsAction } from "@/lib/profile/deletion";
 
@@ -16,7 +17,7 @@ export function DeletionRequests() {
       <p className="text-xs text-ink-2">Handle these under your retention rules; see the runbook.</p>
       <ul className="mt-2 divide-y divide-hairline text-sm text-ink">
         {rows.map((r) => (
-          <li key={`${r.name}-${r.created_at}`} className="py-1.5">{r.name} <span className="text-ink-2">· {r.created_at.slice(0, 10)}</span></li>
+          <li key={`${r.name}-${r.created_at}`} className="py-1.5">{r.name} <span className="text-ink-2">· {formatDate(r.created_at)}</span></li>
         ))}
       </ul>
     </section>

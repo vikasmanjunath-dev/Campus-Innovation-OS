@@ -40,7 +40,7 @@ test.describe("Accessibility (axe, WCAG 2.1 A/AA)", () => {
 test.describe("Dialogs", () => {
   test("achievement modal traps focus, closes on Escape and returns focus", async ({ page }) => {
     await page.goto("/dashboard/student");
-    const trigger = page.getByRole("button", { name: "Submit", exact: true });
+    const trigger = page.getByRole("button", { name: "Add evidence", exact: true });
     await trigger.click();
     const dialog = page.getByRole("dialog", { name: /submit an achievement/i });
     await expect(dialog).toBeVisible();
@@ -56,7 +56,7 @@ test.describe("Dialogs", () => {
 
   test("achievement form shows inline errors and does not submit empty", async ({ page }) => {
     await page.goto("/dashboard/student");
-    await page.getByRole("button", { name: "Submit", exact: true }).click();
+    await page.getByRole("button", { name: "Add evidence", exact: true }).click();
     const dialog = page.getByRole("dialog");
     await dialog.getByRole("button", { name: /submit for verification/i }).click();
     await expect(dialog.getByText(/./).filter({ hasText: /title|required|at least/i }).first()).toBeVisible();

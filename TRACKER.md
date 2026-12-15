@@ -89,6 +89,60 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-074 | M3 | CI fails on high or critical dependency advisories | security | P2 | 1 | ✅ | — | `npm audit --audit-level=high` exits 0 locally; GitHub run pending push | R-004 |
 | T-075 | M3 | load test for 200 concurrent users (`scripts/load-test.mjs`) | perf | P2 | 2 | ✅ | — | local: p95 41 ms, 0 errors at 200 users | N1, N7 |
 | T-076 | M3 | read policies evaluated once per query (`20261207000027`) | perf | P1 | 2 | ✅ | T-075 | same visible rows for every user before and after; SQL and live suites pass | N7, BG27 |
+| T-077 | M3 | CI fails when `npm run docs:api` or `npm run db:consolidate` leaves a diff | ops | P1 | 2 | ✅ | — | job fails on a deliberate stale file, passes on clean | R-006 |
+| T-078 | M4 | `docs/REVIEW_PACK.md`: every policy, definer function, bucket rule, the test covering it, how to run | security | P1 | 4 | ✅ | — | generated `docs/REVIEW_PACK.md` (23 tables, 83 policies, 54 definer functions); CI fails if stale, a table lacks RLS or a definer function lacks a fixed search_path | R-004, T-027 |
+| T-079 | M4 | dashboard checklist: profile → project → evidence → stage request, hides when done | feature | P1 | 6 | ✅ | — | flow test: new student sees 4 steps, each tick on completion | KR2.1, KR2.3 |
+| T-080 | M4 | mentor hub marks requests waiting >5 days | feature | P1 | 4 | ✅ | — | unit test on the date rule; flow shows the mark | KR3.1, R-009 |
+| T-081 | M3 | WCAG 2.2 target size (≥24 px) check on every route in `tests/flows/a11y.spec.ts` | a11y | P2 | 5 | ✅ | — | test lists offenders; zero left | N6 |
+| T-082 | M3 | visible-focus and 320 px reflow check on every route | a11y | P2 | 5 | ✅ | — | no horizontal scroll at 320 px; focus ring on every control | N6 |
+| T-083 | M3 | time server actions locally (create project, submit request, decide) p50/p95 | perf | P2 | 6 | ✅ | Docker | numbers recorded in blueprint N1 | N1 |
+| T-084 | M3 | department report timing at 5,000 projects on the real backend | perf | P2 | 4 | ✅ | Docker | seconds recorded in blueprint N5 | N5 |
+| T-085 | M3 | SQL scenario: every table × every role read/write matrix | security | P1 | 8 | ✅ | — | scenario fails if a table gains a policy gap | R-004 |
+| T-086 | M3 | storage rules scenario: evidence readable only by owner, mentor, department staff | security | P1 | 4 | ✅ | — | scenario passes; other student refused | R-004, R-008 |
+| T-087 | M3 | input fuzz test for every server action schema (random and hostile strings) | security | P2 | 6 | ✅ | — | unit test: no schema accepts over-length or control input | R-005 |
+| T-088 | M4 | `docs/SURVEY.md`: trust survey (≥8 questions) and timed-report protocol | research | P1 | 3 | ✅ | — | questions map to KR3.3 and KR4.1 | KR3.3, KR4.1 |
+| T-089 | M3 | `scripts/health-check.mjs` for an external uptime monitor; runbook steps | ops | P2 | 3 | ✅ | — | exits 1 on non-200 or slow reply; test with local server | N3, R-013 |
+| T-090 | M4 | time the department summary in demo mode end to end (baseline for KR4.1) | measure | P2 | 3 | ✅ | — | 1 click, 0.1 s to a saved CSV from the department page (demo, local); a person still has to open it | KR4.1 |
+| T-091 | M3 | reduced-motion and dark-mode check on landing and app | a11y | P3 | 4 | ✅ | — | tests pass with both emulated | N6 |
+| T-092 | M3 | outdated-dependency report in RUNBOOK with a monthly step | ops | P3 | 2 | ✅ | — | `npm outdated` output and policy written | R-010 |
+| T-093 | M3 | apply the in-range updates (`npm update`), run all suites, push to confirm CI | ops | P2 | 3 | ✅ | owner OK to download packages | all suites exit 0; `npm outdated` shows no in-range updates | R-010 |
+| T-094 | M3 | decide who may read evidence: department admins can decide stage requests (RPC) but cannot open the file | security | P1 | 4 | ✅ | Q7 | policy and `decide_stage_transition` agree; access scenario updated | R-004 |
+| T-095 | M3 | call every server action with malformed input; none throws an unhandled error | security | P1 | 6 | ✅ | — | unit test: each action returns a typed failure | R-005 |
+| T-096 | M3 | per-mentor workload (pending, oldest wait) on the department page | feature | P1 | 5 | ✅ | — | unit test on the counts; flow shows the table | KR3.1, R-009 |
+| T-097 | M4 | empty-state check: every list page shows a sentence and a next step with no data | ux | P2 | 5 | ✅ | — | flow test on a fresh account lists pages with no empty message | KR2.1 |
+| T-098 | M3 | dates in the app use one zone and format (Asia/Kolkata) | quality | P2 | 4 | ✅ | — | unit test on the date helper; grep finds no ad-hoc toLocale calls | KR3.1 |
+| T-099 | M3 | sitemap, robots and canonical tests | seo | P3 | 3 | ✅ | — | unit test: private routes excluded, public routes listed | R-012 |
+| T-100 | M3 | page-level load test against `next start` (not only the database) | perf | P2 | 5 | ✅ | Docker | p95 per page recorded in blueprint N1 | N1, N7 |
+| T-101 | M3 | run flow suite on Firefox and WebKit | quality | P2 | 4 | ✅ | owner OK to download browsers | both pass or defects logged | N6 |
+| T-102 | M4 | print stylesheet for the department summary and public profile | feature | P3 | 4 | ✅ | — | print emulation shows no nav and fits A4 | KR4.1 |
+| T-103 | M4 | export the filtered department pipeline as CSV | feature | P2 | 2 | ✅ | — | file holds the filtered rows, formulas neutralised | KR3.3 |
+| T-104 | M4 | export the filtered verified achievements as CSV | feature | P2 | 2 | ✅ | — | as above | KR3.3 |
+| T-105 | M4 | pipeline filter for projects with no activity in 30+ days | feature | P2 | 3 | ✅ | — | filter shows only stale rows | O2 |
+| T-106 | M3 | copy the public profile link from settings (PROF-06) | feature | P3 | 1 | ✅ | — | link on clipboard | PROF-06 |
+| T-107 | M4 | export a mentor's filtered review history as CSV | feature | P3 | 2 | ✅ | — | as T-103 | MENT |
+| T-108 | M5 | email notifications (NOTIF-04) | feature | P3 | 8 | 🟥 | email provider account and key (owner) | mail on each decision | NOTIF-04 |
+| T-109 | M3 | open dated milestones on the student dashboard, overdue marked | feature | P2 | 3 | ✅ | — | overdue milestone appears with its date | PROJ-08 |
+| T-110 | M3 | live review history shows what each decision was about (titles, stages, student) | bug | P1 | 3 | ✅ | — | unit test on the live path; live journey step | MENT |
+| T-111 | M3 | review queue showed every team as 2 people on a real backend | bug | P2 | 1 | ✅ | — | unit test; live journey step | MENT |
+| T-112 | M3 | milestones card shows other teams' milestones to mentors and admins (scoped by row security only) | bug | P1 | 2 | ✅ | — | only the caller's teams; unit test; unit test on the live query | audit |
+| T-113 | M3 | archived projects' milestones stay on the card as overdue | bug | P2 | 1 | ✅ | — | excluded; unit test; unit test on the live query | audit |
+| T-114 | M3 | card silently stops at five milestones | ux | P3 | 1 | ✅ | — | says how many more; unit test (count of rest) | audit |
+| T-115 | M3 | lists claim to be empty while live data is still loading | bug | P1 | 3 | ✅ | — | loading row until data arrives; unit test; unit tests, three pages | audit |
+| T-116 | M4 | stale filter ignores mentor feedback | bug | P2 | 1 | ✅ | — | feedback counts as activity; unit test | audit |
+| T-117 | M4 | stale filter flags archived projects | bug | P2 | 1 | ✅ | — | never stale; unit test; unit test | audit |
+| T-118 | M4 | report building scans every row once per project | perf | P2 | 2 | ✅ | — | one pass per table; one pass per table; overview skips activity reads | audit |
+| T-119 | M4 | CSV dates are UTC while screens show India time | bug | P2 | 1 | ✅ | — | same day on both; unit test; unit test | audit |
+| T-120 | M4 | CSV formula guard misses newline and full-width signs | security | P2 | 1 | ✅ | — | unit test; unit test, 11 cases | audit |
+| T-121 | M4 | history CSV lacks review type; achievements CSV lacks verified date; file names lack date | ux | P3 | 2 | ✅ | — | columns and dated names; unit, typecheck, export flows | audit |
+| T-122 | M3 | read-only viewers still get a feedback box and a Decide button label | bug | P2 | 2 | ✅ | — | labels say view; no inputs; code done; live journey step pending; live journey 20/20 | audit |
+| T-123 | M3 | copy link offered for an invalid handle; old Copied note stays after edits | bug | P3 | 1 | ✅ | — | hidden when invalid; note resets; typecheck, export flows | audit |
+| T-124 | M3 | accreditation claims on department screens contradict goals.md Won't | docs | P2 | 1 | 🟥 | owner: keep or remove the claim | claims removed | audit |
+| T-125 | M3 | exports never tested on Firefox and WebKit | test | P2 | 1 | ✅ | — | exports spec passes on both; WebKit 47 passed, Firefox 48 passed | audit |
+| T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | ✅ | — | numbers recorded; 5,000 projects, load 69: overview 1.4 s, pipeline 2.2 s, reports 0.8 s, explore 0.7 s | audit |
+| T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | ✅ | — | all steps pass; 20/20 on local Supabase | audit |
+| T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
+| T-129 | M3 | profile links pointed at an empty address until the profile loaded | bug | P2 | 1 | ✅ | — | no link before load; unit test; live journey | audit |
+| T-130 | M3 | pipeline page is slower at 5,000 projects since it dates activity from milestones and feedback | perf | P3 | 3 | ✅ | — | compare at equal load; if over 0.5 s slower, date activity in the database; joined query: 2.2 s to 1.6 s at 5,000 projects | T-126 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
@@ -97,6 +151,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | Q2 (B01) | Confirm: anonymise the person, keep verified decisions 3 years? (built on this default) | yes | T-024 |
 | Q3 (B03) | Which Supabase project and host? | free-tier Supabase Mumbai + Vercel, created by you; **deferred by you 2026-12-09 (will do later)** | T-020 |
 | Q5 (B02) | Email provider? | none for the pilot (D-003) | parked |
+| Q7 (answered 2026-12-10: admins read evidence; only the assigned mentor decides) | May a department admin open the evidence of requests in their department? Today they can decide a request but cannot see its file (`tests/sql/expected/access.txt`). | no: keep files to the team and assigned mentor, and limit deciding to the assigned mentor | T-094 |
 
 ## Decision log
 D-001…D-007: blueprint §14.
@@ -150,3 +205,6 @@ Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010. 
 | B05 | Upgrade Next.js and Zod (major versions) | P1 | VERIFIED | Approved 2026-11-28. Next 16, React 19, Zod 4, ESLint 9; production audit shows 0 vulnerabilities. | 2026-11-28 |
 | T10 | Resolve React Compiler lint warnings (29) | P3 | VERIFIED | set to warn in eslint.config.mjs | 2026-11-28 |
 | T11 | Upgrade Vitest (dev-only advisories) | P2 | VERIFIED | `npm audit` 0; all suites exit 0 | 2026-11-28 |
+
+- T-131 (P2, ✅ 2026-12-15): anti-template audit (tell scan of source). Fixed BG29, generic "Submit" button. Kept: gradients, glass, radii, Lucide icons (the chosen theme).
+- T-132 (P2, 🟥 owner): there is no Terms of Service page. Question: will you or the institution supply terms, or should a clearly marked draft be written like the privacy notice?

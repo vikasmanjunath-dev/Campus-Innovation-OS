@@ -1,5 +1,6 @@
 "use server";
 
+import { isoDay } from "@/lib/format";
 import { dbMessage } from "@/lib/db-error";
 import { isDemoMode } from "@/lib/site";
 import { demo, DEMO_MENTORS } from "@/lib/demo/store";
@@ -30,14 +31,12 @@ export interface DepartmentMetrics {
     stage: LifecycleStage;
     name: string;
     count: number;
-    color: string;
     conversionPct: string;
   }[];
   achievementCategories: {
     category: string;
     label: string;
     count: number;
-    color: string;
   }[];
   mentorWorkloads: {
     mentorName: string;
@@ -68,17 +67,17 @@ const mockAnalyticsData: DepartmentMetrics = {
   stageAdvancements: 14,
   medianTurnaroundDays: 2.8,
   stageDistribution: [
-    { stage: "idea", name: "1. Idea", count: 8, color: "#64748b", conversionPct: "100%" },
-    { stage: "prototype", name: "2. Prototype", count: 7, color: "#4338ca", conversionPct: "87.5%" },
-    { stage: "validation", name: "3. Validation", count: 5, color: "#d97706", conversionPct: "62.5%" },
-    { stage: "pilot", name: "4. Pilot", count: 3, color: "#059669", conversionPct: "37.5%" },
-    { stage: "launched", name: "5. Launched", count: 1, color: "#ea580c", conversionPct: "12.5%" },
+    { stage: "idea", name: "1. Idea", count: 8, conversionPct: "100%" },
+    { stage: "prototype", name: "2. Prototype", count: 7, conversionPct: "87.5%" },
+    { stage: "validation", name: "3. Validation", count: 5, conversionPct: "62.5%" },
+    { stage: "pilot", name: "4. Pilot", count: 3, conversionPct: "37.5%" },
+    { stage: "launched", name: "5. Launched", count: 1, conversionPct: "12.5%" },
   ],
   achievementCategories: [
-    { category: "hackathon", label: "Hackathons & Competitions", count: 8, color: "#4338ca" },
-    { category: "research_paper", label: "Peer-Reviewed Papers", count: 5, color: "#059669" },
-    { category: "patent", label: "Patent Applications", count: 2, color: "#d97706" },
-    { category: "certification", label: "Professional Certifications", count: 3, color: "#7c3aed" },
+    { category: "hackathon", label: "Hackathons & Competitions", count: 8 },
+    { category: "research_paper", label: "Peer-Reviewed Papers", count: 5 },
+    { category: "patent", label: "Patent Applications", count: 2 },
+    { category: "certification", label: "Professional Certifications", count: 3 },
   ],
   mentorWorkloads: [
     {
@@ -113,7 +112,8 @@ const mockAnalyticsData: DepartmentMetrics = {
 };
 
 /** Rows of the departments the caller administers, shaped into a report. Row security still applies. */
-async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promise<DepartmentReport & { department: string }> {
+// `withActivity` also reads feedback and milestones, which only the pipeline's last-activity column needs.
+async function loadLiveReport(range: DepartmentFilterInput["dateRange"], withActivity = false): Promise<DepartmentReport & { department: string }> {
   const supabase = createClient();
   const {
     data: { user },
@@ -127,7 +127,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
   const depts = (mine ?? []).map((m: any) => m.department_id as string);
   const department = (mine ?? []).map((m: any) => m.department?.name).filter(Boolean).join(", ");
 
-  const rows: ReportRows = { projects: [], members: [], requests: [], achievements: [], reviews: [], profiles: [], evidence: [] };
+  const rows: ReportRows = { projects: [], members: [], milestones: [], feedback: [], requests: [], achievements: [], reviews: [], profiles: [], evidence: [] };
   if (depts.length) {
     [rows.projects, rows.achievements] = await Promise.all([
       fetchAll<ReportRows["projects"][number]>((from, to) =>
@@ -142,7 +142,18 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
     rows.achievements.sort((a, b) => String(b.achieved_on).localeCompare(String(a.achieved_on)));
     const projectIds = rows.projects.map((p) => p.id);
     const achievementIds = rows.achievements.map((a) => a.id);
-    const [members, requests, reviews, evidence] = await Promise.all([
+    const [feedback, milestones, members, requests, reviews, evidence] = await Promise.all([
+      // Joined on the department, not batched by project id: one request per thousand rows.
+      withActivity
+        ? fetchAll<NonNullable<ReportRows["feedback"]>[number]>((from, to) =>
+            supabase.from("project_feedback").select("project_id, created_at, project:project_id!inner(department_id)").in("project.department_id", depts).order("id").range(from, to)
+          )
+        : [],
+      withActivity
+        ? fetchAll<NonNullable<ReportRows["milestones"]>[number]>((from, to) =>
+            supabase.from("project_milestones").select("project_id, created_at, done_at, project:project_id!inner(department_id)").in("project.department_id", depts).order("id").range(from, to)
+          )
+        : [],
       fetchAllByIds<ReportRows["members"][number]>(projectIds, (ids, from, to) =>
         supabase.from("project_members").select("project_id, user_id").in("project_id", ids).order("id").range(from, to)
       ),
@@ -156,6 +167,8 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
         supabase.from("evidence_files").select("achievement_id, file_name").in("achievement_id", ids).order("id").range(from, to)
       ),
     ]);
+    rows.feedback = feedback;
+    rows.milestones = milestones;
     rows.members = members;
     rows.requests = requests;
     const targets = new Set<string>([...achievementIds, ...requests.map((r) => r.id)]);
@@ -180,7 +193,7 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"]): Promis
 /** Pipeline and verified-achievement lists for the department pages (live mode). */
 export async function getDepartmentListsAction(): Promise<Pick<DepartmentReport, "projects" | "achievements">> {
   if (isDemoMode) return { projects: [], achievements: [] };
-  const { projects, achievements } = await loadLiveReport("all");
+  const { projects, achievements } = await loadLiveReport("all", true);
   return { projects, achievements };
 }
 
@@ -207,7 +220,7 @@ export async function exportDepartmentPulseCSVAction(
   const range = parsed.success ? parsed.data.dateRange : "academic_year";
   const label = DATE_RANGE_LABELS[range];
 
-  const timestamp = new Date().toISOString().split("T")[0];
+  const timestamp = isoDay(Date.now());
   const filename = `department_pulse_cse_${range}_${timestamp}.csv`;
 
   if (!isDemoMode) {
@@ -239,6 +252,7 @@ export async function getAssignableMentorsAction(): Promise<{ id: string; displa
 }
 
 export async function reassignMentorAction(input: { projectId: string; mentorId: string }): Promise<{ success: boolean; error?: string }> {
+  if (!input || typeof input !== "object") return { success: false, error: "Choose a mentor." };
   const { projectId, mentorId } = input;
   if (!idSchema().safeParse(projectId).success || !idSchema().safeParse(mentorId).success) {
     return { success: false, error: "Choose a mentor." };

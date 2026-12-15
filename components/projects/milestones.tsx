@@ -50,7 +50,7 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
         <ul className="space-y-1.5">
           {items.map((m) => (
             <li key={m.id}>
-              <label className="flex items-start gap-2 text-sm text-ink">
+              <label className="flex min-h-[24px] items-start gap-2 text-sm text-ink">
                 <input
                   type="checkbox"
                   className="mt-1"

@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Trophy, Sparkles, ChevronDown, ChevronUp, History, ShieldCheck } from "lucide-react";
+import { formatDate } from "@/lib/format";
 
 interface PointsDisplayProps {
   totalPoints: number;
@@ -98,7 +99,7 @@ export function PointsDisplay({
                         </span>
                       </div>
                       <div className="flex items-center gap-2 text-xs text-ink-2">
-                        <span>{new Date(item.created_at).toLocaleDateString()}</span>
+                        <span>{formatDate(item.created_at)}</span>
                         <span>•</span>
                         <span className="capitalize">{item.source_type.replace(/_/g, " ")}</span>
                       </div>

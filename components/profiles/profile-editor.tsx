@@ -31,6 +31,31 @@ interface ProfileEditorProps {
   initialProfile: ProfileEditInput;
 }
 
+/** Copies the public address of the profile, and says so (or says why it could not). */
+function CopyProfileLink({ slug }: { slug: string }) {
+  const [note, setNote] = React.useState("");
+  return (
+    <p className="flex flex-wrap items-center gap-2">
+      <Button
+        type="button"
+        variant="tertiary"
+        size="sm"
+        chevron={false}
+        // The clipboard is missing on insecure origins; the refusal path shows the address instead.
+        onClick={() =>
+          Promise.resolve().then(() => navigator.clipboard.writeText(`${window.location.origin}/u/${slug}`)).then(
+            () => setNote("Link copied. It works once your changes are saved."),
+            () => setNote(`Copy this address: ${window.location.origin}/u/${slug}`),
+          )
+        }
+      >
+        Copy profile link
+      </Button>
+      <span role="status" className="text-xs text-ink-2">{note}</span>
+    </p>
+  );
+}
+
 export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
   const [isSaving, setIsSaving] = React.useState(false);
   const [feedback, setFeedback] = React.useState<{ type: "success" | "error"; message: string } | null>(null);
@@ -132,7 +157,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-ink-2">Completeness:</span>
             <div className="flex items-center gap-1.5">
-              <div className="w-24 bg-fill-3 h-2 rounded-full overflow-hidden">
+              <div className="meter w-24 bg-fill-3 h-2 rounded-full overflow-hidden">
                 <div
                   className="bg-action h-full rounded-full transition-all duration-300"
                   style={{ width: `${completeness.percentage}%` }}
@@ -180,6 +205,10 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                 Public Profile Handle (/u/[slug])
               </label>
               <Input id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
+              {/* Keyed by the handle, so an old "copied" note does not stay after an edit. */}
+              {watchedVisibility === "public" && profileEditSchema.shape.slug.safeParse(currentValues.slug).success && (
+                <CopyProfileLink key={currentValues.slug} slug={currentValues.slug!} />
+              )}
               {errors.slug && (
                 <p className="text-xs text-danger-ink">{errors.slug.message}</p>
               )}
@@ -212,7 +241,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               <label htmlFor="pf-studyYear" className="text-xs font-semibold text-ink">Current Study Year</label>
               <select id="pf-studyYear"
                 {...register("studyYear")}
-                className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-xs shadow-xs"
+                className="w-full rounded-md border border-hairline bg-surface px-3 py-2 h-8 text-xs shadow-xs"
               >
                 <option value={1}>1st Year</option>
                 <option value={2}>2nd Year</option>
@@ -258,7 +287,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                     type="button"
                     onClick={() => removeSkill(skill)}
                   aria-label={`Remove ${skill}`}
-                    className="text-ink-2 hover:text-ink"
+                    className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink"
                   >
                     <X className="h-3 w-3" />
                   </button>

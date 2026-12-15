@@ -7,17 +7,18 @@
 | Unit | `npm test` | 183 passed |
 | Build | `npm run build` | compiles |
 | Browser | `npm run test:e2e` | 118 passed |
-| Demo journeys (after build) | `npm run test:flows` | 36 passed |
+| Demo journeys (after build) | `npm run test:flows` | 49 passed (WebKit 47 + 2 skipped, Firefox 48 + 1 skipped) |
 | Real backend (local Supabase) | `npm run test:live` | 19 passed |
 | Database scenarios (needs local PostgreSQL tools on PATH) | `npm run test:sql` | pass; also applies the consolidated schema to a fresh database |
 
 Browser tests need Playwright's Chromium (`npx playwright install chromium`) or `CHROME_PATH`.
 
+The `access` scenario lists, per role and table, how many rows can be read and deleted, plus who may upload to the evidence bucket; any change to those numbers fails until reviewed.
 `tests/sql/expected/` holds the approved output. Lines starting `ERROR` there are attacks that must keep failing. After an intended change run `sh tests/sql/run.sh --update` and review the diff.
 
 CI (`.github/workflows/ci.yml`) runs all of the above, including the real-backend journey on a Supabase built from the migrations (added 1 Dec 2026; first GitHub run passed the same day), checks the generated files and fails on high or critical dependency advisories. First GitHub run passed on 28 Nov 2026.
 
-The landing page has its own suite: build it, run `npm run preview` in `landing/`, then `npm test` there (12 passed on 28 Nov 2026).
+The landing page has its own suite: build it, run `npm run preview` in `landing/`, then `npm test` there (also a CI job; passed 9 Dec 2026).
 
 ## Load check (28 Nov 2026, local machine, 5,000 projects, 5 loads each, median)
 Department overview 1.1 s · pipeline 1.1 s (8.4 s before it showed 50 rows at a time) · reports 0.6 s · explore 0.6 s. Command: top of `tests/live/perf.spec.ts`. The seed has no members or stage requests, and single server actions, CSV export and concurrency are not timed.
