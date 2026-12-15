@@ -21,7 +21,7 @@ const INLINE = ["invite", "publish opportunity", "apply"];
 const DIALOGS: [string, string, (page: Page) => Promise<void>][] = [
   ["new project", "/dashboard/student/projects?new=1", async () => {}],
   ["stage request", "/dashboard/student/projects?new=1", newProjectThenRequest],
-  ["achievement", "/dashboard/student", (p) => p.getByRole("button", { name: "Submit", exact: true }).click()],
+  ["achievement", "/dashboard/student", (p) => p.getByRole("button", { name: "Add evidence", exact: true }).click()],
   ["invite", AEROMESH, (p) => button(p, "Invite Collaborator").click()],
   ["publish opportunity", "/dashboard/student/collaborate", (p) => button(p, "Publish Opportunity").click()],
   ["apply", "/dashboard/student/collaborate", (p) => button(p, /Apply to Collaborate/).click()],

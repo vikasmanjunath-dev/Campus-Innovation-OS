@@ -285,7 +285,7 @@ export default function StudentDashboardPage() {
                   className="h-8 text-xs gap-1 rounded-xl border-hairline hover:bg-fill"
                 >
                   <PlusCircle className="h-3.5 w-3.5 text-link" />
-                  <span>Submit</span>
+                  <span>Add evidence</span>
                 </Button>
               </div>
 

@@ -49,15 +49,14 @@ export interface DepartmentReport {
   achievements: VerifiedAchievementItem[];
 }
 
-const STAGES: [LifecycleStage, string, string][] = [
-  ["idea", "1. Idea", "#64748b"],
-  ["prototype", "2. Prototype", "#4338ca"],
-  ["validation", "3. Validation", "#d97706"],
-  ["pilot", "4. Pilot", "#059669"],
-  ["launched", "5. Launched", "#ea580c"],
+const STAGES: [LifecycleStage, string][] = [
+  ["idea", "1. Idea"],
+  ["prototype", "2. Prototype"],
+  ["validation", "3. Validation"],
+  ["pilot", "4. Pilot"],
+  ["launched", "5. Launched"],
 ];
 const stageIndex = (stage: LifecycleStage) => STAGES.findIndex(([s]) => s === stage);
-const CATEGORY_COLORS = ["#4338ca", "#059669", "#d97706", "#7c3aed", "#0891b2", "#be185d"];
 const DAY = 86_400_000;
 
 /** Start of the reporting window; the academic year begins on 1 July. */
@@ -115,12 +114,11 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     pendingReview: rows.achievements.filter((a) => ["submitted", "under_review"].includes(a.verification_status)).length,
     stageAdvancements: decided.filter((r) => r.status === "verified").length,
     medianTurnaroundDays: round1(median(decided.map(days))),
-    stageDistribution: STAGES.map(([stage, label, color], i) => {
+    stageDistribution: STAGES.map(([stage, label], i) => {
       const reached = rows.projects.filter((p) => stageIndex(p.current_stage) >= i).length;
       return {
         stage,
         name: label,
-        color,
         count: rows.projects.filter((p) => p.current_stage === stage).length,
         conversionPct: `${pct(reached, total)}%`,
       };
@@ -129,7 +127,6 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
       category: t,
       label: t.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()),
       count: verified.filter((a) => a.achievement_type === t).length,
-      color: CATEGORY_COLORS[i % CATEGORY_COLORS.length],
     })),
     mentorWorkloads,
     monthly: monthlyTrend(rows, now),

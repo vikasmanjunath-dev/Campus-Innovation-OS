@@ -10,6 +10,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { LifecycleStage } from "@/types";
+import { useReducedMotion } from "framer-motion";
 import { useMounted } from "@/lib/hooks";
 
 interface StageDistributionChartProps {
@@ -17,13 +18,13 @@ interface StageDistributionChartProps {
     stage: LifecycleStage;
     name: string;
     count: number;
-    color: string;
     conversionPct: string;
   }[];
 }
 
 export function StageDistributionChart({ data }: StageDistributionChartProps) {
   const mounted = useMounted();
+  const reduceMotion = useReducedMotion();
 
   if (!mounted) {
     return <div className="h-64 w-full bg-fill animate-pulse rounded-lg" />;
@@ -68,7 +69,7 @@ export function StageDistributionChart({ data }: StageDistributionChartProps) {
               return null;
             }}
           />
-          <Bar dataKey="count" fill="rgb(var(--action))" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="count" fill="rgb(var(--action))" radius={[6, 6, 0, 0]} isAnimationActive={!reduceMotion} />
         </BarChart>
       </ResponsiveContainer>
     </div>

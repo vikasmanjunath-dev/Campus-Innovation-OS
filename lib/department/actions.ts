@@ -31,14 +31,12 @@ export interface DepartmentMetrics {
     stage: LifecycleStage;
     name: string;
     count: number;
-    color: string;
     conversionPct: string;
   }[];
   achievementCategories: {
     category: string;
     label: string;
     count: number;
-    color: string;
   }[];
   mentorWorkloads: {
     mentorName: string;
@@ -69,17 +67,17 @@ const mockAnalyticsData: DepartmentMetrics = {
   stageAdvancements: 14,
   medianTurnaroundDays: 2.8,
   stageDistribution: [
-    { stage: "idea", name: "1. Idea", count: 8, color: "#64748b", conversionPct: "100%" },
-    { stage: "prototype", name: "2. Prototype", count: 7, color: "#4338ca", conversionPct: "87.5%" },
-    { stage: "validation", name: "3. Validation", count: 5, color: "#d97706", conversionPct: "62.5%" },
-    { stage: "pilot", name: "4. Pilot", count: 3, color: "#059669", conversionPct: "37.5%" },
-    { stage: "launched", name: "5. Launched", count: 1, color: "#ea580c", conversionPct: "12.5%" },
+    { stage: "idea", name: "1. Idea", count: 8, conversionPct: "100%" },
+    { stage: "prototype", name: "2. Prototype", count: 7, conversionPct: "87.5%" },
+    { stage: "validation", name: "3. Validation", count: 5, conversionPct: "62.5%" },
+    { stage: "pilot", name: "4. Pilot", count: 3, conversionPct: "37.5%" },
+    { stage: "launched", name: "5. Launched", count: 1, conversionPct: "12.5%" },
   ],
   achievementCategories: [
-    { category: "hackathon", label: "Hackathons & Competitions", count: 8, color: "#4338ca" },
-    { category: "research_paper", label: "Peer-Reviewed Papers", count: 5, color: "#059669" },
-    { category: "patent", label: "Patent Applications", count: 2, color: "#d97706" },
-    { category: "certification", label: "Professional Certifications", count: 3, color: "#7c3aed" },
+    { category: "hackathon", label: "Hackathons & Competitions", count: 8 },
+    { category: "research_paper", label: "Peer-Reviewed Papers", count: 5 },
+    { category: "patent", label: "Patent Applications", count: 2 },
+    { category: "certification", label: "Professional Certifications", count: 3 },
   ],
   mentorWorkloads: [
     {
