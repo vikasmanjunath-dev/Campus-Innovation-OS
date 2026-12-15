@@ -138,8 +138,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-123 | M3 | copy link offered for an invalid handle; old Copied note stays after edits | bug | P3 | 1 | ✅ | — | hidden when invalid; note resets; typecheck, export flows | audit |
 | T-124 | M3 | accreditation claims on department screens contradict goals.md Won't | docs | P2 | 1 | 🟥 | owner: keep or remove the claim | claims removed | audit |
 | T-125 | M3 | exports never tested on Firefox and WebKit | test | P2 | 1 | ✅ | — | exports spec passes on both; WebKit 47 passed, Firefox 48 passed | audit |
-| T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | ⬜ | — | numbers recorded | audit |
-| T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | ⬜ | — | all steps pass | audit |
+| T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | 🟥 | Mac awake (lid open) or CI on push | numbers recorded | audit |
+| T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | 🟥 | Mac awake (lid open) or CI on push | all steps pass | audit |
 | T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
