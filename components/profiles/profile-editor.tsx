@@ -157,7 +157,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           <div className="flex items-center gap-2">
             <span className="text-xs font-semibold text-ink-2">Completeness:</span>
             <div className="flex items-center gap-1.5">
-              <div className="w-24 bg-fill-3 h-2 rounded-full overflow-hidden">
+              <div className="meter w-24 bg-fill-3 h-2 rounded-full overflow-hidden">
                 <div
                   className="bg-action h-full rounded-full transition-all duration-300"
                   style={{ width: `${completeness.percentage}%` }}

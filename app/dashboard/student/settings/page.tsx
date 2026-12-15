@@ -77,10 +77,13 @@ export default function StudentSettingsPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <ButtonLink href={`/u/${profile.slug}`} target="_blank" variant="secondary" size="sm" className="gap-1.5">
-              <span>View Public Profile</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </ButtonLink>
+          {/* No handle until the profile has loaded. */}
+          {profile.slug && (
+            <ButtonLink href={`/u/${profile.slug}`} target="_blank" variant="secondary" size="sm" className="gap-1.5">
+                <span>View Public Profile</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </ButtonLink>
+          )}
         </div>
       </div>
 

@@ -79,7 +79,7 @@ export function Segmented<T extends string>({ value, onChange, options, label, c
               <motion.span
                 layoutId={`seg-${uid}`}
                 transition={spring.snappy}
-                className="absolute inset-0 -z-10 rounded-full bg-surface shadow-[0_1px_3px_rgba(0,0,0,.12),0_0_0_.5px_var(--hairline)]"
+                className="seg-thumb absolute inset-0 -z-10 rounded-full bg-surface shadow-[0_1px_3px_rgba(0,0,0,.12),0_0_0_.5px_var(--hairline)]"
               />
             )}
             {Icon && <Icon aria-hidden className="h-4 w-4" strokeWidth={1.75} />}

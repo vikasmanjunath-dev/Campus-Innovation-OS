@@ -82,6 +82,9 @@ for (const [theme, v] of [["light", light], ["dark", dark]]) {
       check(theme, `link on action-soft(10%) over ${s}`, "link", [`rgba(${v.action.split(" ").join(",")},0.1)`, s], 4.5, v);
     }
   }
+  // --control-line = 55% ink mixed into canvas (see globals.css)
+  const mix = over([...parse(v.ink).slice(0, 3), 0.55], parse(v.canvas)).slice(0, 3).map(Math.round);
+  for (const s of ["canvas", "surface"]) check(theme, `control edge on ${s}`, `rgb(${mix.join(",")})`, s, 3, v);
   check(theme, "on-action on action (primary button)", "on-action", "action", 4.5, v);
   check(theme, "on-action on action-hover", "on-action", "action-hover", 4.5, v);
   check(theme, "on-inverse on inverse (solid chip)", "on-inverse", "inverse", 4.5, v);

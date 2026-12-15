@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils";
 /* 16px text on purpose: anything smaller makes iOS Safari zoom the page on focus. */
 const control =
   "w-full rounded-lg bg-surface px-4 text-[16px] leading-6 text-ink placeholder:text-ink-2/80 " +
-  "shadow-[inset_0_0_0_1px_var(--hairline)] transition-[box-shadow] duration-150 " +
-  "hover:shadow-[inset_0_0_0_1px_var(--fill-3)] " +
+  "shadow-[inset_0_0_0_1px_var(--control-line)] transition-[box-shadow] duration-150 " +
+  "hover:shadow-[inset_0_0_0_1px_rgb(var(--ink-2))] " +
   "focus-visible:shadow-[inset_0_0_0_1.5px_rgb(var(--action))] " +
   "aria-[invalid=true]:shadow-[inset_0_0_0_1.5px_rgb(var(--danger-ink))] " +
   "disabled:cursor-not-allowed disabled:opacity-50 read-only:bg-fill";

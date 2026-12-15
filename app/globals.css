@@ -398,3 +398,27 @@
   #main { max-width: none !important; padding: 0 !important; }
   tr, article, section { break-inside: avoid; }
 }
+
+/* Derived from ink and canvas: a >=3:1 edge for controls (hairlines are decoration only).
+   Declared on .dark too so nested dark regions recompute it. */
+:root, .dark { --control-line: color-mix(in srgb, rgb(var(--ink)) 55%, rgb(var(--canvas))); }
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--glass-solid) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+
+/* Forced colours drop box-shadows, which draw most of our edges: give them real borders. */
+@media (forced-colors: active) {
+  input, textarea, select, .seg-thumb, [role="switch"] span { border: 1px solid CanvasText; }
+  button, [role="dialog"] { border: 1px solid transparent; }
+  .seg-thumb { border: 2px solid Highlight; }
+  [role="switch"][aria-checked="true"] > span { background: Highlight; }
+}
+
+/* Hand-rolled fields use the hairline utility; give them the control edge too. */
+:where(input, textarea, select).border-hairline { border-color: var(--control-line); }
+
+@media (forced-colors: active) {
+  .meter { border: 1px solid CanvasText; }
+  .meter > * { background: Highlight; forced-color-adjust: none; }
+}

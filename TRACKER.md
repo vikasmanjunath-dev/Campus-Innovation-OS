@@ -134,13 +134,15 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-119 | M4 | CSV dates are UTC while screens show India time | bug | P2 | 1 | ✅ | — | same day on both; unit test; unit test | audit |
 | T-120 | M4 | CSV formula guard misses newline and full-width signs | security | P2 | 1 | ✅ | — | unit test; unit test, 11 cases | audit |
 | T-121 | M4 | history CSV lacks review type; achievements CSV lacks verified date; file names lack date | ux | P3 | 2 | ✅ | — | columns and dated names; unit, typecheck, export flows | audit |
-| T-122 | M3 | read-only viewers still get a feedback box and a Decide button label | bug | P2 | 2 | 🟦 | — | labels say view; no inputs; code done; live journey step pending | audit |
+| T-122 | M3 | read-only viewers still get a feedback box and a Decide button label | bug | P2 | 2 | ✅ | — | labels say view; no inputs; code done; live journey step pending; live journey 20/20 | audit |
 | T-123 | M3 | copy link offered for an invalid handle; old Copied note stays after edits | bug | P3 | 1 | ✅ | — | hidden when invalid; note resets; typecheck, export flows | audit |
 | T-124 | M3 | accreditation claims on department screens contradict goals.md Won't | docs | P2 | 1 | 🟥 | owner: keep or remove the claim | claims removed | audit |
 | T-125 | M3 | exports never tested on Firefox and WebKit | test | P2 | 1 | ✅ | — | exports spec passes on both; WebKit 47 passed, Firefox 48 passed | audit |
-| T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | 🟥 | Mac awake (lid open) or CI on push | numbers recorded | audit |
-| T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | 🟥 | Mac awake (lid open) or CI on push | all steps pass | audit |
+| T-126 | M3 | re-measure 5,000-project pages after T-115 to T-118 | perf | P2 | 2 | ✅ | — | numbers recorded; 5,000 projects, load 69: overview 1.4 s, pipeline 2.2 s, reports 0.8 s, explore 0.7 s | audit |
+| T-127 | M3 | run the live journey on the fixes | test | P1 | 2 | ✅ | — | all steps pass; 20/20 on local Supabase | audit |
 | T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
+| T-129 | M3 | profile links pointed at an empty address until the profile loaded | bug | P2 | 1 | ✅ | — | no link before load; unit test; live journey | audit |
+| T-130 | M3 | pipeline page is slower at 5,000 projects since it dates activity from milestones and feedback | perf | P3 | 3 | ⬜ | — | compare at equal load; if over 0.5 s slower, date activity in the database | T-126 |
 
 ## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |

@@ -24,7 +24,7 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
         aria-hidden
         className={cn(
           "relative block h-[31px] w-[51px] rounded-full transition-colors duration-200",
-          checked ? "bg-success" : "bg-fill-3"
+          checked ? "bg-success" : "bg-fill-3 shadow-[inset_0_0_0_1px_var(--control-line)]"
         )}
       >
         <span

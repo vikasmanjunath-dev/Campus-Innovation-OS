@@ -153,11 +153,14 @@ export default function StudentDashboardPage() {
               <Edit3 aria-hidden className="h-4 w-4" strokeWidth={1.75} />
               {activeTab === "overview" ? "Edit profile" : "Back to overview"}
             </Button>
-            <ButtonLink href={`/u/${profile.slug}`} target="_blank" className="gap-2">
-              Public page
-              <ExternalLink aria-hidden className="h-4 w-4" strokeWidth={1.75} />
-              <span className="sr-only">(opens in a new tab)</span>
-            </ButtonLink>
+            {/* No handle until the profile has loaded. */}
+            {profile.slug && (
+              <ButtonLink href={`/u/${profile.slug}`} target="_blank" className="gap-2">
+                Public page
+                <ExternalLink aria-hidden className="h-4 w-4" strokeWidth={1.75} />
+                <span className="sr-only">(opens in a new tab)</span>
+              </ButtonLink>
+            )}
           </div>
         </div>
       </section>
