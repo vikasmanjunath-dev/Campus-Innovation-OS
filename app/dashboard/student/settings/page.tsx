@@ -40,15 +40,19 @@ export default function StudentSettingsPage() {
     websiteUrl: "https://aarav.dev",
   } : EMPTY_PROFILE);
 
-  // The editor mounts only once saved values are in, so early typing cannot be overwritten or merged.
-  const [ready, setReady] = React.useState(false);
-  React.useEffect(() => {
-    getDemoStateAction()
-      .then((s) => {
+  // The editor mounts only once saved values are in: early typing cannot be merged or lost, and a
+  // failed load shows a retry instead of a blank form that could overwrite the saved profile.
+  const [status, setStatus] = React.useState<"loading" | "ready" | "failed">("loading");
+  const load = React.useCallback(() => {
+    getDemoStateAction().then(
+      (s) => {
         if (s.profile) setProfile(s.profile);
-      })
-      .finally(() => setReady(true));
+        setStatus("ready");
+      },
+      () => setStatus("failed"),
+    );
   }, []);
+  React.useEffect(() => load(), [load]);
 
   return (
     <div className="space-y-8">
@@ -88,7 +92,16 @@ export default function StudentSettingsPage() {
       </div>
 
       {/* Profile Editor Component */}
-      {ready ? <ProfileEditor initialProfile={profile} /> : <SkeletonCard lines={6} />}
+      {status === "ready" ? (
+        <ProfileEditor initialProfile={profile} />
+      ) : status === "failed" ? (
+        <div role="alert" className="rounded-xl border border-hairline p-5 space-y-3">
+          <p className="text-sm text-ink">Your profile could not be loaded, so nothing can be edited yet.</p>
+          <Button variant="secondary" size="sm" onClick={() => { setStatus("loading"); load(); }}>Try again</Button>
+        </div>
+      ) : (
+        <div aria-busy="true" aria-label="Loading your profile"><SkeletonCard lines={6} /></div>
+      )}
 
       <p><Link href="/privacy" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Privacy notice (draft)</Link></p>
       <ExportData />
