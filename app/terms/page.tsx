@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DraftDocument } from "@/components/draft-document";
 
-export const metadata: Metadata = { title: "Terms of use (draft)" };
+export const metadata: Metadata = { title: "Terms of use (draft)", robots: { index: false, follow: true } };
 
 // Draft wording: state only what the product does; mark rules that are proposals.
 const SECTIONS: [string, string][] = [

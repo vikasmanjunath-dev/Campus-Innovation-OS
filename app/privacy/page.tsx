@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DraftDocument } from "@/components/draft-document";
 
-export const metadata: Metadata = { title: "Privacy notice (draft)" };
+export const metadata: Metadata = { title: "Privacy notice (draft)", robots: { index: false, follow: true } };
 
 const SECTIONS: [string, string][] = [
   ["What is held", "Your name, email, profile details, projects, achievements, evidence files, mentor reviews, a record of important actions, and the email you give the waitlist. Server logs may also contain personal data."],
