@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { DraftDocument } from "@/components/draft-document";
 
 export const metadata: Metadata = { title: "Privacy notice (draft)" };
 
@@ -15,19 +15,5 @@ const SECTIONS: [string, string][] = [
 ];
 
 export default function PrivacyPage() {
-  return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 py-10 text-ink">
-      <h1 className="font-display text-2xl">Privacy notice</h1>
-      <p role="note" className="rounded-xl border border-warning-line bg-warning-soft p-4 text-sm">
-        Draft. Your institution and its legal advisers have not approved this notice yet.
-      </p>
-      {SECTIONS.map(([title, body]) => (
-        <section key={title} className="space-y-1">
-          <h2 className="font-semibold">{title}</h2>
-          <p className="text-sm text-ink-2">{body}</p>
-        </section>
-      ))}
-      <p><Link href="/signup" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Back to sign up</Link></p>
-    </main>
-  );
+  return <DraftDocument title="Privacy notice" warning="Draft. Your institution and its legal advisers have not approved this notice yet." sections={SECTIONS} />;
 }

@@ -90,7 +90,7 @@ export default function StudentSettingsPage() {
       {/* Profile Editor Component */}
       {ready ? <ProfileEditor initialProfile={profile} /> : <SkeletonCard lines={6} />}
 
-      <p><Link href="/privacy" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Privacy notice (draft)</Link></p>
+      <p><Link href="/privacy" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Privacy notice (draft)</Link>{" · "}<Link href="/terms" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Terms of use (draft)</Link></p>
       <ExportData />
 
       <DeletionRequest />
