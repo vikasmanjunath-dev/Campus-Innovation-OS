@@ -142,3 +142,5 @@ Append-only: date, change, test result, commit.
 - 2026-12-15: live journey 20/20 (action p50 28 ms, p95 111 ms) with the Mac awake; it exposed an empty profile link (BG, T-129), fixed with a test. 285 unit pass. Demo-mode browser flows not re-run after this two-line link change.
 - 2026-12-15: T-131 audit done; BG29 fixed; 286 unit, tsc pass; T-132 blocked on owner; T-130 not done (local database not running).
 - 2026-12-15: T-130: the pipeline now reads activity with one joined query per table instead of 100-id batches; 2.2 s to 1.6 s at 5,000 projects, live journey 20/20 (on committed code).
+- 2026-12-15: T-132 done: draft /terms page (owner asked), shared DraftDocument with privacy.
+- 2026-12-15: T-132 audit of /terms: draft pages now noindex and out of the sitemap, dated, link home (was sign-up) for signed-in readers; 289 unit, 49 flow, 121 browser pass. Static page; axe both themes, reflow, focus already covered by existing route lists.

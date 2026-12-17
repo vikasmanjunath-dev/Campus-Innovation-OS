@@ -207,4 +207,4 @@ Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010. 
 | T11 | Upgrade Vitest (dev-only advisories) | P2 | VERIFIED | `npm audit` 0; all suites exit 0 | 2026-11-28 |
 
 - T-131 (P2, ✅ 2026-12-15): anti-template audit (tell scan of source). Fixed BG29, generic "Submit" button. Kept: gradients, glass, radii, Lucide icons (the chosen theme).
-- T-132 (P2, 🟥 owner): there is no Terms of Service page. Question: will you or the institution supply terms, or should a clearly marked draft be written like the privacy notice?
+- T-132 (P2, ✅ 2026-12-15): draft Terms page at /terms, linked from sign-up and settings. Not legally approved; operator name, contact, governing law and liability still needed from the institution.
