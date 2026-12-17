@@ -21,6 +21,8 @@ export interface StageJourney {
   position: { current: number; total: number };
   /** The stage before the current one, or null at the first stage. */
   previous: LifecycleStage | null;
+  /** How many stages are still ahead of the project. */
+  remaining: number;
   /** The stage a project moves to next, or null once it has launched. */
   next: LifecycleStage | null;
   /** Evidence the next stage asks for, so students know what to prepare. */
@@ -44,6 +46,7 @@ export function getStageJourney(current: LifecycleStage): StageJourney {
     steps,
     position: { current: index + 1, total: STAGES_ORDER.length },
     percent: Math.round((index / (STAGES_ORDER.length - 1)) * 100),
+    remaining: STAGES_ORDER.length - 1 - index,
     previous,
     next,
     nextEvidence: next ? STAGE_META[next].evidenceRequirement : null,

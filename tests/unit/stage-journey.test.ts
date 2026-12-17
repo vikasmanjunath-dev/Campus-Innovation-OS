@@ -30,6 +30,12 @@ describe("getStageJourney", () => {
     expect(getStageJourney("validation").previous).toBe("prototype");
   });
 
+  it("counts the stages still ahead", () => {
+    expect(getStageJourney("idea").remaining).toBe(4);
+    expect(getStageJourney("pilot").remaining).toBe(1);
+    expect(getStageJourney("launched").remaining).toBe(0);
+  });
+
   it("is complete once launched, with nothing next", () => {
     const j = getStageJourney("launched");
     expect(j.percent).toBe(100);
