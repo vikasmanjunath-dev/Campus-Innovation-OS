@@ -1,0 +1,25 @@
+# Stage journey
+
+Shows a student where a project sits in the five-stage lifecycle (idea, prototype, validation, pilot, launched) and what the next stage will ask for.
+
+## Pieces
+- `lib/stage-journey.ts`: pure function `getStageJourney(stage)` and the guard `isLifecycleStage(value)`. No I/O, safe in server and client code.
+- `components/ui/stage-journey.tsx`: read-only list with a progress bar. Used on `app/dashboard/student/projects/[id]/page.tsx` under the stage stepper.
+
+## Result shape
+| Field | Meaning |
+|---|---|
+| `steps` | Each stage with state `done`, `current` or `upcoming` |
+| `percent` | Whole number, completed stages before the current one over the gaps between stages (0 at idea, 100 at launched) |
+| `position` | One-based `{ current, total }` |
+| `previous`, `next` | Neighbouring stages, null at the ends |
+| `remaining` | Stages still ahead |
+| `nextEvidence` | Evidence text of the next stage, null once launched |
+
+## Behaviour to keep
+- An unknown stage throws; it is never rendered as a guess. Narrow untrusted input with `isLifecycleStage` first.
+- Percent counts finished stages only, so a project at pilot reads 75%, not 100%.
+- The bar is `role="progressbar"` with min, max and now; the current step has `aria-current="step"`. Motion is off under `prefers-reduced-motion`.
+
+## Tests
+`tests/unit/stage-journey.test.ts`, `tests/unit/stage-journey-component.test.tsx`, and the flow `a project page shows its lifecycle progress` in `tests/flows/projects.spec.ts`.
