@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Student project page shows lifecycle progress: step number, completion percentage, a labelled progress bar and the evidence the next stage asks for.
+- Department pipeline: stage distribution bar, counts on the stage filter (now labelled and keyboard-pressable) and a progress meter per row.
 - Mentor projects page: stage filter with counts and a progress meter on each card.
 - `lib/stage-journey.ts` derives that view from a stage (`getStageJourney`) and exports an `isLifecycleStage` guard.
 
