@@ -1,0 +1,42 @@
+import { describe, it, expect } from "vitest";
+import { getStageJourney } from "@/lib/stage-journey";
+import { STAGES_ORDER } from "@/lib/stages";
+import type { LifecycleStage } from "@/types";
+
+describe("getStageJourney", () => {
+  it("starts at zero with every later stage upcoming", () => {
+    const j = getStageJourney("idea");
+    expect(j.percent).toBe(0);
+    expect(j.steps.map((s) => s.state)).toEqual(["current", "upcoming", "upcoming", "upcoming", "upcoming"]);
+    expect(j.next).toBe("prototype");
+  });
+
+  it("marks earlier stages done and reports the next evidence", () => {
+    const j = getStageJourney("validation");
+    expect(j.percent).toBe(50);
+    expect(j.steps.map((s) => s.state)).toEqual(["done", "done", "current", "upcoming", "upcoming"]);
+    expect(j.next).toBe("pilot");
+    expect(j.nextEvidence).toMatch(/pilot/i);
+  });
+
+  it("is complete once launched, with nothing next", () => {
+    const j = getStageJourney("launched");
+    expect(j.percent).toBe(100);
+    expect(j.next).toBeNull();
+    expect(j.nextEvidence).toBeNull();
+  });
+
+  it("has exactly one current step for every stage and rises monotonically", () => {
+    let last = -1;
+    for (const stage of STAGES_ORDER) {
+      const j = getStageJourney(stage);
+      expect(j.steps.filter((s) => s.state === "current")).toHaveLength(1);
+      expect(j.percent).toBeGreaterThan(last);
+      last = j.percent;
+    }
+  });
+
+  it("rejects an unknown stage instead of guessing", () => {
+    expect(() => getStageJourney("archived" as LifecycleStage)).toThrow(/Unknown lifecycle stage/);
+  });
+});
