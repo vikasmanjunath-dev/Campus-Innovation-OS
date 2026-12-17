@@ -12,3 +12,21 @@ export function countByStage(projects: ReadonlyArray<{ current_stage: LifecycleS
 export function filterByStage<T extends { current_stage: LifecycleStage }>(projects: readonly T[], stage: LifecycleStage | "all"): T[] {
   return stage === "all" ? [...projects] : projects.filter((p) => p.current_stage === stage);
 }
+
+export interface StageShare {
+  stage: LifecycleStage;
+  count: number;
+  /** Whole-number share of all projects, 0 when there are none. */
+  percent: number;
+}
+
+/** Per-stage count and share in lifecycle order, for a distribution bar. */
+export function stageDistribution(projects: ReadonlyArray<{ current_stage: LifecycleStage }>): StageShare[] {
+  const counts = countByStage(projects);
+  const total = STAGES_ORDER.reduce((sum, s) => sum + counts[s], 0);
+  return STAGES_ORDER.map((stage) => ({
+    stage,
+    count: counts[stage],
+    percent: total === 0 ? 0 : Math.round((counts[stage] / total) * 100),
+  }));
+}
