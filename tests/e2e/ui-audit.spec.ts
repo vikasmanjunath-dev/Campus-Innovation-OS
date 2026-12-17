@@ -10,7 +10,7 @@ const PAGES = [
   "/dashboard/mentor",
   "/dashboard/department",
   "/forgot-password",
-  "/privacy",
+  "/privacy", "/terms",
   "/reset-password",
   "/u/aarav-sharma",
   ...["student/projects/mock-project-aeromesh", "student/achievements", "student/collaborate", "student/explore", "student/settings",
