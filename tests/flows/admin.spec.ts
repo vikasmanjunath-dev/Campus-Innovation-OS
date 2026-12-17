@@ -79,3 +79,18 @@ test("department sets the evidence requirement students see", async ({ page }) =
   await page.getByRole("button", { name: "Request Stage Transition" }).click();
   await expect(d.getByText(text)).toBeVisible();
 });
+
+test("pipeline shows stage distribution and filters by stage", async ({ page }) => {
+  await page.goto("/dashboard/department/pipeline");
+  await expect(page.getByRole("region", { name: "Stage distribution" })).toBeVisible();
+  const group = page.getByRole("group", { name: "Filter by stage" });
+  const all = group.getByRole("button", { name: /^All \(\d+\)$/ });
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  const rowsBefore = await page.locator("tbody tr").count();
+  const chip = group.getByRole("button", { name: /\((?!0\))\d+\)$/ }).nth(1);
+  const n = Number((await chip.innerText()).match(/\((\d+)\)/)![1]);
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("tbody tr")).toHaveCount(n);
+  expect(n).toBeLessThanOrEqual(rowsBefore);
+});
