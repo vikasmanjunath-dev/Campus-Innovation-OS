@@ -170,6 +170,10 @@ export default function SignUpPage() {
               Before you join, read the{" "}
               <Link href="/privacy" target="_blank" className="inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4">
                 privacy notice (draft)
+              </Link>{" "}
+              and{" "}
+              <Link href="/terms" target="_blank" className="inline-flex min-h-11 items-center font-medium text-link underline underline-offset-4">
+                terms of use (draft)
               </Link>
             </p>
           </form>
