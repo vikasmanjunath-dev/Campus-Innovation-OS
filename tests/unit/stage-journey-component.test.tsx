@@ -18,6 +18,12 @@ describe("StageJourney component", () => {
     expect(bar).toHaveAttribute("aria-valuemax", "100");
   });
 
+  it("tags each stage with its state for styling and tests", () => {
+    render(<StageJourney stage="validation" />);
+    const states = screen.getAllByRole("listitem").map((li) => li.getAttribute("data-state"));
+    expect(states).toEqual(["done", "done", "current", "upcoming", "upcoming"]);
+  });
+
   it("says all stages are complete when launched", () => {
     render(<StageJourney stage="launched" />);
     expect(screen.getByText("All stages complete.")).toBeInTheDocument();

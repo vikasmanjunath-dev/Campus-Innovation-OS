@@ -21,7 +21,12 @@ export function StageJourney({ stage }: { stage: LifecycleStage }) {
       </p>
       <ol className="mt-2 flex flex-wrap gap-2 text-sm">
         {steps.map((s) => (
-          <li key={s.stage} aria-current={s.state === "current" ? "step" : undefined}>
+          <li
+            key={s.stage}
+            data-state={s.state}
+            aria-current={s.state === "current" ? "step" : undefined}
+            className={s.state === "upcoming" ? "text-muted-foreground" : s.state === "current" ? "text-foreground" : "text-foreground/80"}
+          >
             <span className="font-medium">{s.label}</span>
             <span className="sr-only">{s.state === "done" ? " (done)" : s.state === "current" ? " (current)" : " (upcoming)"}</span>
           </li>
