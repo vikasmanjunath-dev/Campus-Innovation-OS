@@ -208,3 +208,4 @@ Scores in blueprint §Risks. Scored ≥15 and open: R-001, R-002, R-009, R-010. 
 
 - T-131 (P2, ✅ 2026-12-15): anti-template audit (tell scan of source). Fixed BG29, generic "Submit" button. Kept: gradients, glass, radii, Lucide icons (the chosen theme).
 - T-132 (P2, ✅ 2026-12-15): draft Terms page at /terms, linked from sign-up and settings. Not legally approved; operator name, contact, governing law and liability still needed from the institution.
+- T-133 (P3, ✅ 2026-12-18): lifecycle progress on the student project page (`lib/stage-journey.ts`, `components/ui/stage-journey.tsx`; docs/STAGE_JOURNEY.md). 13 unit tests and one flow test.
