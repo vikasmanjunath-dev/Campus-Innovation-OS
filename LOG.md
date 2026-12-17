@@ -144,3 +144,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-15: T-130: the pipeline now reads activity with one joined query per table instead of 100-id batches; 2.2 s to 1.6 s at 5,000 projects, live journey 20/20 (on committed code).
 - 2026-12-15: T-132 done: draft /terms page (owner asked), shared DraftDocument with privacy.
 - 2026-12-15: T-132 audit of /terms: draft pages now noindex and out of the sitemap, dated, link home (was sign-up) for signed-in readers; 289 unit, 49 flow, 121 browser pass. Static page; axe both themes, reflow, focus already covered by existing route lists.
+- 2026-12-18: T-133 done: stage journey on the student project page; helper adds guard, position, previous and remaining; component adds progress bar semantics and state tags; 308 unit tests pass, typecheck and lint clean.
