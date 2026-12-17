@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getStageJourney } from "@/lib/stage-journey";
+import { getStageJourney, isLifecycleStage } from "@/lib/stage-journey";
 import { STAGES_ORDER } from "@/lib/stages";
 import type { LifecycleStage } from "@/types";
 
@@ -38,5 +38,17 @@ describe("getStageJourney", () => {
 
   it("rejects an unknown stage instead of guessing", () => {
     expect(() => getStageJourney("archived" as LifecycleStage)).toThrow(/Unknown lifecycle stage/);
+  });
+});
+
+describe("isLifecycleStage", () => {
+  it("accepts every known stage", () => {
+    for (const stage of STAGES_ORDER) expect(isLifecycleStage(stage)).toBe(true);
+  });
+
+  it("rejects unknown strings, other types and inherited property names", () => {
+    for (const bad of ["archived", "", "IDEA", "constructor", null, undefined, 3, {}]) {
+      expect(isLifecycleStage(bad)).toBe(false);
+    }
   });
 });

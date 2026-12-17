@@ -1,6 +1,10 @@
 import type { LifecycleStage } from "@/types";
 import { STAGES_ORDER, STAGE_META } from "@/lib/stages";
 
+export function isLifecycleStage(value: unknown): value is LifecycleStage {
+  return typeof value === "string" && (STAGES_ORDER as string[]).includes(value);
+}
+
 export type JourneyState = "done" | "current" | "upcoming";
 
 export interface JourneyStep {
@@ -22,7 +26,7 @@ export interface StageJourney {
 /** Describes where a project sits in the lifecycle and what the next step needs. */
 export function getStageJourney(current: LifecycleStage): StageJourney {
   const index = STAGES_ORDER.indexOf(current);
-  if (index < 0) throw new Error(`Unknown lifecycle stage: ${String(current)}`);
+  if (!isLifecycleStage(current) || index < 0) throw new Error(`Unknown lifecycle stage: ${String(current)}`);
 
   const steps = STAGES_ORDER.map((stage, i): JourneyStep => ({
     stage,
