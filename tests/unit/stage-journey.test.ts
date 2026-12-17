@@ -19,6 +19,12 @@ describe("getStageJourney", () => {
     expect(j.nextEvidence).toMatch(/pilot/i);
   });
 
+  it("reports a one-based position out of the total", () => {
+    expect(getStageJourney("idea").position).toEqual({ current: 1, total: 5 });
+    expect(getStageJourney("pilot").position).toEqual({ current: 4, total: 5 });
+    expect(getStageJourney("launched").position).toEqual({ current: 5, total: 5 });
+  });
+
   it("is complete once launched, with nothing next", () => {
     const j = getStageJourney("launched");
     expect(j.percent).toBe(100);
