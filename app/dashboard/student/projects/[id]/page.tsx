@@ -25,6 +25,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
+import { StageJourney } from "@/components/ui/stage-journey";
 import {
   ArrowLeft,
   FolderGit2,
@@ -240,6 +241,9 @@ export default function ProjectWorkspacePage() {
             : null
         }
       />
+
+      {/* Completion share and the evidence the next stage will ask for */}
+      <StageJourney stage={project.current_stage} />
 
       {/* Active Pending Request Card */}
       {activeRequest && activeRequest.status === "submitted" && (
