@@ -23,3 +23,9 @@ Shows a student where a project sits in the five-stage lifecycle (idea, prototyp
 
 ## Tests
 `tests/unit/stage-journey.test.ts`, `tests/unit/stage-journey-component.test.tsx`, and the flow `a project page shows its lifecycle progress` in `tests/flows/projects.spec.ts`.
+
+## Mentor view
+`app/dashboard/mentor/projects/page.tsx` shows a `StageFilter` (All plus five stages, each with a count) and a `StageMeter` on every card.
+- `lib/stage-summary.ts`: `countByStage` always returns all five stages (zero included) and ignores unknown rows; `filterByStage` keeps order and copies for `all`.
+- Filtering runs before paging, and composes with the search box.
+- Tests: `stage-summary.test.ts`, `stage-meter.test.tsx`, `stage-filter.test.tsx`, flow `mentor filters assigned projects by stage` in `tests/flows/explore.spec.ts`.
