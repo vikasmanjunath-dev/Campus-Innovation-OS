@@ -5,6 +5,12 @@ All notable changes to Campus Innovation OS are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Student project page shows lifecycle progress: step number, completion percentage, a labelled progress bar and the evidence the next stage asks for.
+- `lib/stage-journey.ts` derives that view from a stage (`getStageJourney`) and exports an `isLifecycleStage` guard.
+
 ## [1.0.0-rc] - 2026-11-27
 
 ### Added
