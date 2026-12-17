@@ -5,7 +5,7 @@ import { StageJourney } from "@/components/ui/stage-journey";
 describe("StageJourney component", () => {
   it("marks the current stage and shows the next evidence", () => {
     render(<StageJourney stage="prototype" />);
-    expect(screen.getByText("25% of the lifecycle complete")).toBeInTheDocument();
+    expect(screen.getByText("Step 2 of 5 · 25% of the lifecycle complete")).toBeInTheDocument();
     expect(screen.getByText("Prototype").closest("li")).toHaveAttribute("aria-current", "step");
     expect(screen.getByText(/^Next:/)).toBeInTheDocument();
   });
