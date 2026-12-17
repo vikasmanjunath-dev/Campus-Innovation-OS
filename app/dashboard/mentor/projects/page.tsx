@@ -10,6 +10,9 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
+import { StageMeter } from "@/components/ui/stage-meter";
+import { StageFilter, type StageFilterValue } from "@/components/ui/stage-filter";
+import { countByStage, filterByStage } from "@/lib/stage-summary";
 import {
   FolderGit2,
   ArrowLeft,
@@ -29,6 +32,7 @@ export default function MentorProjectsPage() {
   const [milestonesFor, setMilestones] = React.useState<string[]>([]);
   const setMilestonesFor = (id: string) => setMilestones((all) => (all.includes(id) ? all : [...all, id]));
   const [searchQuery, setSearchQuery] = React.useState("");
+  const [stageFilter, setStageFilter] = React.useState<StageFilterValue>("all");
 
   useLoad(React.useCallback(async () => {
     setLoading(true);
@@ -36,13 +40,15 @@ export default function MentorProjectsPage() {
     setLoading(false);
   }, []));
 
-  const filtered = projects.filter(
+  const filtered = filterByStage(projects, stageFilter).filter(
     (p) =>
       !searchQuery ||
       p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.problem_statement.toLowerCase().includes(searchQuery.toLowerCase()) ||
       p.technology_stack.some((t) => t.toLowerCase().includes(searchQuery.toLowerCase()))
   );
+
+  const stageCounts = countByStage(projects);
 
   // Render a page at a time; filters still search everything.
   const { visible, more } = useShowMore(filtered);
@@ -80,6 +86,10 @@ export default function MentorProjectsPage() {
         </div>
       </div>
 
+      {!loading && projects.length > 0 && (
+        <StageFilter value={stageFilter} counts={stageCounts} onChange={setStageFilter} />
+      )}
+
       {loading ? (
         <div className="py-16 text-center text-xs text-ink-2">
           Loading assigned projects...
@@ -108,6 +118,7 @@ export default function MentorProjectsPage() {
                 <CardTitle className="mt-2 text-base font-bold text-ink">
                   {proj.title}
                 </CardTitle>
+                <StageMeter stage={proj.current_stage} className="mt-2" />
                 <CardDescription className="text-xs text-ink-2 line-clamp-2 mt-1">
                   {proj.problem_statement}
                 </CardDescription>
