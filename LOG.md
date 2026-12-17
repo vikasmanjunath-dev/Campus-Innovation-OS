@@ -145,3 +145,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-15: T-132 done: draft /terms page (owner asked), shared DraftDocument with privacy.
 - 2026-12-15: T-132 audit of /terms: draft pages now noindex and out of the sitemap, dated, link home (was sign-up) for signed-in readers; 289 unit, 49 flow, 121 browser pass. Static page; axe both themes, reflow, focus already covered by existing route lists.
 - 2026-12-18: T-133 done: stage journey on the student project page; helper adds guard, position, previous and remaining; component adds progress bar semantics and state tags; 308 unit tests pass, typecheck and lint clean.
+- 2026-12-18: T-134 done: mentor stage filter and card meter; 320 unit tests, typecheck and lint clean, 9 flow tests pass on a production build.
