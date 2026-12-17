@@ -25,6 +25,11 @@ describe("getStageJourney", () => {
     expect(getStageJourney("launched").position).toEqual({ current: 5, total: 5 });
   });
 
+  it("names the previous stage, and none at the start", () => {
+    expect(getStageJourney("idea").previous).toBeNull();
+    expect(getStageJourney("validation").previous).toBe("prototype");
+  });
+
   it("is complete once launched, with nothing next", () => {
     const j = getStageJourney("launched");
     expect(j.percent).toBe(100);
