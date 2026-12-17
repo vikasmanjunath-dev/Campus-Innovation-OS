@@ -10,6 +10,14 @@ describe("StageJourney component", () => {
     expect(screen.getByText(/^Next:/)).toBeInTheDocument();
   });
 
+  it("exposes completion as a progress bar with its value", () => {
+    render(<StageJourney stage="pilot" />);
+    const bar = screen.getByRole("progressbar", { name: "Lifecycle completion" });
+    expect(bar).toHaveAttribute("aria-valuenow", "75");
+    expect(bar).toHaveAttribute("aria-valuemin", "0");
+    expect(bar).toHaveAttribute("aria-valuemax", "100");
+  });
+
   it("says all stages are complete when launched", () => {
     render(<StageJourney stage="launched" />);
     expect(screen.getByText("All stages complete.")).toBeInTheDocument();

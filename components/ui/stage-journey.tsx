@@ -6,6 +6,16 @@ export function StageJourney({ stage }: { stage: LifecycleStage }) {
   const { steps, percent, position, next, nextEvidence } = getStageJourney(stage);
   return (
     <section aria-label="Stage progress">
+      <div
+        role="progressbar"
+        aria-label="Lifecycle completion"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        className="h-2 w-full overflow-hidden rounded-full bg-muted"
+      >
+        <div className="h-full bg-primary transition-[width] motion-reduce:transition-none" style={{ width: `${percent}%` }} />
+      </div>
       <p className="text-sm font-medium">
         Step {position.current} of {position.total} · {percent}% of the lifecycle complete
       </p>
