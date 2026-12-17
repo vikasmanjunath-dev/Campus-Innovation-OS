@@ -11,6 +11,10 @@ import { ExportCsv } from "@/components/ui/export-csv";
 import { useShowMore } from "@/components/ui/show-more";
 import Link from "next/link";
 import { StageBadge } from "@/components/ui/stage-badge";
+import { StageMeter } from "@/components/ui/stage-meter";
+import { StageFilter, type StageFilterValue } from "@/components/ui/stage-filter";
+import { StageDistribution } from "@/components/ui/stage-distribution";
+import { countByStage } from "@/lib/stage-summary";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
@@ -26,7 +30,7 @@ import { SAMPLE_PROJECTS } from "@/lib/department/sample";
 
 
 export default function DepartmentPipelinePage() {
-  const [filterStage, setFilterStage] = React.useState<string>("all");
+  const [filterStage, setFilterStage] = React.useState<StageFilterValue>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [staleOnly, setStaleOnly] = React.useState(false);
 
@@ -88,22 +92,12 @@ export default function DepartmentPipelinePage() {
         </div>
       </div>
 
+      <StageDistribution projects={projects} />
+
       {/* Filter and Search */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          {["all", "idea", "prototype", "validation", "pilot", "launched"].map((stage) => (
-            <button
-              key={stage}
-              onClick={() => setFilterStage(stage)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
-                filterStage === stage
-                  ? "bg-action text-on-action shadow-xs"
-                  : "bg-surface border border-hairline text-ink-2 hover:bg-fill-2"
-              }`}
-            >
-              {stage}
-            </button>
-          ))}
+          <StageFilter value={filterStage} counts={countByStage(projects)} onChange={setFilterStage} />
           <button
             type="button"
             aria-pressed={staleOnly}
@@ -157,6 +151,7 @@ export default function DepartmentPipelinePage() {
                 </td>
                 <td className="py-3 px-4">
                   <StageBadge stage={p.current_stage} />
+                  <StageMeter stage={p.current_stage} className="mt-1.5 w-24" />
                 </td>
                 <td className="py-3 px-4">{p.student_lead}</td>
                 <td className="py-3 px-4 text-ink-2 font-medium">
