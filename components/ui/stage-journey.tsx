@@ -2,10 +2,10 @@ import { getStageJourney } from "@/lib/stage-journey";
 import type { LifecycleStage } from "@/types";
 
 /** Read-only progress list: finished stages, the current one, and what the next needs. */
-export function StageJourney({ stage }: { stage: LifecycleStage }) {
+export function StageJourney({ stage, className }: { stage: LifecycleStage; className?: string }) {
   const { steps, percent, position, next, nextEvidence } = getStageJourney(stage);
   return (
-    <section aria-label="Stage progress">
+    <section aria-label="Stage progress" className={className}>
       <div
         role="progressbar"
         aria-label="Lifecycle completion"

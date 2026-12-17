@@ -24,6 +24,11 @@ describe("StageJourney component", () => {
     expect(states).toEqual(["done", "done", "current", "upcoming", "upcoming"]);
   });
 
+  it("passes a className through to the region", () => {
+    render(<StageJourney stage="idea" className="mt-4" />);
+    expect(screen.getByRole("region", { name: "Stage progress" })).toHaveClass("mt-4");
+  });
+
   it("says all stages are complete when launched", () => {
     render(<StageJourney stage="launched" />);
     expect(screen.getByText("All stages complete.")).toBeInTheDocument();
