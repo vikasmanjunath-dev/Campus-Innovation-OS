@@ -53,6 +53,13 @@ describe("getStageJourney", () => {
     }
   });
 
+  it("keeps remaining equal to total minus position for every stage", () => {
+    for (const stage of STAGES_ORDER) {
+      const { position, remaining } = getStageJourney(stage);
+      expect(remaining).toBe(position.total - position.current);
+    }
+  });
+
   it("rejects an unknown stage instead of guessing", () => {
     expect(() => getStageJourney("archived" as LifecycleStage)).toThrow(/Unknown lifecycle stage/);
   });
