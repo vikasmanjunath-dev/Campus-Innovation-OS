@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countByStage, filterByStage } from "@/lib/stage-summary";
+import { countByStage, filterByStage, stageDistribution } from "@/lib/stage-summary";
 import type { LifecycleStage } from "@/types";
 
 const p = (id: string, current_stage: LifecycleStage) => ({ id, current_stage });
@@ -34,5 +34,18 @@ describe("filterByStage", () => {
 
   it("returns nothing for a stage with no projects", () => {
     expect(filterByStage(sample, "validation")).toEqual([]);
+  });
+});
+
+describe("stageDistribution", () => {
+  it("lists all five stages in lifecycle order with counts and shares", () => {
+    const d = stageDistribution(sample);
+    expect(d.map((x) => x.stage)).toEqual(["idea", "prototype", "validation", "pilot", "launched"]);
+    expect(d.map((x) => x.count)).toEqual([2, 0, 0, 1, 1]);
+    expect(d.map((x) => x.percent)).toEqual([50, 0, 0, 25, 25]);
+  });
+
+  it("reports zero shares, not NaN, when there are no projects", () => {
+    expect(stageDistribution([]).every((x) => x.count === 0 && x.percent === 0)).toBe(true);
   });
 });
