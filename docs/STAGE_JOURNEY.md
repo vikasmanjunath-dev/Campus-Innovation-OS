@@ -29,3 +29,10 @@ Shows a student where a project sits in the five-stage lifecycle (idea, prototyp
 - `lib/stage-summary.ts`: `countByStage` always returns all five stages (zero included) and ignores unknown rows; `filterByStage` keeps order and copies for `all`.
 - Filtering runs before paging, and composes with the search box.
 - Tests: `stage-summary.test.ts`, `stage-meter.test.tsx`, `stage-filter.test.tsx`, flow `mentor filters assigned projects by stage` in `tests/flows/explore.spec.ts`.
+
+## Department pipeline view
+`app/dashboard/department/pipeline/page.tsx` shows a `StageDistribution` (segmented bar plus a text list with counts and shares), the shared `StageFilter`, and a `StageMeter` under each row's stage badge.
+- `stageDistribution` returns all five stages in order; shares are 0, never NaN, for an empty pipeline.
+- Filter counts come from all projects, so search and the stalled toggle do not change them.
+- The bar is `aria-hidden`; the list carries the same information as text.
+- Tests: `stage-distribution.test.tsx`, `stage-summary.test.ts`, flow `pipeline shows stage distribution and filters by stage` in `tests/flows/admin.spec.ts`; a11y and target-size flows pass.
