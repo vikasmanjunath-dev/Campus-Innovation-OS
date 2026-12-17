@@ -103,7 +103,7 @@ export default function StudentSettingsPage() {
         <div aria-busy="true" aria-label="Loading your profile"><SkeletonCard lines={6} /></div>
       )}
 
-      <p><Link href="/privacy" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Privacy notice (draft)</Link></p>
+      <p><Link href="/privacy" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Privacy notice (draft)</Link>{" · "}<Link href="/terms" className="inline-flex min-h-11 items-center text-sm font-medium text-link underline underline-offset-4">Terms of use (draft)</Link></p>
       <ExportData />
 
       <DeletionRequest />
