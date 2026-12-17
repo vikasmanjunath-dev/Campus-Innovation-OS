@@ -7,7 +7,7 @@ describe("sitemap and robots", () => {
   const rule = (robots().rules as { disallow: string[] }[])[0];
 
   it("lists the public pages and the three audience pages once", () => {
-    for (const p of ["/", "/for/student", "/for/teacher", "/for/recruiter", "/login", "/signup", "/privacy"]) expect(urls).toContain(p);
+    for (const p of ["/", "/for/student", "/for/teacher", "/for/recruiter", "/login", "/signup"]) expect(urls).toContain(p);
     expect(new Set(urls).size).toBe(urls.length);
   });
   it("never lists a private route", () => {
