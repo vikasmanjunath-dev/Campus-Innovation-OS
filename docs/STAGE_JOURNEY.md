@@ -42,3 +42,10 @@ Shows a student where a project sits in the five-stage lifecycle (idea, prototyp
 - `stageSnapshot` reuses `isStalled`, so stalled counts match the pipeline page: archived projects never count, exactly 30 days is still active, and a project with no recorded activity is not stalled.
 - Data comes from `useStageProjects` (sample set in demo mode, one server load otherwise), shared with the pipeline page.
 - Tests: `stage-summary.test.ts`, `stage-snapshot.test.tsx`, flow `reports page shows the stage snapshot`; a11y, target-size, print and mobile flows pass.
+
+## Department members view
+`app/dashboard/department/members/page.tsx` shows `MentorLoadCard`: a mentor by stage grid (counts per stage, total, stalled) with a CSV export.
+- `mentorStageLoad` (`lib/mentor-load.ts`): busiest mentor first, then by name; archived projects are excluded from load; the "Not assigned" bucket stays visible; stalled uses the shared `isStalled` rule.
+- Data comes from `useStageProjects`, as on the pipeline and reports pages.
+- An empty department gets a sentence, not a header-only table.
+- Tests: `mentor-load.test.ts`, `mentor-load-table.test.tsx`, flow `members page shows mentor load by stage`; a11y, target-size, mobile and 320 px reflow flows pass.
