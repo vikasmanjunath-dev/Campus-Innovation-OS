@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countByStage, filterByStage, stageDistribution } from "@/lib/stage-summary";
+import { countByStage, filterByStage, stageDistribution, stageSnapshot } from "@/lib/stage-summary";
 import type { LifecycleStage } from "@/types";
 
 const p = (id: string, current_stage: LifecycleStage) => ({ id, current_stage });
@@ -47,5 +47,37 @@ describe("stageDistribution", () => {
 
   it("reports zero shares, not NaN, when there are no projects", () => {
     expect(stageDistribution([]).every((x) => x.count === 0 && x.percent === 0)).toBe(true);
+  });
+});
+
+describe("stageSnapshot", () => {
+  const now = Date.parse("2026-12-18T00:00:00Z");
+  const day = 86_400_000;
+  const row = (stage: LifecycleStage, status: string, ageDays: number) => ({
+    current_stage: stage,
+    status,
+    last_activity: new Date(now - ageDays * day).toISOString(),
+  });
+
+  it("counts stalled projects per stage and ignores archived ones", () => {
+    const snap = stageSnapshot(
+      [row("idea", "active", 45), row("idea", "active", 5), row("idea", "archived", 90), row("pilot", "active", 31)],
+      now,
+    );
+    expect(snap.map((r) => [r.stage, r.count, r.stalled])).toEqual([
+      ["idea", 3, 1],
+      ["prototype", 0, 0],
+      ["validation", 0, 0],
+      ["pilot", 1, 1],
+      ["launched", 0, 0],
+    ]);
+  });
+
+  it("treats a project at exactly the stale limit as active", () => {
+    expect(stageSnapshot([row("idea", "active", 30)], now)[0].stalled).toBe(0);
+  });
+
+  it("does not call a project with no recorded activity stalled", () => {
+    expect(stageSnapshot([{ current_stage: "idea", status: "active" }], now)[0].stalled).toBe(0);
   });
 });
