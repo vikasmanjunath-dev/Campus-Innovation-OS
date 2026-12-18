@@ -149,3 +149,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-18: hard date reached for the mentor test (goals: 2 mentors, 5 sample requests, <25 min, weekly intent) and a named sponsor (Q1). No result recorded; asked the owner. A miss needs a re-baseline decision (PLAN: slip >20%).
 - 2026-12-18: T-135 done: department pipeline distribution, counted filter and row meters; unit, typecheck, lint clean; 11 flow tests pass on a production build.
 - 2026-12-18: T-136 done: reports stage snapshot with stalled counts and CSV; pipeline now loads through the shared hook; 332 unit tests, typecheck and lint clean, 16 flow tests pass on a production build.
+- 2026-12-18: T-137 done: mentor load by stage on the members page; 342 unit tests, typecheck and lint clean, 13 flow tests pass on a production build.
