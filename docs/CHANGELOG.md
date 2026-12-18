@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Student project page shows lifecycle progress: step number, completion percentage, a labelled progress bar and the evidence the next stage asks for.
+- Department members: mentor load by stage (active projects per mentor at each stage, total, stalled) with CSV export.
 - Department reports: stage snapshot table (projects, share, stalled per stage) with CSV export, plus the distribution bar.
 - Department pipeline: stage distribution bar, counts on the stage filter (now labelled and keyboard-pressable) and a progress meter per row.
 - Mentor projects page: stage filter with counts and a progress meter on each card.
