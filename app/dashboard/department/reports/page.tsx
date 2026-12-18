@@ -7,6 +7,9 @@ import { exportDepartmentPulseCSVAction } from "@/lib/department/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { StageSnapshot } from "@/components/department/stage-snapshot";
+import { StageDistribution } from "@/components/ui/stage-distribution";
+import { useStageProjects } from "@/components/department/use-stage-projects";
 import {
   FileSpreadsheet,
   Download,
@@ -22,6 +25,7 @@ import { DepartmentFilterInput, DATE_RANGE_LABELS } from "@/lib/validation/depar
 export default function DepartmentReportsPage() {
   const [selectedRange, setSelectedRange] =
     React.useState<DepartmentFilterInput["dateRange"]>("academic_year");
+  const { projects, loading } = useStageProjects();
   const [exporting, setExporting] = React.useState(false);
   const [successBanner, setSuccessBanner] = React.useState<string | null>(null);
 
@@ -149,6 +153,25 @@ export default function DepartmentReportsPage() {
           </CardContent>
         </Card>
       </div>
+
+      <Card className="border-hairline shadow-xs">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-bold text-ink">Stage snapshot</CardTitle>
+          <CardDescription className="text-xs text-ink-2">
+            Where every project sits in the lifecycle today, and how many have gone quiet.
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          {loading ? (
+            <p className="text-xs text-ink-2">Loading projects…</p>
+          ) : (
+            <>
+              <StageDistribution projects={projects} />
+              <StageSnapshot projects={projects} />
+            </>
+          )}
+        </CardContent>
+      </Card>
 
       {/* Audit & Compliance Standards Card */}
       <Card className="border-hairline bg-fill shadow-xs">
