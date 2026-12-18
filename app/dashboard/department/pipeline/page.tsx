@@ -1,9 +1,8 @@
 "use client";
 
-import { isDemoMode } from "@/lib/site";
-import { useThrowAsync } from "@/components/department/use-load";
+import { useStageProjects } from "@/components/department/use-stage-projects";
 import { ReassignMentor } from "@/components/department/reassign-mentor";
-import { getAssignableMentorsAction, getDepartmentListsAction } from "@/lib/department/actions";
+import { getAssignableMentorsAction } from "@/lib/department/actions";
 import { isStalled, STALE_DAYS, type PipelineProject } from "@/lib/department/metrics";
 import * as React from "react";
 import { isoDay } from "@/lib/format";
@@ -26,7 +25,6 @@ import {
   Filter,
 } from "lucide-react";
 import { LifecycleStage } from "@/types";
-import { SAMPLE_PROJECTS } from "@/lib/department/sample";
 
 
 export default function DepartmentPipelinePage() {
@@ -34,18 +32,11 @@ export default function DepartmentPipelinePage() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [staleOnly, setStaleOnly] = React.useState(false);
 
-  // null until the first load finishes, so an empty table is never shown as the answer too early.
-  const [live, setLive] = React.useState<PipelineProject[] | null>(null);
-  const fail = useThrowAsync();
+  const { projects, loading } = useStageProjects();
   const [mentors, setMentors] = React.useState<{ id: string; display_name: string }[]>([]);
   React.useEffect(() => {
     getAssignableMentorsAction().then(setMentors).catch(() => {});
   }, []);
-  React.useEffect(() => {
-    if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.projects)).catch(fail);
-  }, [fail]);
-  const loading = !isDemoMode && live === null;
-  const projects = isDemoMode ? SAMPLE_PROJECTS : (live ?? []);
 
   const filtered = projects.filter((p) => {
     const matchesStage = filterStage === "all" || p.current_stage === filterStage;
