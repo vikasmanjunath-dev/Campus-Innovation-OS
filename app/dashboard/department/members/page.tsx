@@ -1,5 +1,6 @@
 import { StageRequirements } from "@/components/department/stage-requirements";
 import { DeletionRequests } from "@/components/department/deletion-requests";
+import { MentorLoadCard } from "@/components/department/mentor-load-card";
 import { MembershipRoster } from "@/components/mentor/membership-roster";
 
 export default function DepartmentMembersPage() {
@@ -11,6 +12,7 @@ export default function DepartmentMembersPage() {
       </div>
       <DeletionRequests />
       <MembershipRoster />
+      <MentorLoadCard />
       <StageRequirements />
     </div>
   );
