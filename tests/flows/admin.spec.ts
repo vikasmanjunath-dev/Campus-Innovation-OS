@@ -104,3 +104,11 @@ test("reports page shows the stage snapshot", async ({ page }) => {
   await expect(snap.getByRole("button", { name: /Export CSV/ })).toBeEnabled();
   await expect(page.getByRole("region", { name: "Stage distribution" })).toBeVisible();
 });
+
+test("members page shows mentor load by stage", async ({ page }) => {
+  await page.goto("/dashboard/department/members");
+  const table = page.getByRole("table", { name: /Active projects per mentor/ });
+  await expect(table).toBeVisible();
+  await expect(table.getByRole("columnheader")).toHaveText(["Mentor", "Idea", "Prototype", "Validation", "Pilot", "Launched", "Total", "Stalled"]);
+  expect(await table.getByRole("rowheader").count()).toBeGreaterThan(0);
+});
