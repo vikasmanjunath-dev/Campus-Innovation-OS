@@ -36,3 +36,9 @@ Shows a student where a project sits in the five-stage lifecycle (idea, prototyp
 - Filter counts come from all projects, so search and the stalled toggle do not change them.
 - The bar is `aria-hidden`; the list carries the same information as text.
 - Tests: `stage-distribution.test.tsx`, `stage-summary.test.ts`, flow `pipeline shows stage distribution and filters by stage` in `tests/flows/admin.spec.ts`; a11y and target-size flows pass.
+
+## Department reports view
+`app/dashboard/department/reports/page.tsx` shows the `StageDistribution` bar and a `StageSnapshot` table (stage, projects, share, stalled) with a CSV export of the same rows.
+- `stageSnapshot` reuses `isStalled`, so stalled counts match the pipeline page: archived projects never count, exactly 30 days is still active, and a project with no recorded activity is not stalled.
+- Data comes from `useStageProjects` (sample set in demo mode, one server load otherwise), shared with the pipeline page.
+- Tests: `stage-summary.test.ts`, `stage-snapshot.test.tsx`, flow `reports page shows the stage snapshot`; a11y, target-size, print and mobile flows pass.
