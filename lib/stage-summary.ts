@@ -1,5 +1,6 @@
 import type { LifecycleStage } from "@/types";
 import { STAGES_ORDER } from "@/lib/stages";
+import { isStalled } from "@/lib/department/metrics";
 
 /** Number of projects at each lifecycle stage; every stage is present, even at zero. */
 export function countByStage(projects: ReadonlyArray<{ current_stage: LifecycleStage }>): Record<LifecycleStage, number> {
@@ -28,5 +29,24 @@ export function stageDistribution(projects: ReadonlyArray<{ current_stage: Lifec
     stage,
     count: counts[stage],
     percent: total === 0 ? 0 : Math.round((counts[stage] / total) * 100),
+  }));
+}
+
+export interface StageSnapshotRow {
+  stage: LifecycleStage;
+  count: number;
+  percent: number;
+  /** Projects at this stage with no activity for STALE_DAYS; archived ones never count. */
+  stalled: number;
+}
+
+/** One row per stage with count, share and stalled projects, for the reports page and its CSV. */
+export function stageSnapshot(
+  projects: ReadonlyArray<{ current_stage: LifecycleStage; status: string; last_activity?: string }>,
+  now = Date.now(),
+): StageSnapshotRow[] {
+  return stageDistribution(projects).map((share) => ({
+    ...share,
+    stalled: projects.filter((p) => p.current_stage === share.stage && isStalled(p, now)).length,
   }));
 }
