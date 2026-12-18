@@ -94,3 +94,13 @@ test("pipeline shows stage distribution and filters by stage", async ({ page }) 
   await expect(page.locator("tbody tr")).toHaveCount(n);
   expect(n).toBeLessThanOrEqual(rowsBefore);
 });
+
+test("reports page shows the stage snapshot", async ({ page }) => {
+  await page.goto("/dashboard/department/reports");
+  const snap = page.getByRole("region", { name: "Stage snapshot" });
+  await expect(snap).toBeVisible();
+  await expect(snap.getByRole("row")).toHaveCount(6);
+  await expect(snap.getByRole("rowheader")).toHaveText(["Idea", "Prototype", "Validation", "Pilot", "Launched"]);
+  await expect(snap.getByRole("button", { name: /Export CSV/ })).toBeEnabled();
+  await expect(page.getByRole("region", { name: "Stage distribution" })).toBeVisible();
+});
