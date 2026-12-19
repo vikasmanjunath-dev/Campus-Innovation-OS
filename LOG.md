@@ -150,3 +150,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-18: T-135 done: department pipeline distribution, counted filter and row meters; unit, typecheck, lint clean; 11 flow tests pass on a production build.
 - 2026-12-18: T-136 done: reports stage snapshot with stalled counts and CSV; pipeline now loads through the shared hook; 332 unit tests, typecheck and lint clean, 16 flow tests pass on a production build.
 - 2026-12-18: T-137 done: mentor load by stage on the members page; 342 unit tests, typecheck and lint clean, 13 flow tests pass on a production build.
+- 2026-12-19: T-138 audit of mentor load: id grouping fix, scale guard (20,000 projects), CSV formula check; 347 unit tests, typecheck and lint clean, 54 flow tests pass.
