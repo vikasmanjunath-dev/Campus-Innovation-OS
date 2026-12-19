@@ -26,6 +26,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { StageJourney } from "@/components/ui/stage-journey";
+import { InactivityNudge } from "@/components/projects/inactivity-nudge";
 import {
   ArrowLeft,
   FolderGit2,
@@ -244,6 +245,13 @@ export default function ProjectWorkspacePage() {
 
       {/* Completion share and the evidence the next stage will ask for */}
       <StageJourney stage={project.current_stage} />
+
+      <InactivityNudge
+        projectId={project.id}
+        status={project.status}
+        updatedAt={project.updated_at}
+        activityDates={history.map((h) => h.created_at)}
+      />
 
       {/* Active Pending Request Card */}
       {activeRequest && activeRequest.status === "submitted" && (
