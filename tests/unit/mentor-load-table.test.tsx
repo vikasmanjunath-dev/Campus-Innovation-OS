@@ -39,3 +39,10 @@ describe("MentorLoadTable", () => {
     expect(screen.getByText(/No active projects yet/)).toBeInTheDocument();
   });
 });
+
+describe("MentorLoadTable export safety", () => {
+  it("neutralises a formula typed as a mentor name in the CSV text", async () => {
+    const { toCsv } = await import("@/lib/department/metrics");
+    expect(toCsv(["Mentor"], [["=HYPERLINK(\"http://x\")"]])).toContain("\"'=HYPERLINK");
+  });
+});

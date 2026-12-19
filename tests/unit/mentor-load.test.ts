@@ -47,3 +47,22 @@ describe("mentorStageLoad", () => {
     expect(JSON.stringify(input)).toBe(copy);
   });
 });
+
+describe("mentorStageLoad grouping by id", () => {
+  const q = (mentor_id: string | null, mentor_name: string) => ({ ...p(mentor_name, "idea"), mentor_id });
+
+  it("keeps two mentors with the same name apart when ids differ", () => {
+    const rows = mentorStageLoad([q("m1", "Dr. Rao"), q("m2", "Dr. Rao"), q("m2", "Dr. Rao")], now);
+    expect(rows.map((r) => [r.mentor, r.total])).toEqual([["Dr. Rao", 2], ["Dr. Rao", 1]]);
+    expect(new Set(rows.map((r) => r.key)).size).toBe(2);
+  });
+
+  it("merges rows for one mentor id even if the name differs", () => {
+    expect(mentorStageLoad([q("m1", "Dr. Rao"), q("m1", "Dr. R. Rao")], now)).toHaveLength(1);
+  });
+
+  it("does not let a mentor named Not assigned absorb unassigned projects", () => {
+    const rows = mentorStageLoad([q("m9", "Not assigned"), q(null, "Not assigned")], now);
+    expect(rows).toHaveLength(2);
+  });
+});
