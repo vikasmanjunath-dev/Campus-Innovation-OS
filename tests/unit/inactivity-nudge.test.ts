@@ -19,3 +19,30 @@ describe("getInactivityNudge", () => {
     expect(n?.message).toContain("45 days");
   });
 });
+
+describe("getInactivityNudge edge cases", () => {
+  it("never nudges an archived project, however old", () => {
+    expect(getInactivityNudge({ status: "archived", last_activity: ago(400) }, now)).toBeNull();
+    expect(getInactivityNudge({ status: "Archived", last_activity: ago(400) }, now)).toBeNull();
+  });
+
+  it("stays silent when the date is missing or unreadable", () => {
+    expect(getInactivityNudge({ status: "active" }, now)).toBeNull();
+    expect(getInactivityNudge({ status: "active", last_activity: null }, now)).toBeNull();
+    expect(getInactivityNudge({ status: "active", last_activity: "not a date" }, now)).toBeNull();
+  });
+
+  it("does not nudge for a future date caused by clock skew", () => {
+    expect(getInactivityNudge({ status: "active", last_activity: ago(-5) }, now)).toBeNull();
+  });
+
+  it("agrees with the department's isStalled for every age and status", async () => {
+    const { isStalled } = await import("@/lib/department/metrics");
+    for (const status of ["draft", "submitted", "active", "archived"]) {
+      for (const age of [0, 1, 29, 30, 31, 90]) {
+        const p = { status, last_activity: ago(age) };
+        expect(getInactivityNudge(p, now) !== null).toBe(isStalled(p, now));
+      }
+    }
+  });
+});
