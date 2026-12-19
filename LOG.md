@@ -144,3 +144,8 @@ Append-only: date, change, test result, commit.
 - 2026-12-15: T-130: the pipeline now reads activity with one joined query per table instead of 100-id batches; 2.2 s to 1.6 s at 5,000 projects, live journey 20/20 (on committed code).
 - 2026-12-15: T-132 done: draft /terms page (owner asked), shared DraftDocument with privacy.
 - 2026-12-15: T-132 audit of /terms: draft pages now noindex and out of the sitemap, dated, link home (was sign-up) for signed-in readers; 289 unit, 49 flow, 121 browser pass. Static page; axe both themes, reflow, focus already covered by existing route lists.
+- 2026-12-18: hard date reached for the mentor test (goals: 2 mentors, 5 sample requests, <25 min, weekly intent) and a named sponsor (Q1). No result recorded; asked the owner. A miss needs a re-baseline decision (PLAN: slip >20%).
+- 2026-12-18: re-baseline (D-008): owner said the two-mentor test is not done, move the date. Assumed 2027-01-08 (before the 2027-01-11 pilot start) for the test, sponsor, KR1.1, KR1.3, A-007; pilot start unchanged. Docs only, no code.
+- 2026-12-18: hardening pass 1 (T-140..T-149). Lighthouse on 14 pages before/after: login 83 to 100 (shift 0.199 to 0), profile and dashboard accessibility to 100, dashboard shift 0.117 to 0. 288 unit, 49 flows, 118 e2e (4 dialog contrast checks flaked under load, 24/24 alone). Open: T-144..T-149.
+- 2026-12-18: hardening pass 2: favicon.ico, Lighthouse check in CI (4 pages at 100 locally), landing scene blocked on `npm ci` in landing/ (T-144). 290 unit, build 0.
+- 2026-12-18: hardening pass 3: secrets and unsafe-HTML scan clean (T-150); T-145 and T-146 parked with measured reasons.

@@ -5,7 +5,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
 **Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 54/57 · M4 0/4 · M5 1/3
 
-**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024 · by 2026-12-18: mentor test (goals §Cheapest test), sponsor named
+**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024 · by 2027-01-08: mentor test (goals §Cheapest test), sponsor named
 
 **Blockers:** hosting accounts (Q3), sponsor (Q1), institution retention confirmation (Q2), second reviewer (T-027)
 
@@ -143,8 +143,19 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
 | T-129 | M3 | profile links pointed at an empty address until the profile loaded | bug | P2 | 1 | ✅ | — | no link before load; unit test; live journey | audit |
 | T-130 | M3 | pipeline page is slower at 5,000 projects since it dates activity from milestones and feedback | perf | P3 | 3 | ✅ | — | compare at equal load; if over 0.5 s slower, date activity in the database; joined query: 2.2 s to 1.6 s at 5,000 projects | T-126 |
+| T-140 | M3 | sign-in form waited for JavaScript behind a shorter skeleton: Lighthouse 83, shift 0.199, LCP 3.4 s | perf | P1 | 1 | ✅ | — | 100, shift 0, LCP 0.8 s; unit test | hardening |
+| T-141 | M3 | student dashboard hint cards pushed the content below them down (shift 0.117) | perf | P2 | 1 | ✅ | — | shift 0 | hardening |
+| T-142 | M3 | heading levels skipped (card title h3 under h1, h4 under it) and public profile had no main landmark | a11y | P2 | 1 | ✅ | — | accessibility 100 on 9 pages; unit test | hardening |
+| T-143 | M3 | no root error page, security contact file or opener policy | ops | P2 | 1 | ✅ | — | global-error page, security.txt, COOP header; unit test | hardening |
+| T-144 | M3 | landing 3D scene blocks the main thread: 3 tasks of 1.3 s, Lighthouse 70 at 4x CPU slowdown | perf | P2 | 3 | 🟥 | owner: OK to run `npm ci` in landing/ (download of locked packages) | start it when idle and skip it for reduced motion; TBT under 300 ms; can't build or test the scene without it; the scene already starts when idle and falls back to calm mode; suspect first-frame shader compile, try compileAsync | hardening |
+| T-145 | M3 | loading placeholders replaced by content shift the page on collaborate 0.083, settings 0.09, mentor 0.041 (Lighthouse throttled: up to 0.69) | perf | P3 | 3 | ⏸ | — | each under 0.05; parked: unthrottled shifts 0.04 to 0.09 are under the 0.1 'good' limit; revisit if one passes it | hardening |
+| T-146 | M3 | Lighthouse LCP 4.2 s on 7 dashboard pages while measured LCP is 0.2 to 0.3 s: find the shared cause | perf | P3 | 2 | ⏸ | — | cause named; Lighthouse LCP under 2.5 s; parked: dashboard pages render in the browser, so the first paint waits for the script; unthrottled LCP 0.2 to 0.3 s (trace: server 6 ms, render 259 ms); fixing it means server-rendered page shells, a large change for a pilot on campus Wi-Fi | hardening |
+| T-147 | M3 | /favicon.ico returns 404 | ops | P3 | 1 | ✅ | — | served; no 404 in console; favicon.ico served 200 image/x-icon; unit test | hardening |
+| T-148 | M3 | hold the scores: run Lighthouse on key pages in CI | test | P2 | 3 | ✅ | — | fails below 95 on login, signup, profile, privacy; `npm run test:lighthouse` in CI after the flows: login, signup, privacy, profile; floors 85/100/95/100 | hardening |
+| T-149 | M3 | no coverage measurement (needs the v8 coverage package, a download) | test | P3 | 2 | ⬜ | owner: OK to add the package | report in CI | hardening |
+| T-150 | M3 | scan for secrets, service-role use in browser code, unsafe HTML | security | P1 | 1 | ✅ | — | none found: .env.local ignored and untracked, service key only in server env, 2 static script tags, 0 vulnerable packages | hardening |
 
-## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
+## Needs you (overdue since 2026-12-04; hard date 2027-01-08; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
 |---|---|---|---|
 | Q1 | Which department and sponsor, starting when? | one CSE department, 25 students, from 2027-01-11 | T-024 |
