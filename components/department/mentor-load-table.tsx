@@ -30,7 +30,7 @@ export function MentorLoadTable({ projects, now }: { projects: ReadonlyArray<Row
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.mentor} className="border-b border-hairline last:border-0">
+              <tr key={r.key} className="border-b border-hairline last:border-0">
                 <th scope="row" className="py-2 pr-4 font-medium text-ink">{r.mentor}</th>
                 {STAGES_ORDER.map((s) => (
                   <td key={s} className="py-2 pr-3 text-right">{r.byStage[s]}</td>
