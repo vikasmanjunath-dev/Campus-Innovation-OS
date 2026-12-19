@@ -19,6 +19,9 @@ flowchart LR
 | `lib/<area>/actions.ts` | Server actions: validate input, call the database, revalidate |
 | `lib/validation/` | Zod schemas shared by client and server |
 | `lib/department/metrics.ts` | Pure reporting logic and CSV |
+| `lib/stage-journey.ts`, `lib/stage-summary.ts`, `lib/mentor-load.ts` | Pure lifecycle views: a project's journey, counts, distribution, stalled snapshot and mentor load (see docs/STAGE_JOURNEY.md) |
+| `lib/inactivity-nudge.ts` | Pure quiet-project rule shared with the department's stalled flag (see docs/INACTIVITY_NUDGE.md) |
+| `components/department/use-stage-projects.ts` | Loads the department's projects (sample set in demo mode) for the pipeline, reports and members pages |
 | `lib/demo/`, `lib/admin/store.ts` | In-memory data for demo mode |
 | `supabase/migrations/` | Schema, row security, functions, triggers |
 | `landing/` | Vite + three.js source of the front page |
