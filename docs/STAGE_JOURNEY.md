@@ -45,7 +45,7 @@ Shows a student where a project sits in the five-stage lifecycle (idea, prototyp
 
 ## Department members view
 `app/dashboard/department/members/page.tsx` shows `MentorLoadCard`: a mentor by stage grid (counts per stage, total, stalled) with a CSV export.
-- `mentorStageLoad` (`lib/mentor-load.ts`): busiest mentor first, then by name; archived projects are excluded from load; the "Not assigned" bucket stays visible; stalled uses the shared `isStalled` rule.
+- `mentorStageLoad` (`lib/mentor-load.ts`): groups by `mentor_id` when present (same-named mentors stay apart; a mentor named "Not assigned" cannot absorb unassigned projects), else by name; busiest mentor first, then by name; archived projects are excluded from load; the "Not assigned" bucket stays visible; stalled uses the shared `isStalled` rule.
 - Data comes from `useStageProjects`, as on the pipeline and reports pages.
 - An empty department gets a sentence, not a header-only table.
 - Tests: `mentor-load.test.ts`, `mentor-load-table.test.tsx`, flow `members page shows mentor load by stage`; a11y, target-size, mobile and 320 px reflow flows pass.
