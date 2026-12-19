@@ -66,3 +66,19 @@ describe("mentorStageLoad grouping by id", () => {
     expect(rows).toHaveLength(2);
   });
 });
+
+describe("mentorStageLoad at scale", () => {
+  it("groups 20,000 projects across 200 mentors well inside a frame budget", () => {
+    const stages: LifecycleStage[] = ["idea", "prototype", "validation", "pilot", "launched"];
+    const many = Array.from({ length: 20_000 }, (_, i) => ({
+      ...p(`Mentor ${i % 200}`, stages[i % 5], "active", i % 60),
+      mentor_id: `m${i % 200}`,
+    }));
+    const t0 = performance.now();
+    const rows = mentorStageLoad(many, now);
+    const ms = performance.now() - t0;
+    expect(rows).toHaveLength(200);
+    expect(rows.reduce((n, r) => n + r.total, 0)).toBe(20_000);
+    expect(ms).toBeLessThan(250);
+  });
+});
