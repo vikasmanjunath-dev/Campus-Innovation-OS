@@ -4,7 +4,7 @@
 |---|---|---|
 | Types | `npm run typecheck` | clean |
 | Lint | `npm run lint` | clean |
-| Unit | `npm test` | 406 passed (re-run 20 Dec 2026) |
+| Unit | `npm test` | 474 passed in 86 files (re-run 20 Dec 2026) |
 | Build | `npm run build` | compiles |
 | Browser | `npm run test:e2e` | 118 passed |
 | Demo journeys (after build) | `npm run test:flows` | 54 passed on Chromium (re-run 20 Dec 2026); earlier WebKit and Firefox runs: 49 and 48 passed |
