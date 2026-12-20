@@ -152,8 +152,8 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 | D-005 review target | ≤7 days (PRD), 3 stretch (onboarding guide) | one number for kill criteria |
 
 | D-006 public pages | **institution switch, restrictive policy for signed-out readers (4.3)** · force-downgrade stored visibility (2.8) · no control (1.9) | nothing rewritten, reversible; signed-in access unchanged. Revisit if an institution wants it closed to members of other institutions too |
-| D-008 owner dates | **move 2026-12-18 gates to 2027-01-08 (3.9)** · hold 12-18 and declare pilot cancelled (2.1) · drop the sponsor gate (1.5) | 12-18 passed with Q1–Q3 unanswered; cohort start 2027-01-11 and M4 window (01-11 to 02-07) unchanged; revisit: 2027-01-08 passes unmet, then cancel or re-plan [A] |
 | D-007 publishing for CI | **one snapshot commit on `ci/snapshot` (4.0)** · push full history (2.6) · stay local (2.2) | CI and off-machine copy without releasing history; `main` follows the owner's batch plan. Revisit when batches are done |
+| D-008 owner dates | **move 2026-12-18 gates to 2027-01-08 (4.3)** · drop the sponsor gate (3.4) · hold 12-18 and cancel the pilot (2.7) | scores use the weights above; 12-18 passed with Q1–Q3 unanswered; cohort start 2027-01-11 and the M4 window (01-11 to 02-07) are unchanged; reversible; revisit if 2027-01-08 passes unmet, then cancel or re-plan [A] |
 
 ## Risks (probability × impact, 1–5)
 | ID | Risk | Score | Mitigation | Trigger |
@@ -180,7 +180,7 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 |---|---|---|
 | A-001 | the problem is painful | 5 student, 2 mentor, 1 HOD interviews |
 | A-002 | no existing tool the college already uses | ask HOD |
-| A-007 | the institution accepts the adopted retention, no-email and cohort defaults | written confirmation by 2026-12-18 |
+| A-007 | the institution accepts the adopted retention, no-email and cohort defaults | written confirmation by 2027-01-08 (D-008) |
 | A-003 | cohort and dates in goals.md | sponsor confirms |
 | A-004 | mentors will review weekly | demo test (goals.md) |
 | A-005 | DPDP Act applies, adults only | institution legal contact |
