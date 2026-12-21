@@ -149,3 +149,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-18: hardening pass 1 (T-140..T-149). Lighthouse on 14 pages before/after: login 83 to 100 (shift 0.199 to 0), profile and dashboard accessibility to 100, dashboard shift 0.117 to 0. 288 unit, 49 flows, 118 e2e (4 dialog contrast checks flaked under load, 24/24 alone). Open: T-144..T-149.
 - 2026-12-18: hardening pass 2: favicon.ico, Lighthouse check in CI (4 pages at 100 locally), landing scene blocked on `npm ci` in landing/ (T-144). 290 unit, build 0.
 - 2026-12-18: hardening pass 3: secrets and unsafe-HTML scan clean (T-150); T-145 and T-146 parked with measured reasons.
+2026-12-21 T-149 added @vitest/coverage-v8 + `test:coverage`; unit-only coverage lib+components 28.9% stmts, 25.2% branches (e2e not counted)

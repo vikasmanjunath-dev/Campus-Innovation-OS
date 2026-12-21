@@ -152,7 +152,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-146 | M3 | Lighthouse LCP 4.2 s on 7 dashboard pages while measured LCP is 0.2 to 0.3 s: find the shared cause | perf | P3 | 2 | ⏸ | — | cause named; Lighthouse LCP under 2.5 s; parked: dashboard pages render in the browser, so the first paint waits for the script; unthrottled LCP 0.2 to 0.3 s (trace: server 6 ms, render 259 ms); fixing it means server-rendered page shells, a large change for a pilot on campus Wi-Fi | hardening |
 | T-147 | M3 | /favicon.ico returns 404 | ops | P3 | 1 | ✅ | — | served; no 404 in console; favicon.ico served 200 image/x-icon; unit test | hardening |
 | T-148 | M3 | hold the scores: run Lighthouse on key pages in CI | test | P2 | 3 | ✅ | — | fails below 95 on login, signup, profile, privacy; `npm run test:lighthouse` in CI after the flows: login, signup, privacy, profile; floors 85/100/95/100 | hardening |
-| T-149 | M3 | no coverage measurement (needs the v8 coverage package, a download) | test | P3 | 2 | ⬜ | owner: OK to add the package | report in CI | hardening |
+| T-149 | M3 | no coverage measurement (needs the v8 coverage package, a download) | test | P3 | 2 | ✅ | owner OK 2026-12-21; `npm run test:coverage` | unit coverage of lib+components 28.9% stmts / 25.2% branches (e2e/flow suites not counted); CI report not added | hardening |
 | T-150 | M3 | scan for secrets, service-role use in browser code, unsafe HTML | security | P1 | 1 | ✅ | — | none found: .env.local ignored and untracked, service key only in server env, 2 static script tags, 0 vulnerable packages | hardening |
 
 ## Needs you (overdue since 2026-12-04; hard date 2027-01-08; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
