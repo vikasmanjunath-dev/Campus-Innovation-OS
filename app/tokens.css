@@ -1,0 +1,134 @@
+/* Design tokens: the only file with raw colour values. Light in :root, dark in .dark. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --canvas: 251 251 253; /* #FBFBFD */
+  --surface: 255 255 255; /* #FFFFFF */
+  --elevated: 255 255 255;
+
+  /* Text */
+  --ink: 29 29 31; /* #1D1D1F */
+  --ink-2: 110 110 115; /* #6E6E73 secondary */
+
+  /* Interactive */
+  --link: 0 102 204; /* #0066CC */
+  --action: 0 113 227; /* #0071E3 */
+  --action-hover: 0 98 204; /* #0062CC */
+  --on-action: 255 255 255;
+
+  /* Inverse (solid dark chips on light, light chips on dark) */
+  --inverse: 29 29 31;
+  --on-inverse: 255 255 255;
+
+  /* Hairlines + neutral fills (translucent so they work on any surface) */
+  --hairline: rgba(0, 0, 0, 0.08);
+  --fill: rgba(0, 0, 0, 0.035);
+  --fill-2: rgba(0, 0, 0, 0.035);
+  --fill-3: rgba(0, 0, 0, 0.1); /* tracks/dividers only: never behind text */
+
+  /* Semantic status. Fill = icons/badges/dots. Ink = text (>= 4.5:1). */
+  --success: 48 209 88; /* #30D158 */
+  --success-ink: 21 111 45; /* #156F2D */
+  --success-soft: rgba(48, 209, 88, 0.14);
+  --success-line: rgba(21, 111, 45, 0.28);
+  --warning: 255 159 10; /* #FF9F0A */
+  --warning-ink: 138 70 0; /* #8A4600 */
+  --warning-soft: rgba(255, 159, 10, 0.16);
+  --warning-line: rgba(138, 70, 0, 0.3);
+  --danger: 255 59 48; /* #FF3B30 */
+  --danger-ink: 200 0 20; /* #C80014 */
+  --danger-soft: rgba(255, 59, 48, 0.1);
+  --danger-line: rgba(200, 0, 20, 0.28);
+
+  /* Brand gradients (fixed roles) */
+  --sunrise-1: #ffd60a;
+  --sunrise-2: #ff9f0a;
+  --sunrise-3: #ff7a45;
+  --sunrise-4: #ff5e7e;
+  --gradient-build: linear-gradient(135deg, #0a84ff, #5e5ce6);
+  --gradient-mentor: linear-gradient(135deg, #30d158, #64d2ff);
+  --gradient-analytics: linear-gradient(135deg, #bf5af2, #ff375f);
+  --gradient-launch: conic-gradient(from 180deg, #ffd60a, #ff9f0a, #ff375f, #bf5af2, #0a84ff, #ffd60a);
+  --mesh-opacity: 0.7;
+
+  /* Glass */
+  --glass: rgba(251, 251, 253, 0.72);
+  --glass-solid: rgb(251, 251, 253);
+  --glass-line: rgba(0, 0, 0, 0.08);
+  --scrim: rgba(0, 0, 0, 0.36);
+
+  /* Depth */
+  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+  --shadow-raised: 0 24px 64px rgba(0, 0, 0, 0.14);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --highlight: inset 0 0 0 transparent;
+
+  /* Type */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  /* Display serif (handwritten brief: "Times New Roman + Apple theme").
+     To go full-sans, set this to var(--font-sans). */
+  --font-display: "New York", "Times New Roman", Times, "Liberation Serif", serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --canvas: 0 0 0;
+  --surface: 28 28 30; /* #1C1C1E */
+  --elevated: 44 44 46; /* #2C2C2E */
+
+  --ink: 245 245 247; /* #F5F5F7 */
+  --ink-2: 161 161 166; /* #A1A1A6 */
+
+  --link: 76 171 255; /* #4CABFF */
+  --action: 41 151 255;
+  --action-hover: 92 175 255;
+  --on-action: 0 0 0; /* black on #2997FF = 7.0:1 */
+
+  --inverse: 245 245 247;
+  --on-inverse: 29 29 31;
+
+  --hairline: rgba(255, 255, 255, 0.12);
+  --fill: rgba(255, 255, 255, 0.05);
+  --fill-2: rgba(255, 255, 255, 0.06);
+  --fill-3: rgba(255, 255, 255, 0.14); /* tracks/dividers only: never behind text */
+
+  --success: 48 209 88;
+  --success-ink: 82 224 120;
+  --success-soft: rgba(48, 209, 88, 0.16);
+  --success-line: rgba(82, 224, 120, 0.32);
+  --warning: 255 159 10;
+  --warning-ink: 255 184 77;
+  --warning-soft: rgba(255, 159, 10, 0.18);
+  --warning-line: rgba(255, 184, 77, 0.34);
+  --danger: 255 69 58;
+  --danger-ink: 255 128 120;
+  --danger-soft: rgba(255, 69, 58, 0.16);
+  --danger-line: rgba(255, 128, 120, 0.34);
+
+  /* same hues at ~85% brightness */
+  --sunrise-1: #d9b608;
+  --sunrise-2: #d98709;
+  --sunrise-3: #d96839;
+  --sunrise-4: #d9506b;
+  --gradient-build: linear-gradient(135deg, #0971d9, #504fc3);
+  --gradient-mentor: linear-gradient(135deg, #29b24b, #55b3d9);
+  --gradient-analytics: linear-gradient(135deg, #a24cce, #d92f51);
+  --mesh-opacity: 0.35;
+
+  --glass: rgba(28, 28, 30, 0.72);
+  --glass-solid: rgb(28, 28, 30);
+  --glass-line: rgba(255, 255, 255, 0.12);
+  --scrim: rgba(0, 0, 0, 0.6);
+
+  --shadow-rest: 0 1px 2px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.4);
+  --shadow-raised: 0 24px 64px rgba(0, 0, 0, 0.7);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}

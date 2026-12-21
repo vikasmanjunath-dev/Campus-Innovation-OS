@@ -188,7 +188,7 @@ export default function ProjectWorkspacePage() {
               </Button>
             ) : (
               <div className="inline-flex items-center gap-1.5 rounded-xl bg-warning/20 text-warning-ink border border-warning-line px-3 py-1.5 text-xs font-semibold">
-                <Clock className="h-3.5 w-3.5 animate-pulse" />
+                <Clock className="h-3.5 w-3.5" />
                 <span>Review In Progress</span>
               </div>
             )}
@@ -315,9 +315,9 @@ export default function ProjectWorkspacePage() {
 
               {project.expected_outcome && (
                 <div className="rounded-lg bg-fill p-3.5 border border-hairline space-y-1">
-                  <h4 className="text-xs font-bold text-ink">
+                  <h3 className="text-xs font-bold text-ink">
                     Expected Target Outcome:
-                  </h4>
+                  </h3>
                   <p className="text-ink-2">{project.expected_outcome}</p>
                 </div>
               )}

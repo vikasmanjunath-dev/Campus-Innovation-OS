@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Contrast gate. Reads the real tokens from app/globals.css and fails (exit 1)
+ * Contrast gate. Reads the real tokens from app/tokens.css (and globals.css) and fails (exit 1)
  * if any text pair is below 4.5:1 (3:1 for large text / UI components) in
  * either theme. Run: npm run test:contrast
  */
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const css = readFileSync(join(root, "app/globals.css"), "utf8");
+const css = readFileSync(join(root, "app/tokens.css"), "utf8") + readFileSync(join(root, "app/globals.css"), "utf8");
 
 function block(selector) {
   const re = new RegExp(`(^|\\n)${selector.replace(".", "\\.")}\\s*\\{([\\s\\S]*?)\\n\\}`);

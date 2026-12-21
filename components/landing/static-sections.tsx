@@ -19,7 +19,7 @@ function Block({ id, title, lead, children, tinted }: { id: string; title: strin
 export function Verification() {
   return (
     <Block id="verification" title={VERIFICATION.title} lead={VERIFICATION.lead} tinted>
-      <p className="max-w-2xl border-l-2 border-link pl-4 text-lg font-medium text-ink">{VERIFICATION.limit}</p>
+      <p className="max-w-2xl rounded-lg bg-fill px-4 py-3 text-lg font-medium text-ink">{VERIFICATION.limit}</p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {EVIDENCE_TAGS.map((t) => (
           <li key={t.id} className="rounded-3xl bg-surface p-6 shadow-rest">

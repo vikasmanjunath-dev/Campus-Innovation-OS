@@ -27,7 +27,7 @@ export function StageDistributionChart({ data }: StageDistributionChartProps) {
   const reduceMotion = useReducedMotion();
 
   if (!mounted) {
-    return <div className="h-64 w-full bg-fill animate-pulse rounded-lg" />;
+    return <div className="h-64 w-full bg-fill rounded-lg" />;
   }
 
   return (

@@ -33,7 +33,7 @@ export function StageProgressTracker({
 
         {pendingRequest ? (
           <div className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-1 text-xs font-medium text-warning-ink border border-warning-line">
-            <Clock className="h-3.5 w-3.5 text-warning-ink animate-pulse" />
+            <Clock className="h-3.5 w-3.5 text-warning-ink" />
             <span>
               Transition Pending Review: {STAGE_META[currentStage].label} → {STAGE_META[pendingRequest.toStage].label}
             </span>

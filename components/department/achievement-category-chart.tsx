@@ -28,7 +28,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
   const reduceMotion = useReducedMotion();
 
   if (!mounted) {
-    return <div className="h-64 w-full bg-fill animate-pulse rounded-lg" />;
+    return <div className="h-64 w-full bg-fill rounded-lg" />;
   }
 
   const total = data.reduce((acc, curr) => acc + curr.count, 0);

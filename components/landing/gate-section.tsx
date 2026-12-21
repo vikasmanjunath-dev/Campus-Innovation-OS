@@ -13,7 +13,7 @@ export function GateSection({ n, children }: { n: 1 | 2 | 3 | 4 | 5; children: R
             {c.title}
           </h2>
           <p className="mt-3 max-w-xl text-lg text-[var(--lp-text-2)]">{c.text}</p>
-          <p className="mt-3 max-w-xl border-l-2 border-[var(--aud)] pl-3 text-sm text-[var(--lp-text-2)]">
+          <p className="mt-3 max-w-xl rounded-lg bg-[var(--lp-fill,rgba(127,127,127,.12))] px-3 py-2 text-sm text-[var(--lp-text-2)]">
             <span className="font-semibold text-[var(--lp-text)]">Limit. </span>
             {c.limit}
           </p>
