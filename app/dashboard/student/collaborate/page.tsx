@@ -32,7 +32,7 @@ import {
   CheckCircle2,
   XCircle,
   Inbox,
-  Sparkles,
+  Award,
   Compass,
 } from "lucide-react";
 import { useLoad } from "@/lib/hooks";
@@ -349,7 +349,7 @@ export default function CollaborationHubPage() {
           Loading collaboration opportunities...
         </div>
       ) : filteredOpportunities.length === 0 ? (
-        <div className="py-16 text-center space-y-3 rounded-2xl border border-dashed border-hairline bg-fill">
+        <div className="py-16 text-center space-y-3 rounded-xl border border-dashed border-hairline bg-fill">
           <Users2 className="h-10 w-10 text-ink-2 mx-auto" />
           <h3 className="text-sm font-bold text-ink">
             No Collaboration Opportunities Found

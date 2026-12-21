@@ -7,7 +7,7 @@ import { Modal } from "@/components/ui/modal";
 import { Field, FormError } from "@/components/ui/field";
 import { Textarea } from "@/components/ui/input";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { ArrowRight, ExternalLink, FileText, Sparkles } from "lucide-react";
+import { ArrowRight, ExternalLink, FileText, Award } from "lucide-react";
 
 type Decision = "approved" | "changes_requested" | "rejected";
 
@@ -94,7 +94,7 @@ export function ReviewDecisionModal({ request, onCancel, onSuccess }: ReviewDeci
             <StageBadge stage={request.to_stage} />
           </div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-1 text-xs font-medium text-warning-ink">
-            <Sparkles aria-hidden className="h-3.5 w-3.5" />
+            <Award aria-hidden className="h-3.5 w-3.5" />
             +25 pts on approval
           </span>
         </div>

@@ -24,7 +24,7 @@ export function StageProgressTracker({
   const currentIdx = STAGES_ORDER.indexOf(currentStage);
 
   return (
-    <div className={cn("rounded-2xl border border-hairline bg-surface p-5 shadow-xs space-y-4", className)}>
+    <div className={cn("rounded-xl border border-hairline bg-surface p-5 shadow-xs space-y-4", className)}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-ink-2">Approved State:</span>

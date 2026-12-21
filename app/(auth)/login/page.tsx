@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ShieldCheck } from "lucide-react";
@@ -19,7 +19,6 @@ import { Field, FormError } from "@/components/ui/field";
 
 function LoginForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const [serverError, setServerError] = React.useState<string | null>(null);
   const [isLoading, setIsLoading] = React.useState(false);
 
@@ -40,7 +39,7 @@ function LoginForm() {
       const result = await signInAction(data);
       if (result.success && result.redirectTo) {
         // Honour the page the user was trying to reach (set by middleware), but only if it is a safe in-app path.
-        const wanted = searchParams.get("redirectTo");
+        const wanted = new URLSearchParams(window.location.search).get("redirectTo");
         router.push(wanted ? safeRedirectPath(wanted, result.redirectTo) : result.redirectTo);
       } else {
         setServerError(result.error || "We couldn’t sign you in. Check your email and password and try again.");
@@ -97,17 +96,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <AuthShell eyebrow="Sign in to your verified innovation record">
-      <React.Suspense
-        fallback={
-          <Card className="p-8" role="status" aria-label="Loading sign in">
-            <div className="skeleton h-8 w-1/2" />
-            <div className="skeleton mt-6 h-12" />
-            <div className="skeleton mt-4 h-12" />
-          </Card>
-        }
-      >
-        <LoginForm />
-      </React.Suspense>
+      <LoginForm />
     </AuthShell>
   );
 }

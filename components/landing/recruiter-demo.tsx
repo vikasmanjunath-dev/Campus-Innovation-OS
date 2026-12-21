@@ -89,7 +89,7 @@ export function RecruiterDemo() {
         ) : (
           <ul className="mt-2 space-y-2">
             {list.map((n) => (
-              <li key={n.i} className="rounded-2xl border border-[var(--lp-line)] bg-black/30 p-3.5">
+              <li key={n.i} className="rounded-xl border border-[var(--lp-line)] bg-black/30 p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-medium">Builder {n.tag} <span className="font-normal text-[var(--lp-text-2)]">· Year {n.year} · {n.stacks.join(", ")}</span></p>
                   <span className="lp-tag inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5" style={{ borderColor: STATUS[n.evidence].hex, color: n.evidence === "self" ? "#A9B3C6" : STATUS[n.evidence].hex }}>

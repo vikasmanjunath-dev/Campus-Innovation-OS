@@ -115,7 +115,7 @@ export default function MentorHistoryPage() {
           Loading review history...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-hairline bg-fill space-y-2">
+        <div className="py-16 text-center rounded-xl border border-dashed border-hairline bg-fill space-y-2">
           <History className="h-8 w-8 text-ink-2 mx-auto" />
           <h3 className="text-sm font-bold text-ink">No Review Records Found</h3>
           <p className="text-xs text-ink-2">

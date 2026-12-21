@@ -1,0 +1,44 @@
+// Holds the page scores: starts the built app, runs Lighthouse on public pages, fails below the floors.
+// Usage: npm run build && npm run test:lighthouse   (set CHROME_PATH to use another Chrome)
+import { spawn, spawnSync } from "node:child_process";
+import { readFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const PORT = process.env.LH_PORT ?? "3131";
+const BASE = `http://localhost:${PORT}`;
+const PAGES = ["/login", "/signup", "/privacy", "/u/aarav-sharma"];
+// Performance varies with the machine; the other three do not.
+const FLOORS = { performance: 85, accessibility: 100, "best-practices": 95, seo: 100 };
+
+const chrome = process.env.CHROME_PATH ?? (await import("@playwright/test")).chromium.executablePath();
+const server = spawn("node", ["node_modules/next/dist/bin/next", "start", "-p", PORT], { stdio: "ignore", env: { ...process.env, NEXT_PUBLIC_DEMO_MODE: "true" } });
+const stop = () => server.kill();
+process.on("exit", stop);
+
+for (let i = 0; ; i++) {
+  try { if ((await fetch(`${BASE}/login`)).ok) break; } catch {}
+  if (i > 60) { console.error("server did not start"); process.exit(1); }
+  await new Promise((r) => setTimeout(r, 500));
+}
+
+const out = mkdtempSync(join(tmpdir(), "lh-"));
+let failed = 0;
+for (const path of PAGES) {
+  const file = join(out, `${path.replace(/\W+/g, "_")}.json`);
+  const run = spawnSync("node", ["node_modules/lighthouse/cli/index.js", BASE + path, "--quiet", "--only-categories=" + Object.keys(FLOORS).join(","), "--output=json", `--output-path=${file}`, `--chrome-flags=--headless=new --no-sandbox`], { env: { ...process.env, CHROME_PATH: chrome }, stdio: "ignore" });
+  let line;
+  try {
+    const { categories, audits } = JSON.parse(readFileSync(file, "utf8"));
+    const scores = Object.fromEntries(Object.keys(FLOORS).map((k) => [k, Math.round(categories[k].score * 100)]));
+    const low = Object.entries(FLOORS).filter(([k, floor]) => scores[k] < floor).map(([k]) => k);
+    if (low.length) failed++;
+    line = `${low.length ? "FAIL" : "ok  "} ${path} ${JSON.stringify(scores)} CLS ${audits["cumulative-layout-shift"].displayValue}${low.length ? " below: " + low.join(",") : ""}`;
+  } catch {
+    failed++;
+    line = `FAIL ${path} no report (exit ${run.status})`;
+  }
+  console.log(line);
+}
+stop();
+process.exit(failed ? 1 : 0);

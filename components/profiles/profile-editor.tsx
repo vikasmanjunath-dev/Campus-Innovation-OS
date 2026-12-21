@@ -324,9 +324,9 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           {/* Section 5: Institutional Visibility Controls */}
           <div className="rounded-xl border border-hairline bg-fill p-4 space-y-3">
             <div>
-              <h4 className="text-xs font-bold text-ink">
+              <h3 className="text-xs font-bold text-ink">
                 Institutional Visibility & Privacy Setting
-              </h4>
+              </h3>
               <p className="text-xs text-ink-2">
                 Choose who can view your profile information. Private by default.
               </p>

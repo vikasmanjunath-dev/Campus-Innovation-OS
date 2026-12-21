@@ -29,7 +29,6 @@ import {
   Award,
   Github,
   Linkedin,
-  Sparkles,
   Zap,
   FolderGit2,
   CheckCircle2,
@@ -102,7 +101,7 @@ export default function StudentDashboardPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 pb-10">
-      <section aria-labelledby="student-name" className="rounded-2xl bg-surface p-6 shadow-rest md:p-8">
+      <section aria-labelledby="student-name" className="rounded-xl bg-surface p-6 shadow-rest md:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
             <Avatar name={profile.displayName} size="lg" />
@@ -170,8 +169,6 @@ export default function StudentDashboardPage() {
         <ProfileEditor initialProfile={profile} />
       ) : (
         <div className="space-y-8">
-          <NextStepsCard key={all.length} onEditProfile={() => setActiveTab("edit_profile")} />
-          <DueMilestones />
           {/* Section: Achievements Modal Dialog */}
           {showAchievementModal && (
               <AchievementModal
@@ -206,7 +203,7 @@ export default function StudentDashboardPage() {
               {/* Project Card */}
               {isDemoMode ? (
               <Link href="/dashboard/student/projects/mock-project-aeromesh" className="block group">
-                <Card className="border border-hairline bg-surface hover:border-action/30 hover:shadow-rest transition-all duration-200 rounded-2xl overflow-hidden">
+                <Card className="border border-hairline bg-surface hover:border-action/30 hover:shadow-rest transition-all duration-200 rounded-xl overflow-hidden">
                   <CardHeader className="pb-3 border-b border-hairline bg-fill">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
@@ -314,6 +311,9 @@ export default function StudentDashboardPage() {
               </div>
             </div>
           </div>
+          {/* Last, so cards that appear after loading never push the content above them. */}
+          <NextStepsCard key={all.length} onEditProfile={() => setActiveTab("edit_profile")} />
+          <DueMilestones />
         </div>
       )}
     </div>

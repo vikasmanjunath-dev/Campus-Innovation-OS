@@ -85,12 +85,6 @@ const config: Config = {
         rest: "var(--shadow-rest), var(--highlight)",
         raised: "var(--shadow-raised), var(--highlight)",
       },
-      backgroundImage: {
-        "gradient-build": "var(--gradient-build)",
-        "gradient-mentor": "var(--gradient-mentor)",
-        "gradient-analytics": "var(--gradient-analytics)",
-        "gradient-launch": "var(--gradient-launch)",
-      },
       maxWidth: {
         container: "1120px",
       },

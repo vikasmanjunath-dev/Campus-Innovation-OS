@@ -25,9 +25,9 @@ export function ProjectHistoryTimeline({ history }: ProjectHistoryTimelineProps)
     <div className="space-y-4">
       <div className="flex items-center gap-2">
         <History className="h-4 w-4 text-link" />
-        <h4 className="text-xs font-bold text-ink uppercase tracking-wider">
+        <h3 className="text-xs font-bold text-ink uppercase tracking-wider">
           Approved Stage Transition History (Auditable)
-        </h4>
+        </h3>
       </div>
 
       <div className="relative pl-6 space-y-6 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-fill-3">

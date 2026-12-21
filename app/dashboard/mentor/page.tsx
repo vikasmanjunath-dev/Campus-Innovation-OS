@@ -23,7 +23,7 @@ import {
   FileText,
   ExternalLink,
   FolderGit2,
-  Sparkles,
+  Award,
   ArrowRight,
   ShieldCheck,
   History,
@@ -71,7 +71,7 @@ export default function MentorDashboardPage() {
 
   return (
     <div className="space-y-8">
-      <section aria-labelledby="mentor-name" className="rounded-2xl bg-surface p-6 shadow-rest md:p-8">
+      <section aria-labelledby="mentor-name" className="rounded-xl bg-surface p-6 shadow-rest md:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5">

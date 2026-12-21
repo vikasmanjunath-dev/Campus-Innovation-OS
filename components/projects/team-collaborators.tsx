@@ -22,7 +22,7 @@ import {
   Clock,
   CheckCircle2,
   Send,
-  Sparkles,
+  Award,
   ShieldAlert,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -156,9 +156,9 @@ export function TeamCollaborators({
       <CardContent className="pt-4 space-y-4">
         {/* Active Team Members List */}
         <div className="space-y-2.5">
-          <h4 className="text-xs font-bold uppercase tracking-wider text-ink-2">
+          <h3 className="text-xs font-bold uppercase tracking-wider text-ink-2">
             Active Members ({members.length})
-          </h4>
+          </h3>
           <div className="grid grid-cols-1 gap-3">
             {members.map((member) => (
               <div
@@ -207,10 +207,10 @@ export function TeamCollaborators({
         {/* Pending Invitations Section */}
         {invitations.length > 0 && (
           <div className="space-y-2 pt-2 border-t border-hairline">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-warning-ink flex items-center gap-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-warning-ink flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5" />
               <span>Pending Invitations ({invitations.filter((i) => i.status === "pending").length})</span>
-            </h4>
+            </h3>
             <div className="space-y-2">
               {invitations.map((inv) => (
                 <div
@@ -258,7 +258,7 @@ export function TeamCollaborators({
           <div className="rounded-xl border border-action/30 bg-action/10 p-4 space-y-4">
             <div className="flex items-center justify-between border-b border-action/30 pb-2">
               <div className="flex items-center gap-1.5 font-bold text-xs text-link">
-                <Sparkles className="h-4 w-4 text-link" />
+                <Award className="h-4 w-4 text-link" />
                 <span>Search & Invite Student Collaborators</span>
               </div>
               <Button

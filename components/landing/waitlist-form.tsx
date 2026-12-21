@@ -51,7 +51,7 @@ export function WaitlistForm() {
   return (
     <div className="max-w-xl">
       {state === "done" ? (
-        <p role="status" className="rounded-3xl bg-success-soft p-6 text-lg font-medium text-ink">{msg}</p>
+        <p role="status" className="rounded-xl bg-success-soft p-6 text-lg font-medium text-ink">{msg}</p>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-5" aria-label="Join the waitlist">
           <fieldset>

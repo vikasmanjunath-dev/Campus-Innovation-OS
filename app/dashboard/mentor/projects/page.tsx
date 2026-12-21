@@ -16,7 +16,7 @@ import {
   ExternalLink,
   Search,
   Layers,
-  Sparkles,
+  Award,
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
@@ -85,7 +85,7 @@ export default function MentorProjectsPage() {
           Loading assigned projects...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-hairline bg-fill space-y-2">
+        <div className="py-16 text-center rounded-xl border border-dashed border-hairline bg-fill space-y-2">
           <FolderGit2 className="h-8 w-8 text-ink-2 mx-auto" />
           <h3 className="text-sm font-bold text-ink">No Projects Found</h3>
           <p className="text-xs text-ink-2">

@@ -86,7 +86,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
         <div className="fixed inset-0 z-[150] flex items-start justify-center px-4 pt-[12svh]">
           <motion.div
             aria-hidden
-            className="absolute inset-0 bg-scrim backdrop-blur-sm"
+            className="absolute inset-0 bg-scrim"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -102,7 +102,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
             animate={reduce ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.98 }}
             transition={reduce ? { duration: 0.15 } : spring.sheet}
-            className="glass relative w-full max-w-xl overflow-hidden rounded-2xl shadow-raised"
+            className="glass relative w-full max-w-xl overflow-hidden rounded-xl shadow-raised"
           >
             <div className="flex items-center gap-3 border-b border-hairline px-5">
               <Search aria-hidden className="h-5 w-5 shrink-0 text-ink-2" strokeWidth={1.75} />

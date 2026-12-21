@@ -11,7 +11,7 @@ export default async function VerifyEmailPage({ searchParams }: { searchParams: 
     <AuthShell eyebrow="One last step">
       <Card className="text-center">
         <CardHeader className="items-center gap-3 p-8 pb-4">
-          <div className={`flex h-16 w-16 items-center justify-center rounded-[22px] ${failed ? "bg-danger-soft text-danger-ink" : "bg-action/10 text-link"}`}>
+          <div className={`flex h-16 w-16 items-center justify-center rounded-xl ${failed ? "bg-danger-soft text-danger-ink" : "bg-action/10 text-link"}`}>
             {failed ? <AlertCircle aria-hidden className="h-7 w-7" strokeWidth={1.75} /> : <MailCheck aria-hidden className="h-7 w-7" strokeWidth={1.75} />}
           </div>
           <h1 className="font-display text-3xl font-bold tracking-[-0.026em] text-ink">

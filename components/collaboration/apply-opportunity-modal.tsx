@@ -6,7 +6,7 @@ import { applyForOpportunityAction } from "@/lib/collaboration/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { X, Send, ShieldAlert, CheckCircle2, Sparkles } from "lucide-react";
+import { X, Send, ShieldAlert, CheckCircle2, Award } from "lucide-react";
 import { attempt } from "@/lib/attempt";
 
 interface ApplyOpportunityModalProps {
@@ -55,7 +55,7 @@ export function ApplyOpportunityModal({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-action/10 text-link">
-              <Sparkles className="h-4 w-4" />
+              <Award className="h-4 w-4" />
             </div>
             <div>
               <CardTitle className="text-base font-bold text-ink">

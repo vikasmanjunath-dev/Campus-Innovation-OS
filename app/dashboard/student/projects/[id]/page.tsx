@@ -163,7 +163,7 @@ export default function ProjectWorkspacePage() {
       </div>
 
       {/* Project Workspace Header */}
-      <div className="rounded-2xl bg-surface p-6 shadow-rest md:p-8 space-y-4">
+      <div className="rounded-xl bg-surface p-6 shadow-rest md:p-8 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">

@@ -18,7 +18,6 @@ import {
   ArrowLeft,
   ShieldCheck,
   Clock,
-  Sparkles,
 } from "lucide-react";
 
 export default function StudentAchievementsPage() {
@@ -171,7 +170,7 @@ export default function StudentAchievementsPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-ink flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-link" />
+            <Award className="h-4 w-4 text-link" />
             <span>Recorded Credentials & Evidence</span>
           </h2>
           <span className="text-xs text-ink-2">

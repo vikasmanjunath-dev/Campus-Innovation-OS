@@ -6,7 +6,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { Users, Clock, Send, Sparkles, Briefcase } from "lucide-react";
+import { Users, Clock, Send, Award, Briefcase } from "lucide-react";
 import { formatDate } from "@/lib/format";
 
 interface OpportunityCardProps {

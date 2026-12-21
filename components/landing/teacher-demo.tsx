@@ -74,7 +74,7 @@ export function TeacherDemo() {
                 aria-pressed={sel === x.id}
                 aria-label={`${teamName(x)}, ${x.title}, ${STATUS_LABEL[s]}`}
                 onClick={() => { setSel(x.id); setNudge(false); focusNode(x.id); }}
-                className={cn("flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-2xl border transition-all duration-150", sel === x.id ? "border-[var(--aud)] bg-white/10" : "border-[var(--lp-line)] hover:bg-white/5", dim && "opacity-35")}
+                className={cn("flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-xl border transition-all duration-150", sel === x.id ? "border-[var(--aud)] bg-white/10" : "border-[var(--lp-line)] hover:bg-white/5", dim && "opacity-35")}
               >
                 <Icon aria-hidden className={cn("h-4 w-4", TONE[s])} />
                 <span className="lp-tag">{String(x.id + 1).padStart(2, "0")}</span>
@@ -84,7 +84,7 @@ export function TeacherDemo() {
         })}
       </ul>
 
-      <div className="rounded-2xl border border-[var(--lp-line)] bg-black/30 p-4 sm:p-5">
+      <div className="rounded-xl border border-[var(--lp-line)] bg-black/30 p-4 sm:p-5">
         <div className="flex items-center gap-4">
           <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${p.done} of ${MILESTONES.length} milestones signed off`} className="shrink-0">
             <circle cx="32" cy="32" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="6" />

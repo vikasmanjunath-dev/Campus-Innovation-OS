@@ -41,16 +41,6 @@
   --danger-soft: rgba(255, 59, 48, 0.1);
   --danger-line: rgba(200, 0, 20, 0.28);
 
-  /* Brand gradients (fixed roles) */
-  --sunrise-1: #ffd60a;
-  --sunrise-2: #ff9f0a;
-  --sunrise-3: #ff7a45;
-  --sunrise-4: #ff5e7e;
-  --gradient-build: linear-gradient(135deg, #0a84ff, #5e5ce6);
-  --gradient-mentor: linear-gradient(135deg, #30d158, #64d2ff);
-  --gradient-analytics: linear-gradient(135deg, #bf5af2, #ff375f);
-  --gradient-launch: conic-gradient(from 180deg, #ffd60a, #ff9f0a, #ff375f, #bf5af2, #0a84ff, #ffd60a);
-  --mesh-opacity: 0.7;
 
   /* Glass */
   --glass: rgba(251, 251, 253, 0.72);
@@ -113,14 +103,6 @@
   --danger-line: rgba(255, 128, 120, 0.34);
 
   /* same hues at ~85% brightness */
-  --sunrise-1: #d9b608;
-  --sunrise-2: #d98709;
-  --sunrise-3: #d96839;
-  --sunrise-4: #d9506b;
-  --gradient-build: linear-gradient(135deg, #0971d9, #504fc3);
-  --gradient-mentor: linear-gradient(135deg, #29b24b, #55b3d9);
-  --gradient-analytics: linear-gradient(135deg, #a24cce, #d92f51);
-  --mesh-opacity: 0.35;
 
   --glass: rgba(28, 28, 30, 0.72);
   --glass-solid: rgb(28, 28, 30);

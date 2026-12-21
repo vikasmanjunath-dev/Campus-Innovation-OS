@@ -25,7 +25,7 @@ export function ShipPanel() {
       <h3 className="font-display text-xl font-bold">Lab asset tracker · ready to ship</h3>
       <ul className="space-y-2.5">
         {ROWS.map((r, i) => (
-          <li key={r.what} className="lp-in flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--lp-line)] bg-black/30 p-4" style={{ ["--i" as string]: i + 1 }}>
+          <li key={r.what} className="lp-in flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--lp-line)] bg-black/30 p-4" style={{ ["--i" as string]: i + 1 }}>
             <div>
               <p className="font-medium">{r.what}</p>
               <p className="text-sm text-[var(--lp-text-2)]">{r.detail}</p>

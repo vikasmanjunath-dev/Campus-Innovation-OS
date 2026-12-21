@@ -18,7 +18,7 @@ export function Avatar({ name, size = "md", className, ...props }: AvatarProps) 
       role="img"
       aria-label={name}
       className={cn(
-        "relative flex shrink-0 select-none items-center justify-center rounded-full bg-gradient-build font-semibold text-white",
+        "relative flex shrink-0 select-none items-center justify-center rounded-full bg-action font-semibold text-white",
         SIZES[size],
         className
       )}

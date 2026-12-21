@@ -23,7 +23,7 @@ export function switchTo(a: Audience, e?: React.MouseEvent) {
 function AudienceSwitch() {
   const aud = useAudience();
   return (
-    <nav aria-label="Choose your view" className="inline-flex rounded-full border border-[var(--lp-line)] bg-black/40 p-1 backdrop-blur-md">
+    <nav aria-label="Choose your view" className="inline-flex rounded-full border border-[var(--lp-line)] bg-black/40 p-1">
       {AUDIENCES.map((a) => (
         <a
           key={a}
@@ -76,7 +76,7 @@ export function Hero() {
   const m = AUDIENCE_META[aud];
   return (
     <section id="intro-hero" aria-labelledby="hero-title" className="relative flex min-h-[calc(100svh-52px)] items-center">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#04060b]/85 via-[#04060b]/45 to-transparent" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden />
       <div className="mx-auto grid w-full max-w-[1240px] items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.25fr_1fr]">
         <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
