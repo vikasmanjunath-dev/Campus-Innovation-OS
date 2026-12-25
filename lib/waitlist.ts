@@ -16,6 +16,14 @@ export type WaitlistInput = z.infer<typeof WaitlistSchema>;
 
 const hits = new Map<string, number[]>();
 /** Small in-memory limiter: 5 submissions per 10 minutes per client. Resets on deploy; good enough for a waitlist. */
+/**
+ * Who to count a request against. A caller can put anything at the start of x-forwarded-for, so only
+ * the address the nearest proxy set (x-real-ip) or appended (the last entry) is used.
+ */
+export function clientKey(headers: Headers): string {
+  return headers.get("x-real-ip")?.trim() || headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
+}
+
 export function rateLimited(key: string, now = Date.now(), max = Number(process.env.WAITLIST_RATE_MAX) || 5, windowMs = 600_000): boolean {
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= max) {
