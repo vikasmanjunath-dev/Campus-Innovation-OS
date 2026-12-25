@@ -3,17 +3,25 @@
 import { formatDate } from "@/lib/format";
 import * as React from "react";
 import Link from "next/link";
+import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
 import { getAllNotificationsAction, markNotificationsReadAction, type NotificationItem } from "@/lib/notifications/actions";
 
 export default function NotificationsPage() {
   const [items, setItems] = React.useState<NotificationItem[] | null>(null);
   const [unreadOnly, setUnreadOnly] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
 
   const load = React.useCallback(() => {
     getAllNotificationsAction().then(setItems);
   }, []);
   React.useEffect(load, [load]);
+
+  const markAll = async () => {
+    const result = await attempt(() => markNotificationsReadAction());
+    setError(result.success ? null : result.error ?? "Could not mark your notifications as read.");
+    if (result.success) load();
+  };
 
   const unread = items?.filter((n) => !n.read_at).length ?? 0;
   const shown = items?.filter((n) => !unreadOnly || !n.read_at) ?? [];
@@ -27,11 +35,12 @@ export default function NotificationsPage() {
             <input type="checkbox" checked={unreadOnly} onChange={(e) => setUnreadOnly(e.target.checked)} />
             Unread only
           </label>
-          <Button size="sm" variant="secondary" disabled={!unread} onClick={() => markNotificationsReadAction().then(load)}>
+          <Button size="sm" variant="secondary" disabled={!unread} onClick={markAll}>
             Mark all read
           </Button>
         </div>
       </div>
+      {error && <p role="alert" className="text-sm text-ink">{error}</p>}
       {items === null && <p className="text-sm text-ink-2">Loading…</p>}
       {items !== null && shown.length === 0 && <p className="text-sm text-ink-2">Nothing to show.</p>}
       <ul className="divide-y divide-hairline">
