@@ -41,12 +41,16 @@ export async function getAchievementQueueAction(): Promise<PendingAchievement[]>
   } = await supabase.auth.getUser();
   if (!user) return [];
 
-  const { data: roles } = await supabase
+  const { data: roles, error: rolesError } = await supabase
     .from("memberships")
     .select("department_id")
     .eq("user_id", user.id)
     .eq("status", "active")
     .in("role", ["mentor", "department_admin", "platform_admin"]);
+  if (rolesError) {
+    console.error("getAchievementQueue roles:", rolesError.message);
+    throw new Error("Could not load achievements.");
+  }
   if (!roles?.length) return [];
 
   const { data, error } = await supabase
