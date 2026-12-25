@@ -198,14 +198,14 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-233 | tests for user-menu | P2 | ⬜ | happy, empty and error paths |
 | T-234 | tests for password actions | P2 | ⬜ | happy, empty and error paths |
 | T-235 | tests for achievement-review-list | P2 | ⬜ | happy, empty and error paths |
-| T-236 | tests for review-decision-modal | P2 | ⬜ | happy, empty and error paths |
+| T-236 | tests for review-decision-modal | P2 | ✅ | happy, empty and error paths |
 | T-237 | tests for notification-bell | P2 | ⬜ | happy, empty and error paths |
 | T-238 | tests for department requirements actions | P2 | ⬜ | happy, empty and error paths |
 | T-239 | tests for waitlist-form | P2 | ⬜ | happy, empty and error paths |
 | T-240 | tests for landing teacher demo | P2 | ⬜ | happy, empty and error paths |
 | T-241 | tests for landing dive and root | P2 | ⬜ | happy, empty and error paths |
 | T-242 | tests for scene store | P2 | ⬜ | happy, empty and error paths |
-| T-243 | tests for collaboration actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-243 | tests for collaboration actions (live paths) | P2 | ✅ | happy, empty and error paths |
 | T-244 | tests for profile actions (live paths) | P2 | ⬜ | happy, empty and error paths |
 | T-245 | tests for project actions (live paths) | P2 | ⬜ | happy, empty and error paths |
 | T-246 | tests for department actions (live paths) | P2 | ⬜ | happy, empty and error paths |
