@@ -119,7 +119,7 @@ export async function createDepartmentAction(input: { name: string; code: string
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const { data: mine } = await supabase
+  const { data: mine, error: mineError } = await supabase
     .from("memberships")
     .select("institution_id")
     .eq("user_id", user?.id ?? "00000000-0000-0000-0000-000000000000")
@@ -127,6 +127,7 @@ export async function createDepartmentAction(input: { name: string; code: string
     .eq("status", "active")
     .limit(1)
     .maybeSingle();
+  if (mineError) return { success: false, error: "Could not check your role. Try again." };
   if (!mine) return { success: false, error: "Only a platform administrator can add departments." };
   const { error } = await supabase.from("departments").insert({ institution_id: mine.institution_id, name, code });
   if (error) return { success: false, error: error.code === "23505" ? "That code is already used." : dbMessage(error) };
