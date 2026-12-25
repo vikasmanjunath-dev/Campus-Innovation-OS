@@ -102,3 +102,5 @@ Status: [ ] todo, [x] done, [!] blocked on owner
 - [x] B082 student profile card squeezed at laptop width
 - [x] B083 achievements column squeezed at laptop width
 - [ ] B084 check other dashboards at 1024-1280px for the same squeeze
+- [x] B085 noUncheckedIndexedAccess on (TRACKER T-250..T-258)
+- [x] B086 root loading state (T-269)
