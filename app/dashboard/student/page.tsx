@@ -101,7 +101,7 @@ export default function StudentDashboardPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-8 pb-10">
       <section aria-labelledby="student-name" className="rounded-xl bg-surface p-6 shadow-rest md:p-8">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-6 xl:flex-row xl:items-center">
           <div className="flex items-start gap-4">
             <Avatar name={profile.displayName} size="lg" />
             <div className="min-w-0 space-y-2">
@@ -134,7 +134,7 @@ export default function StudentDashboardPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-fill px-3 py-1.5 text-sm text-ink-2">
               {profile.visibility === "public" ? (
                 <Globe aria-hidden className="h-4 w-4" strokeWidth={1.75} />
@@ -180,9 +180,9 @@ export default function StudentDashboardPage() {
           )}
 
           {/* Grid Layout: Projects and Achievements */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
             {/* Left: Projects Pipeline */}
-            <div className="lg:col-span-2 space-y-4">
+            <div className="xl:col-span-2 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-base font-bold text-ink tracking-tight flex items-center gap-2">

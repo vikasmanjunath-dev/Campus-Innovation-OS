@@ -56,7 +56,7 @@ export function Topbar() {
       </div>
 
       <div className="flex items-center gap-1 sm:gap-2">
-        {isDemoMode && <RoleSwitcher role={role} className="hidden lg:inline-flex" />}
+        {isDemoMode && <RoleSwitcher role={role} className="hidden xl:inline-flex" />}
         <button
           type="button"
           onClick={openCommandPalette}

@@ -204,4 +204,4 @@ All documents are listed in [INDEX.md](INDEX.md). Checks: [docs/TESTING.md](docs
 
 ## UI/UX audit
 
-See [docs/LANDING.md](docs/LANDING.md) for the 3D landing page: score table, flags, edit guide, results and gaps, and [docs/UI_AUDIT.md](docs/UI_AUDIT.md) for the audit, what was fixed, what was verified, and what remains. Useful commands: `npm run test:contrast`, `npm test`, `npm run test:e2e`.
+See [docs/LANDING.md](docs/LANDING.md) for the 3D landing page: score table, flags, edit guide, results and gaps, and [docs/UI_AUDIT.md](docs/UI_AUDIT.md) for the audit, what was fixed, what was verified, and what remains. Useful commands: `npm run test:contrast`, `npm test`, `npm run test:coverage`, `npm run test:e2e`. Colour tokens live in `app/tokens.css`; the app's style is flat (no gradients, glass or glow).

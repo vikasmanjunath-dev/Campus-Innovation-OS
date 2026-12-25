@@ -103,16 +103,6 @@
     border-radius: 12px;
   }
 
-  /* Horizontal rails: edge fades + scroll snap */
-  .rail {
-    display: flex;
-    gap: 24px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail > * { scroll-snap-align: center; flex: none; }
 
   /* Visually hidden (but readable by assistive tech) */
   .sr-only-focusable:not(:focus):not(:focus-within) {
@@ -155,7 +145,6 @@
     transition-property: opacity, background-color, color, border-color !important;
     scroll-behavior: auto !important;
   }
-  .skeleton::after { animation: none !important; display: none; }
 }
 
 /* ── Landing motion: CSS-first so text renders before (and without) JavaScript. */
