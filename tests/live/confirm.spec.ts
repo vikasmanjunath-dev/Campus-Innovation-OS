@@ -27,7 +27,7 @@ test("confirm the email address, then sign in", async ({ page, request }) => {
       const list = await (await request.get(`${mail}/api/v1/search?query=to:${email}`)).json();
       if (!list.messages?.length) return "";
       const message = await (await request.get(`${mail}/api/v1/message/${list.messages[0].ID}`)).json();
-      link = String(message.HTML).match(/href="([^"]*verify[^"]*)"/)?.[1].replace(/&amp;/g, "&") ?? "";
+      link = String(message.HTML).match(/href="([^"]*verify[^"]*)"/)?.[1]!.replace(/&amp;/g, "&") ?? "";
       return link;
     })
     .not.toBe("");

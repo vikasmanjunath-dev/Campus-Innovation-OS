@@ -39,7 +39,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
           <Tooltip
             content={({ active, payload }) => {
               if (active && payload && payload.length) {
-                const item = payload[0].payload;
+                const item = payload[0]!.payload;
                 const pct = total > 0 ? Math.round((item.count / total) * 100) : 0;
                 return (
                   <div className="rounded-lg border border-hairline bg-surface p-2.5 shadow-rest text-xs space-y-0.5">

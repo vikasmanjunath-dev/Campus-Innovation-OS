@@ -29,7 +29,7 @@ test.describe("Accessibility (axe, WCAG 2.1 A/AA)", () => {
         await expect
           .poll(async () => {
             const res = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
-            return res.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 100)}`);
+            return res.violations.map((v) => `${v.id}: ${v.nodes[0]!.html.slice(0, 100)}`);
           }, { timeout: 15_000 })
           .toEqual([]);
       });

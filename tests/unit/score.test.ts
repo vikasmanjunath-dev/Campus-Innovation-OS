@@ -8,11 +8,11 @@ import { isLowEndGpu } from "@/lib/scene/capability";
 
 const lum = (hex: string) => {
   const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
 };
 const ratio = (a: string, b: string) => {
   const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
-  return (x + 0.05) / (y + 0.05);
+  return (x! + 0.05) / (y! + 0.05);
 };
 
 describe("scene score", () => {
@@ -27,15 +27,15 @@ describe("scene score", () => {
     expect(GATES[0].p[0]).toBe(INTRO_RANGE[1]);
     GATES.forEach((g, i) => {
       expect(g.p[1]).toBeGreaterThan(g.p[0]);
-      if (i) expect(g.p[0]).toBe(GATES[i - 1].p[1]);
+      if (i) expect(g.p[0]).toBe(GATES[i - 1]!.p[1]);
     });
-    expect(GATES[GATES.length - 1].p[1]).toBe(1);
+    expect(GATES[GATES.length - 1]!.p[1]).toBe(1);
   });
 
   it("camera keys are sorted, start at 0, end at 1, and gates sit in front of the camera dwell", () => {
-    expect(CAMERA_KEYS[0].p).toBe(0);
-    expect(CAMERA_KEYS[CAMERA_KEYS.length - 1].p).toBe(1);
-    CAMERA_KEYS.forEach((k, i) => i && expect(k.p).toBeGreaterThan(CAMERA_KEYS[i - 1].p));
+    expect(CAMERA_KEYS[0]!.p).toBe(0);
+    expect(CAMERA_KEYS[CAMERA_KEYS.length - 1]!.p).toBe(1);
+    CAMERA_KEYS.forEach((k, i) => i && expect(k.p).toBeGreaterThan(CAMERA_KEYS[i - 1]!.p));
     GATES.forEach((g) => {
       const dwell = CAMERA_KEYS.find((k) => Math.abs(k.p - (g.p[0] + g.p[1]) / 2) < 0.03 && k.side === 1)!;
       expect(dwell, `dwell key for gate ${g.n}`).toBeTruthy();
@@ -105,7 +105,7 @@ describe("scene score", () => {
 describe("sample constellation", () => {
   it("is deterministic, within the node budget, and uses no real names", () => {
     expect(NODES).toHaveLength(CONSTELLATION.count);
-    expect(NODES[5].tag).toMatch(/^[A-Z]\d{2}$/);
+    expect(NODES[5]!.tag).toMatch(/^[A-Z]\d{2}$/);
     expect(new Set(NODES.map((n) => n.tag)).size).toBe(NODES.length);
     expect(NODES.some((n) => n.evidence === "verified")).toBe(true);
   });

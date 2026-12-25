@@ -14,7 +14,7 @@ export function getNextStage(current: LifecycleStage): LifecycleStage | null {
   if (currentIndex === -1 || currentIndex >= STAGES_ORDER.length - 1) {
     return null;
   }
-  return STAGES_ORDER[currentIndex + 1];
+  return STAGES_ORDER[currentIndex + 1]!;
 }
 
 /**

@@ -468,7 +468,7 @@ export async function exportMyDataAction(): Promise<{ filename: string; json: st
         .catch((error) => { reading = table; throw error; });
     }));
     // What others wrote about the user's work is their data too.
-    const ids = (key: string) => own[key].map((row) => row.id);
+    const ids = (key: string) => own[key]!.map((row) => row.id);
     reading = "reviews";
     received = await fetchAllByIds<{ id: string }>([...ids("stage_requests"), ...ids("achievements")], (chunk, from, to) =>
       supabase.from("reviews").select("*").in("target_id", chunk).order("id").range(from, to));

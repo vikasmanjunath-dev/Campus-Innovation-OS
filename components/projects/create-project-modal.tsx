@@ -126,7 +126,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
     );
 
   const next = async () => {
-    if (await trigger([...STEPS[step].fields])) setStep((s) => s + 1);
+    if (await trigger([...STEPS[step]!.fields])) setStep((s) => s + 1);
   };
 
   const onSubmit = async (data: ProjectCreationInput) => {
@@ -165,7 +165,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
       onClose={() => onCancel?.()}
       dismissible={!submitting}
       title="New project"
-      description={`Step ${step + 1} of ${STEPS.length} · ${STEPS[step].title}`}
+      description={`Step ${step + 1} of ${STEPS.length} · ${STEPS[step]!.title}`}
       footer={
         <div className="space-y-3">
           <div className="min-h-[1rem] text-xs text-ink-2" aria-live="polite">

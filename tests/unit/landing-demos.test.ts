@@ -51,7 +51,7 @@ describe("teacher class", () => {
     expect(statusOf({ id: 0, title: "t", done: 2, lastCommitDays: 1, blocker: null })).toBe("on-track");
   });
   it("nudge text names the next milestone and keeps sentences short", () => {
-    const t = nudgeText(CLASS[2]);
+    const t = nudgeText(CLASS[2]!);
     expect(t).toContain("Review 1");
     expect(t).toContain("9 days ago");
     for (const s of t.split(/(?<=[.?])\s/)) expect(s.split(/\s+/).length).toBeLessThanOrEqual(18);

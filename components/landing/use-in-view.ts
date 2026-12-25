@@ -14,7 +14,7 @@ export function useInView<T extends HTMLElement>(threshold = 0.3) {
     }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        if (e!.isIntersecting) {
           setOn(true);
           io.disconnect();
         }

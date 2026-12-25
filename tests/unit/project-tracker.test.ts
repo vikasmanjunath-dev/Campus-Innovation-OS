@@ -44,7 +44,7 @@ describe("Milestone 4: Idea-to-Impact Lifecycle Tracker", () => {
       const result = projectCreationSchema.safeParse(invalidProject);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toContain("minimum 20 characters");
+        expect(result.error.issues[0]!.message).toContain("minimum 20 characters");
       }
     });
 

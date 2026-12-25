@@ -50,10 +50,10 @@ export function useFocusTrap(active: boolean, container: React.RefObject<HTMLEle
       const current = document.activeElement as HTMLElement | null;
       if (e.shiftKey && (current === first || !node.contains(current))) {
         e.preventDefault();
-        last.focus();
+        last!.focus();
       } else if (!e.shiftKey && (current === last || !node.contains(current))) {
         e.preventDefault();
-        first.focus();
+        first!.focus();
       }
     };
     document.addEventListener("keydown", onKeyDown, true);

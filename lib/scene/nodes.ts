@@ -51,7 +51,7 @@ function build(): SampleNode[] {
     const stacks: Stack[] = [];
     while (stacks.length < n) {
       const s2 = STACKS[Math.floor(r() * STACKS.length)];
-      if (!stacks.includes(s2)) stacks.push(s2);
+      if (!stacks.includes(s2!)) stacks.push(s2!);
     }
     out.push({
       i,
@@ -60,7 +60,7 @@ function build(): SampleNode[] {
       z: cz + sz * rad * s * Math.sin(th),
       evidence,
       stacks,
-      year: YEARS[Math.floor(r() * YEARS.length)],
+      year: YEARS[Math.floor(r() * YEARS.length)]!,
       tag: `${String.fromCharCode(65 + (i % 26))}${String(Math.floor(i / 26) + 1).padStart(2, "0")}`,
     });
   }

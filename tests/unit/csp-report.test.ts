@@ -9,7 +9,7 @@ describe("CSP report endpoint", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const res = await post(JSON.stringify({ "csp-report": { "violated-directive": "img-src", "blocked-uri": "https://a.test/p?token=1" } }));
     expect(res.status).toBe(204);
-    expect(warn.mock.calls[0][1]).not.toContain("token");
+    expect(warn.mock.calls[0]![1]).not.toContain("token");
     warn.mockRestore();
   });
   it("refuses an oversized body, with or without a declared length", async () => {

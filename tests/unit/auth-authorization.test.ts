@@ -32,7 +32,7 @@ describe("Milestone 2: Authentication & Authorization Security Rules", () => {
       const result = signupSchema.safeParse(maliciousAdminAttempt);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toContain("Only student or faculty mentor roles");
+        expect(result.error.issues[0]!.message).toContain("Only student or faculty mentor roles");
       }
     });
 

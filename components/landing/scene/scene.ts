@@ -191,7 +191,7 @@ export function mountScene(container: HTMLElement, hooks: SceneHooks): { dispose
       new ShaderMaterial({
         vertexShader: VERT_UV,
         fragmentShader: FRAG_GATE,
-        uniforms: { uTime, uAccent, uActive: gateActive[gi] },
+        uniforms: { uTime, uAccent, uActive: gateActive[gi]! },
         transparent: true,
         depthWrite: false,
         blending: AdditiveBlending,
@@ -207,7 +207,7 @@ export function mountScene(container: HTMLElement, hooks: SceneHooks): { dispose
       new ShaderMaterial({
         vertexShader: VERT_UV,
         fragmentShader: FRAG_HALO,
-        uniforms: { uTime, uAccent, uActive: gateActive[gi], uR: { value: GATE_RADIUS } },
+        uniforms: { uTime, uAccent, uActive: gateActive[gi]!, uR: { value: GATE_RADIUS } },
         transparent: true,
         depthWrite: false,
         blending: AdditiveBlending,
@@ -324,10 +324,10 @@ export function mountScene(container: HTMLElement, hooks: SceneHooks): { dispose
       for (let j = 0; j < N; j++) {
         if (j === i || j === CONSTELLATION.igniteIndex) continue;
         const b = NODES[j];
-        d.push([(a.x - b.x) ** 2 + (a.y - b.y) ** 2 + (a.z - b.z) ** 2, j]);
+        d.push([(a!.x - b!.x) ** 2 + (a!.y - b!.y) ** 2 + (a!.z - b!.z) ** 2, j]);
       }
       d.sort((u, v) => u[0] - v[0]);
-      for (const [, j] of d.slice(0, 2)) if (i < j || !seg.length) seg.push(a.x, a.y, a.z, NODES[j].x, NODES[j].y, NODES[j].z);
+      for (const [, j] of d.slice(0, 2)) if (i < j || !seg.length) seg.push(a!.x, a!.y, a!.z, NODES[j]!.x, NODES[j]!.y, NODES[j]!.z);
     }
     const g = own(new BufferGeometry());
     g.setAttribute("position", new BufferAttribute(new Float32Array(seg), 3));
@@ -414,13 +414,13 @@ export function mountScene(container: HTMLElement, hooks: SceneHooks): { dispose
         if (dpr <= PERF.dprFloor) continue;
         dpr = PERF.dprFloor;
         renderer.setPixelRatio(dpr);
-        dustMat.uniforms.uPx.value = dpr;
-        branchMat.uniforms.uPx.value = dpr;
+        dustMat.uniforms.uPx!.value = dpr;
+        branchMat.uniforms.uPx!.value = dpr;
         resize();
       } else if (step === "particles") {
         dustGeo.setDrawRange(0, Math.floor(PERF.dustCount / 2));
       }
-      setDegrade(step);
+      setDegrade(step!);
       if (step === "calm") {
         stop();
         hooks.onCalm("frame-guard");
@@ -477,7 +477,7 @@ export function mountScene(container: HTMLElement, hooks: SceneHooks): { dispose
     GATES.forEach((g, gi) => {
       const centre = (g.p[0] + g.p[1]) / 2;
       const target = clamp(1 - Math.abs(ps - centre) / 0.13);
-      gateActive[gi].value += (target - gateActive[gi].value) * (1 - Math.exp(-dt * 6));
+      gateActive[gi]!.value += (target - gateActive[gi]!.value) * (1 - Math.exp(-dt * 6));
     });
     uFill.value = clamp(localProgress(ps, 3) * 1.25);
     branchGeo.setDrawRange(0, Math.floor(BRANCH_COUNT * clamp(localProgress(ps, 2) * 1.3)));
@@ -508,19 +508,19 @@ export function mountScene(container: HTMLElement, hooks: SceneHooks): { dispose
     for (let n = 0; n < N; n++) {
       const isIgnite = n === CONSTELLATION.igniteIndex;
       const target = isIgnite ? ign : mask[n];
-      glow[n] += (target - glow[n]) * k;
+      glow[n]! += (target! - glow[n]!) * k;
       const g = glow[n];
-      let s = isIgnite ? 0.001 + g * 1.6 : 0.5 + g * 0.95;
+      let s = isIgnite ? 0.001 + g! * 1.6 : 0.5 + g! * 0.95;
       if (n === state.focus.id) s += 1.1 * Math.exp(-(time - focusT0) * 2.2);
       if (isIgnite && ign) s += 0.9 * Math.exp(-(time - igniteT0) * 2.5);
       const nd = NODES[n];
-      dummy.position.set(nd.x, nd.y, nd.z);
+      dummy.position.set(nd!.x, nd!.y, nd!.z);
       dummy.scale.setScalar(s);
       dummy.updateMatrix();
       nodes.setMatrixAt(n, dummy.matrix);
-      const br = 0.18 + g * 0.55;
+      const br = 0.18 + g! * 0.55;
       const rgb = isIgnite ? ([accentNow.x, accentNow.y, accentNow.z] as const) : baseRgb[n];
-      tmpCol.setRGB(rgb[0] * br + accentNow.x * 0.28 * g * g, rgb[1] * br + accentNow.y * 0.28 * g * g, rgb[2] * br + accentNow.z * 0.28 * g * g);
+      tmpCol.setRGB(rgb![0] * br + accentNow.x * 0.28 * g! * g!, rgb![1] * br + accentNow.y * 0.28 * g! * g!, rgb![2] * br + accentNow.z * 0.28 * g! * g!);
       nodes.setColorAt(n, tmpCol);
     }
     nodes.instanceMatrix.needsUpdate = true;

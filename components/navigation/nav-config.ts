@@ -99,7 +99,7 @@ export function roleFromPath(pathname: string): RoleConfig {
   return (
     ROLES.find((r) => r.key !== "student" && pathname.startsWith(`/dashboard/${r.key}`)) ??
     ROLES[0]
-  );
+  )!;
 }
 
 /** A nav item is active on its own page and on its children (e.g. a project detail under Projects). */

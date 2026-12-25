@@ -40,7 +40,7 @@ describe("project activity", () => {
   it("takes the newest of edits, requests, milestones and feedback", () => {
     const project = { id: "p", title: "T", current_stage: "idea" as const, status: "active", technology_stack: [], created_by: "s", mentor_id: null, updated_at: "2026-01-01T00:00:00Z" };
     const rows = { projects: [project], members: [], achievements: [], reviews: [], profiles: [], evidence: [], requests: [], milestones: [{ project_id: "p", created_at: "2026-02-01T00:00:00Z", done_at: null }], feedback: [{ project_id: "p", created_at: "2026-03-01T00:00:00Z" }] };
-    expect(buildReport(rows, "all").projects[0].last_activity).toBe("2026-03-01T00:00:00.000Z");
+    expect(buildReport(rows, "all").projects[0]!.last_activity).toBe("2026-03-01T00:00:00.000Z");
   });
 });
 

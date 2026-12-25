@@ -52,7 +52,7 @@ export function StageDistributionChart({ data }: StageDistributionChartProps) {
             cursor={{ fill: "var(--fill)" }}
             content={({ active, payload }) => {
               if (active && payload && payload.length) {
-                const item = payload[0].payload;
+                const item = payload[0]!.payload;
                 return (
                   <div className="rounded-lg border border-hairline bg-surface p-2.5 shadow-rest text-xs space-y-1">
                     <p className="font-bold text-ink">{item.name}</p>

@@ -8,14 +8,14 @@ export function GateSection({ n, children }: { n: 1 | 2 | 3 | 4 | 5; children: R
     <section id={`gate-${n}`} aria-labelledby={`gate-${n}-title`} tabIndex={-1} className="relative scroll-mt-14 outline-none">
       <div className="mx-auto grid min-h-svh max-w-[1240px] content-center gap-x-10 gap-y-6 px-5 py-20 sm:px-8 lg:grid-cols-[5fr_7fr] lg:py-24">
         <header className="order-1 lg:col-start-2 lg:row-start-1">
-          <p className="lp-tag aud-text">{c.eyebrow}</p>
+          <p className="lp-tag aud-text">{c!.eyebrow}</p>
           <h2 id={`gate-${n}-title`} className="mt-3 text-balance font-display text-[clamp(30px,4.2vw,52px)] font-bold leading-[1.06] tracking-[-0.02em]">
-            {c.title}
+            {c!.title}
           </h2>
-          <p className="mt-3 max-w-xl text-lg text-[var(--lp-text-2)]">{c.text}</p>
+          <p className="mt-3 max-w-xl text-lg text-[var(--lp-text-2)]">{c!.text}</p>
           <p className="mt-3 max-w-xl rounded-lg bg-[var(--lp-fill,rgba(127,127,127,.12))] px-3 py-2 text-sm text-[var(--lp-text-2)]">
             <span className="font-semibold text-[var(--lp-text)]">Limit. </span>
-            {c.limit}
+            {c!.limit}
           </p>
         </header>
         {children}
