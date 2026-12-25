@@ -193,11 +193,11 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-228 | tests for profile-editor | P2 | ⬜ | happy, empty and error paths |
 | T-229 | tests for achievement-modal | P2 | ⬜ | happy, empty and error paths |
 | T-230 | tests for theme-provider | P2 | ⬜ | happy, empty and error paths |
-| T-231 | tests for membership-roster | P2 | ⬜ | happy, empty and error paths |
+| T-231 | tests for membership-roster | P2 | ✅ | happy, empty and error paths |
 | T-232 | tests for mentor achievements actions | P2 | ⬜ | happy, empty and error paths |
-| T-233 | tests for user-menu | P2 | ⬜ | happy, empty and error paths |
+| T-233 | tests for user-menu | P2 | ✅ | happy, empty and error paths |
 | T-234 | tests for password actions | P2 | ⬜ | happy, empty and error paths |
-| T-235 | tests for achievement-review-list | P2 | ⬜ | happy, empty and error paths |
+| T-235 | tests for achievement-review-list | P2 | ✅ | happy, empty and error paths |
 | T-236 | tests for review-decision-modal | P2 | ⬜ | happy, empty and error paths |
 | T-237 | tests for notification-bell | P2 | ✅ | happy, empty and error paths |
 | T-238 | tests for department requirements actions | P2 | ⬜ | happy, empty and error paths |
