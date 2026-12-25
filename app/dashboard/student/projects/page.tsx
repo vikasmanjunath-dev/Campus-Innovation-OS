@@ -11,7 +11,6 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { CreateProjectModal } from "@/components/projects/create-project-modal";
 import {
-  FolderGit2,
   PlusCircle,
   Search,
   ArrowRight,

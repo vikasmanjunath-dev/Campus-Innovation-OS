@@ -168,9 +168,9 @@ export default function ProjectWorkspacePage() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <StageBadge stage={project.current_stage} />
-              <span className="text-sm text-ink-2">
-                Department of Computer Science & Engineering
-              </span>
+              {(project.departments?.name ?? project.department_name) && (
+                <span className="text-sm text-ink-2">{project.departments?.name ?? project.department_name}</span>
+              )}
             </div>
             <h1 className="font-display text-2xl text-ink md:text-3xl">
               {project.title}

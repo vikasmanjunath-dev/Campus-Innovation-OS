@@ -6,7 +6,6 @@ import {
 } from "@/lib/validation/points";
 import {
   getTipsForStage,
-  STAGE_TIPS_DATA,
 } from "@/lib/project/tips";
 import {
   inviteCollaboratorSchema,

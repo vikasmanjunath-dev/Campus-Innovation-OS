@@ -68,6 +68,10 @@ export interface Membership {
 }
 
 export interface Project {
+  /** Joined by the workspace query. */
+  departments?: { name: string } | null;
+  /** Set on demo records. */
+  department_name?: string;
   id: string;
   institution_id: string;
   department_id: string;

@@ -1,10 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { LifecycleStage, VerificationStatus } from "@/types";
 import { STAGES_ORDER, STAGE_META, getNextStage } from "@/lib/validation/project";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { CheckCircle2, Clock, ArrowRight, ShieldAlert } from "lucide-react";
+import { CheckCircle2, Clock, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StageProgressTrackerProps {

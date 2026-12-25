@@ -6,7 +6,7 @@ import { applyForOpportunityAction } from "@/lib/collaboration/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { X, Send, ShieldAlert, CheckCircle2, Award } from "lucide-react";
+import { X, Send, ShieldAlert, Award } from "lucide-react";
 import { attempt } from "@/lib/attempt";
 
 interface ApplyOpportunityModalProps {

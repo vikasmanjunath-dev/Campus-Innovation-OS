@@ -23,9 +23,7 @@ import {
   FileText,
   ExternalLink,
   FolderGit2,
-  Award,
   ArrowRight,
-  ShieldCheck,
   History,
 } from "lucide-react";
 import { useFlash, useLoad } from "@/lib/hooks";

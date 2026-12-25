@@ -15,7 +15,7 @@ import {
   type ProfileEditInput,
   type AchievementSubmissionInput,
 } from "@/lib/validation/profile";
-import { Profile, Achievement, EvidenceFile, ProfileVisibility } from "@/types";
+import { Profile, Achievement } from "@/types";
 import { revalidatePath } from "next/cache";
 
 export interface ProfileActionResult {

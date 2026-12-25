@@ -7,7 +7,6 @@ import { Avatar } from "@/components/ui/avatar";
 import {
   ShieldCheck,
   Award,
-  FolderGit2,
   Lock,
   ArrowLeft,
   Github,
@@ -229,35 +228,6 @@ export default async function PublicProfilePage({ params }: Props) {
                 ))}
               </div>
             )}
-          </CardContent>
-        </Card>
-
-        {/* Public Verified Projects */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base font-bold flex items-center gap-2">
-              <FolderGit2 className="h-4 w-4 text-link" />
-              <span>Public Innovation Projects</span>
-            </CardTitle>
-            <CardDescription className="text-xs">
-              Projects validated through evidence-backed stage transitions
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="rounded-xl border border-hairline p-4 space-y-2 bg-surface shadow-xs">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold text-ink">
-                  AeroMesh: Decentralized Drone Telemetry Network
-                </h3>
-                <StageBadge stage="prototype" />
-              </div>
-              <p className="text-xs text-ink-2">
-                Long-range mesh communication protocol for low-power aerial sensor payloads.
-              </p>
-              <p className="text-xs text-ink-2 pt-1">
-                Faculty Mentor Reviewed • Stage 2 (Prototype) Approved
-              </p>
-            </div>
           </CardContent>
         </Card>
 

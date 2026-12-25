@@ -1,4 +1,3 @@
-import * as React from "react";
 import { ProjectStageHistory } from "@/types";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { History, CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";

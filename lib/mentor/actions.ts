@@ -7,9 +7,7 @@ import { demo, demoId, demoProject, isPending, DEMO_MENTOR } from "@/lib/demo/st
 import { createClient } from "@/lib/supabase/server";
 import {
   stageReviewDecisionSchema,
-  achievementReviewDecisionSchema,
   type StageReviewDecisionInput,
-  type AchievementReviewDecisionInput,
 } from "@/lib/validation/mentor";
 import { awardProjectPointsAction } from "@/lib/points/actions";
 import { POINT_VALUES } from "@/lib/validation/points";

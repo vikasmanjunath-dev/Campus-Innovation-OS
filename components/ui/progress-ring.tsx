@@ -1,4 +1,3 @@
-import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /** Determinate circular progress (upload progress, completion). */

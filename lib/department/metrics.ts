@@ -123,7 +123,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
         conversionPct: `${pct(reached, total)}%`,
       };
     }),
-    achievementCategories: types.map((t, i) => ({
+    achievementCategories: types.map((t) => ({
       category: t,
       label: t.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()),
       count: verified.filter((a) => a.achievement_type === t).length,

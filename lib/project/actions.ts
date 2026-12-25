@@ -14,7 +14,7 @@ import {
   type ProjectCreationInput,
   type StageTransitionRequestInput,
 } from "@/lib/validation/project";
-import { Project, ProjectMember, StageRequest, ProjectStageHistory, EvidenceFile, LifecycleStage } from "@/types";
+import { Project, ProjectMember, StageRequest, ProjectStageHistory, EvidenceFile } from "@/types";
 import { revalidatePath } from "next/cache";
 import { isDemoMode } from "@/lib/site";
 
@@ -269,7 +269,7 @@ export async function getProjectWorkspaceDetails(projectId: string): Promise<{
 
   const project = orThrow(await supabase
     .from("projects")
-    .select("*")
+    .select("*, departments(name)")
     .eq("id", projectId)
     .maybeSingle());
 

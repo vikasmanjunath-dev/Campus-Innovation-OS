@@ -24,15 +24,11 @@ import {
   FileCheck2,
   AlertCircle,
   ArrowRight,
-  GitBranch,
   Edit3,
   Award,
   Github,
   Linkedin,
-  Zap,
   FolderGit2,
-  CheckCircle2,
-  Layers,
 } from "lucide-react";
 
 const EMPTY_PROFILE: ProfileEditInput = {

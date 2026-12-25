@@ -5,12 +5,10 @@ import { demo, demoId } from "@/lib/demo/store";
 import { createClient } from "@/lib/supabase/server";
 import {
   awardPointsSchema,
-  POINT_VALUES,
   calculateTotalPoints,
   type AwardPointsInput,
 } from "@/lib/validation/points";
 import { ProjectPoint } from "@/types";
-import { revalidatePath } from "next/cache";
 
 export interface PointsActionResult {
   success: boolean;

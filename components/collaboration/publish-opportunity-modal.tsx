@@ -5,7 +5,7 @@ import { publishOpportunityAction } from "@/lib/collaboration/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, X, Award, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { Plus, X, Award, ShieldAlert } from "lucide-react";
 import { attempt } from "@/lib/attempt";
 
 interface PublishOpportunityModalProps {

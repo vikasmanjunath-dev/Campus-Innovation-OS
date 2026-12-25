@@ -10,10 +10,9 @@ import {
   type ProfileEditInput,
 } from "@/lib/validation/profile";
 import { updateProfileAction } from "@/lib/profile/actions";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   Lock,
   Globe,
@@ -296,6 +295,50 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
             </div>
           </div>
 
+          {/* Interests */}
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-ink">
+              Interests
+            </label>
+            <div className="flex gap-2">
+              <Input maxLength={40}
+                aria-label="Add an interest"
+                value={interestInput}
+                onChange={(e) => setInterestInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addInterest();
+                  }
+                }}
+                placeholder="Type an interest (e.g. robotics, agritech) and press Enter"
+                className="text-xs"
+              />
+              <Button type="button" onClick={addInterest} variant="secondary" size="sm" className="gap-1 text-xs">
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add</span>
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {watchedInterests.map((interest) => (
+                <span
+                  key={interest}
+                  className="inline-flex items-center gap-1 rounded-md bg-fill-2 px-2.5 py-1 text-xs font-medium text-ink border border-hairline"
+                >
+                  <span>{interest}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeInterest(interest)}
+                  aria-label={`Remove ${interest}`}
+                    className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+
           {/* Section 4: External Links */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1">
@@ -376,7 +419,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                     <span>Institution Only</span>
                   </div>
                   <p className="text-xs text-ink-2 font-normal">
-                    Visible to verified faculty and students in CSE.
+                    Visible to verified faculty and students at your institution.
                   </p>
                 </div>
               </label>

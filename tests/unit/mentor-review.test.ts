@@ -7,7 +7,6 @@ import {
   decideStageTransitionAction,
   getAuthorizedPrivateEvidenceAction,
 } from "@/lib/mentor/actions";
-import { POINT_VALUES } from "@/lib/validation/points";
 
 describe("Milestone 5: Mentor Workspace & Reviews Validation", () => {
   it("validates legitimate stage review decision payloads", () => {

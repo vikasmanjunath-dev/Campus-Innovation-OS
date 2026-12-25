@@ -13,7 +13,6 @@ import { AchievementCard } from "@/components/profiles/achievement-card";
 import {
   Award,
   PlusCircle,
-  FileCheck2,
   AlertCircle,
   ArrowLeft,
   ShieldCheck,
@@ -24,7 +23,7 @@ export default function StudentAchievementsPage() {
   const [showAchievementModal, setShowAchievementModal] = React.useState(false);
 
   // Demo student achievements store (matches student dashboard state)
-  const [achievements, setAchievements] = React.useState([
+  const [achievements] = React.useState([
     {
       id: "ach-1",
       title: "Smart India Hackathon Finalist",

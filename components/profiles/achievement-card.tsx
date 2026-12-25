@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Achievement } from "@/types";
 import { getAuthorizedEvidenceSignedUrl } from "@/lib/profile/actions";
 import {
-  Award,
   CheckCircle2,
   Clock,
   AlertTriangle,

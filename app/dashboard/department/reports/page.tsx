@@ -1,5 +1,6 @@
 "use client";
 
+import { academicYearLabel } from "@/lib/format";
 import { downloadText } from "@/lib/download";
 import * as React from "react";
 import Link from "next/link";
@@ -14,15 +15,12 @@ import {
   Calendar,
   ShieldCheck,
   CheckCircle2,
-  FileText,
   Clock,
 } from "lucide-react";
-import { DepartmentFilterInput, DATE_RANGE_LABELS } from "@/lib/validation/department";
+import { DepartmentFilterInput } from "@/lib/validation/department";
 import { useFlash } from "@/lib/hooks";
 
 export default function DepartmentReportsPage() {
-  const [selectedRange, setSelectedRange] =
-    React.useState<DepartmentFilterInput["dateRange"]>("academic_year");
   const [exporting, setExporting] = React.useState(false);
   const [successBanner, setSuccessBanner] = useFlash(4000);
 
@@ -63,7 +61,7 @@ export default function DepartmentReportsPage() {
 
         <div className="flex items-center gap-1.5 text-xs text-ink bg-fill-2 px-3 py-1.5 rounded-lg border border-hairline">
           <Calendar className="h-3.5 w-3.5 text-ink-2" />
-          <span>Active Period: AY 2025-26</span>
+          <span>Active Period: {academicYearLabel()}</span>
         </div>
       </div>
 
@@ -107,7 +105,7 @@ export default function DepartmentReportsPage() {
               className="w-full bg-action hover:bg-action-hover text-on-action font-semibold text-xs gap-1.5 h-9"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>Export AY 2025-26 CSV</span>
+              <span>Export {academicYearLabel()} CSV</span>
             </Button>
           </CardContent>
         </Card>

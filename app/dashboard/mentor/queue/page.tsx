@@ -10,7 +10,6 @@ import { AchievementReviewList } from "@/components/mentor/achievement-review-li
 import { ReviewDecisionModal } from "@/components/mentor/review-decision-modal";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { StageBadge } from "@/components/ui/stage-badge";
 import {
   ClipboardCheck,

@@ -27,3 +27,10 @@ export function isoDay(v: string | number | Date | null | undefined): string {
   const d = v == null ? null : valid(v);
   return d ? iso.format(d) : "";
 }
+
+/** "AY 2026-27" for the academic year that `now` falls in. Years begin on 1 July, India time. */
+export function academicYearLabel(now: Date = new Date()): string {
+  const [year, month] = isoDay(now).split("-").map(Number);
+  const start = (month ?? 1) >= 7 ? year! : year! - 1;
+  return `AY ${start}-${String((start + 1) % 100).padStart(2, "0")}`;
+}

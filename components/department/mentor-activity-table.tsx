@@ -1,8 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
-import { Clock, CheckCircle2, TrendingUp } from "lucide-react";
+import { Clock, CheckCircle2 } from "lucide-react";
 
 interface MentorWorkload {
   mentorName: string;

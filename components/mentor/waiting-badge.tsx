@@ -1,4 +1,3 @@
-import * as React from "react";
 import { Clock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { daysWaiting, overdueCutoff } from "@/lib/department/overdue-rules";

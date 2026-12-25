@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { signupSchema, userRoleSchema } from "@/lib/validation/auth";
 import { isValidStageProgression, STAGES_ORDER } from "@/lib/validation/project";
-import { awardPointsSchema, POINT_VALUES } from "@/lib/validation/points";
+import { awardPointsSchema } from "@/lib/validation/points";
 import { exportDepartmentPulseCSVAction } from "@/lib/department/actions";
 import { getAuthorizedPrivateEvidenceAction } from "@/lib/mentor/actions";
 

@@ -1,6 +1,6 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
-import { Profile, ProfileVisibility } from "@/types";
+import { Profile } from "@/types";
 
 // z.url() alone accepts "javascript:" and "data:", which would run script from a public profile.
 const webUrl = z

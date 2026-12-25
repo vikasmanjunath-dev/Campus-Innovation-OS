@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import {
   PieChart,
   Pie,
@@ -60,7 +59,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
           <Legend
             verticalAlign="bottom"
             height={36}
-            formatter={(value: string, entry: any) => (
+            formatter={(_value: string, entry: any) => (
               <span className="text-xs font-medium text-ink-2">
                 {entry.payload.label} ({entry.payload.count})
               </span>
@@ -77,7 +76,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
             paddingAngle={3}
             isAnimationActive={!reduceMotion}
           >
-            {data.map((entry, index) => (
+            {data.map((_entry, index) => (
               <Cell key={`cell-${index}`} fill={SERIES[index % SERIES.length]} stroke="rgb(var(--surface))" />
             ))}
           </Pie>

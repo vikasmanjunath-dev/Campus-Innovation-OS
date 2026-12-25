@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Segmented } from "@/components/ui/segmented";
 import { ROLES, type RoleConfig, type RoleKey } from "./nav-config";

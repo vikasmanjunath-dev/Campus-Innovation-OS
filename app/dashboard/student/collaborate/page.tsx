@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { attempt } from "@/lib/attempt";
-import { CollaborationOpportunity, CollaborationInvitation, CollaborationApplication, LifecycleStage } from "@/types";
+import { CollaborationOpportunity, CollaborationInvitation, CollaborationApplication } from "@/types";
 import {
   getOpportunitiesAction,
   getMyPendingInvitationsAction,
@@ -28,12 +28,9 @@ import {
   Users2,
   PlusCircle,
   Search,
-  Filter,
   CheckCircle2,
   XCircle,
   Inbox,
-  Award,
-  Compass,
 } from "lucide-react";
 import { useFlash, useLoad } from "@/lib/hooks";
 

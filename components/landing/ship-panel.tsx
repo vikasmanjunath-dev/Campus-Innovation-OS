@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Check } from "lucide-react";
 import { STATUS } from "@/lib/scene/score";
 import { cn } from "@/lib/utils";

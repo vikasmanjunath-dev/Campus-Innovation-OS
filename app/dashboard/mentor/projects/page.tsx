@@ -8,15 +8,13 @@ import { getMentorAssignedProjectsAction } from "@/lib/mentor/actions";
 import { Project } from "@/types";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import {
   FolderGit2,
   ArrowLeft,
   ExternalLink,
   Search,
-  Layers,
-  Award,
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";

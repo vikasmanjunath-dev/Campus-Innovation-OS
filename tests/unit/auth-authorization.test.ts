@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { loginSchema, signupSchema } from "@/lib/validation/auth";
+import { signupSchema } from "@/lib/validation/auth";
 
 describe("Milestone 2: Authentication & Authorization Security Rules", () => {
   describe("Auth Input Validation & Privilege Protection", () => {

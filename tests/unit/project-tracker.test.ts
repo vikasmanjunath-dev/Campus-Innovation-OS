@@ -4,7 +4,6 @@ import {
   stageTransitionRequestSchema,
   getNextStage,
   isValidStageProgression,
-  STAGES_ORDER,
 } from "@/lib/validation/project";
 import { LifecycleStage } from "@/types";
 

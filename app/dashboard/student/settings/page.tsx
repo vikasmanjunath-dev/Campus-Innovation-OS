@@ -10,14 +10,11 @@ import { SkeletonCard } from "@/components/ui/skeleton";
 import { ProfileEditor } from "@/components/profiles/profile-editor";
 import { ProfileEditInput } from "@/lib/validation/profile";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import {
   Settings,
   ArrowLeft,
   ExternalLink,
-  ShieldCheck,
-  Globe,
-  Lock,
 } from "lucide-react";
 
 const EMPTY_PROFILE: ProfileEditInput = {
