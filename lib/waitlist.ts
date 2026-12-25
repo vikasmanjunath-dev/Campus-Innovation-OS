@@ -36,14 +36,25 @@ export const _resetRateLimit = () => hits.clear();
 
 export const waitlistFile = () => process.env.WAITLIST_FILE || path.join(os.tmpdir(), "campus-waitlist.jsonl");
 
+function sameSignup(line: string, row: { email: string; role: string }) {
+  try {
+    const saved = JSON.parse(line) as { email?: string; role?: string };
+    return saved.email === row.email && saved.role === row.role;
+  } catch {
+    return false; // blank or damaged line
+  }
+}
+
 /** Demo mode appends to a local file. With Supabase configured it inserts into public.waitlist_signups. */
 export async function saveSignup(v: { email: string; role: string; college?: string }): Promise<"saved" | "duplicate"> {
   const row = { email: v.email, role: v.role, college: v.college || null };
   if (isDemoMode) {
     const file = waitlistFile();
     const existing = await fs.readFile(file, "utf8").catch(() => "");
-    if (existing.split("\n").some((l) => l && (JSON.parse(l) as typeof row).email === row.email && (JSON.parse(l) as typeof row).role === row.role)) return "duplicate";
-    await fs.appendFile(file, JSON.stringify({ ...row, at: new Date().toISOString() }) + "\n");
+    if (existing.split("\n").some((l) => sameSignup(l, row))) return "duplicate";
+    // A half-written last line must not swallow the next record.
+    const gap = existing && !existing.endsWith("\n") ? "\n" : "";
+    await fs.appendFile(file, gap + JSON.stringify({ ...row, at: new Date().toISOString() }) + "\n");
     return "saved";
   }
   const { createClient } = await import("@/lib/supabase/server");
