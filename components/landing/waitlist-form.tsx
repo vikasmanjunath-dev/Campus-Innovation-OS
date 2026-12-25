@@ -67,7 +67,7 @@ export function WaitlistForm() {
           </fieldset>
           <div>
             <label htmlFor="wl-email" className="text-sm font-medium text-ink">Email</label>
-            <input id="wl-email" type="email" inputMode="email" autoComplete="email" spellCheck={false} className={cn(input, err && "shadow-[inset_0_0_0_2px_rgb(var(--danger-ink))]")} placeholder="name@college.edu" value={email} aria-invalid={!!err} aria-describedby={err ? "wl-email-err" : undefined} onChange={(e) => { setEmail(e.target.value); if (err) setErr(check(e.target.value)); }} onBlur={() => email && setErr(check(email))} />
+            <input maxLength={254} id="wl-email" type="email" inputMode="email" autoComplete="email" spellCheck={false} className={cn(input, err && "shadow-[inset_0_0_0_2px_rgb(var(--danger-ink))]")} placeholder="name@college.edu" value={email} aria-invalid={!!err} aria-describedby={err ? "wl-email-err" : undefined} onChange={(e) => { setEmail(e.target.value); if (err) setErr(check(e.target.value)); }} onBlur={() => email && setErr(check(email))} />
             {err && <p id="wl-email-err" role="alert" className="mt-1.5 text-sm font-medium text-danger-ink">{err}</p>}
           </div>
           <div>
@@ -76,7 +76,7 @@ export function WaitlistForm() {
           </div>
           {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
           <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-            <label>Website<input tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
+            <label>Website<input maxLength={200} tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} /></label>
           </div>
           <button type="submit" disabled={state === "sending"} className="inline-flex min-h-12 items-center rounded-full bg-action px-7 text-base font-semibold text-on-action transition-colors hover:bg-action-hover disabled:opacity-60">
             {state === "sending" ? "Saving…" : "Join the waitlist"}

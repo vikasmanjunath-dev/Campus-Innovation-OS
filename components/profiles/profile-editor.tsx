@@ -194,7 +194,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label htmlFor="pf-displayName" className="text-xs font-semibold text-ink">Display Name</label>
-              <Input id="pf-displayName" {...register("displayName")} placeholder="Aarav Sharma" />
+              <Input maxLength={60} id="pf-displayName" {...register("displayName")} placeholder="Aarav Sharma" />
               {errors.displayName && (
                 <p className="text-xs text-danger-ink">{errors.displayName.message}</p>
               )}
@@ -204,7 +204,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               <label htmlFor="pf-slug" className="text-xs font-semibold text-ink">
                 Public Profile Handle (/u/[slug])
               </label>
-              <Input id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
+              <Input maxLength={30} id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
               {/* Keyed by the handle, so an old "copied" note does not stay after an edit. */}
               {watchedVisibility === "public" && profileEditSchema.shape.slug.safeParse(currentValues.slug).success && (
                 <CopyProfileLink key={currentValues.slug} slug={currentValues.slug!} />
@@ -217,7 +217,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
 
           <div className="space-y-1">
             <label htmlFor="pf-bio" className="text-xs font-semibold text-ink">Builder Bio</label>
-            <textarea id="pf-bio"
+            <textarea maxLength={500} id="pf-bio"
               {...register("bio")}
               rows={3}
               placeholder="Tell mentors and collaborators about what you build, your domain interests, and key technical achievements..."
@@ -232,7 +232,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label htmlFor="pf-programme" className="text-xs font-semibold text-ink">Academic Programme</label>
-              <Input id="pf-programme"
+              <Input maxLength={100} id="pf-programme"
                 {...register("programme")}
                 placeholder="B.Tech Computer Science & Engineering"
               />
@@ -258,7 +258,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               Technical Skills & Competencies
             </label>
             <div className="flex gap-2">
-              <Input
+              <Input maxLength={40}
                 aria-label="Add a skill"
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
@@ -303,21 +303,21 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                 <Github className="h-3.5 w-3.5" />
                 <span>GitHub Profile</span>
               </label>
-              <Input id="pf-githubUrl" {...register("githubUrl")} placeholder="https://github.com/..." />
+              <Input maxLength={200} id="pf-githubUrl" {...register("githubUrl")} placeholder="https://github.com/..." />
             </div>
             <div className="space-y-1">
               <label htmlFor="pf-linkedinUrl" className="text-xs font-semibold text-ink flex items-center gap-1">
                 <Linkedin className="h-3.5 w-3.5" />
                 <span>LinkedIn Profile</span>
               </label>
-              <Input id="pf-linkedinUrl" {...register("linkedinUrl")} placeholder="https://linkedin.com/in/..." />
+              <Input maxLength={200} id="pf-linkedinUrl" {...register("linkedinUrl")} placeholder="https://linkedin.com/in/..." />
             </div>
             <div className="space-y-1">
               <label htmlFor="pf-websiteUrl" className="text-xs font-semibold text-ink flex items-center gap-1">
                 <LinkIcon className="h-3.5 w-3.5" />
                 <span>Portfolio Website</span>
               </label>
-              <Input id="pf-websiteUrl" {...register("websiteUrl")} placeholder="https://..." />
+              <Input maxLength={200} id="pf-websiteUrl" {...register("websiteUrl")} placeholder="https://..." />
             </div>
           </div>
 

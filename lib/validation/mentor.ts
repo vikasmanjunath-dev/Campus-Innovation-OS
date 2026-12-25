@@ -2,7 +2,7 @@ import "@/lib/validation/zod-config";
 import { z } from "zod";
 
 export const stageReviewDecisionSchema = z.object({
-  requestId: z.guid("Invalid stage request ID").or(z.string().min(3)),
+  requestId: z.guid("Invalid stage request ID").or(z.string().min(3).max(64)),
   decision: z.enum(["approved", "changes_requested", "rejected"] as const),
   feedback: z
     .string()
@@ -11,7 +11,7 @@ export const stageReviewDecisionSchema = z.object({
 });
 
 export const achievementReviewDecisionSchema = z.object({
-  achievementId: z.guid("Invalid achievement ID").or(z.string().min(3)),
+  achievementId: z.guid("Invalid achievement ID").or(z.string().min(3).max(64)),
   decision: z.enum(["verified", "changes_requested", "rejected"] as const),
   feedback: z
     .string()

@@ -67,7 +67,7 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
           ))}
         </ul>
         {!readOnly && <form onSubmit={add} className="space-y-2">
-          <Input aria-label="New milestone" placeholder="New milestone" value={title} onChange={(e) => setTitle(e.target.value)} />
+          <Input maxLength={120} aria-label="New milestone" placeholder="New milestone" value={title} onChange={(e) => setTitle(e.target.value)} />
           <div className="flex gap-2">
             <Input aria-label="Due date" type="date" value={dueOn} onChange={(e) => setDueOn(e.target.value)} />
             <Button type="submit" size="sm" disabled={!title.trim()}>Add</Button>

@@ -144,7 +144,7 @@ export function AchievementModal({ onSuccess, onCancel }: AchievementModalProps)
         {formError && <FormError>{formError}</FormError>}
 
         <Field label="Title" required error={errors.title?.message}>
-          <Input {...register("title")} placeholder="e.g. Smart India Hackathon 2025 finalist" data-autofocus />
+          <Input maxLength={120} {...register("title")} placeholder="e.g. Smart India Hackathon 2025 finalist" data-autofocus />
         </Field>
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
@@ -165,7 +165,7 @@ export function AchievementModal({ onSuccess, onCancel }: AchievementModalProps)
         </div>
 
         <Field label="Description" required error={errors.description?.message} hint="Your role, the problem, and the outcome.">
-          <Textarea rows={4} {...register("description")} />
+          <Textarea maxLength={1000} rows={4} {...register("description")} />
         </Field>
 
         <FileDrop

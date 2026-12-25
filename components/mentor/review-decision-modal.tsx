@@ -146,7 +146,7 @@ export function ReviewDecisionModal({ request, onCancel, onSuccess }: ReviewDeci
             hint="Saved to the audit trail and shown to the student team."
             error={fieldError}
           >
-            <Textarea
+            <Textarea maxLength={2000}
               rows={4}
               value={feedback}
               onChange={(e) => setFeedback(e.target.value)}

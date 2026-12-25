@@ -58,7 +58,7 @@ function Item({ item, onDone }: { item: PendingAchievement; onDone: (message: st
         </ul>
         {error && <FormError>{error}</FormError>}
         <Field label="Feedback for the student" required hint="At least 5 characters.">
-          <Textarea rows={2} value={feedback} onChange={(e) => setFeedback(e.target.value)} />
+          <Textarea maxLength={1000} rows={2} value={feedback} onChange={(e) => setFeedback(e.target.value)} />
         </Field>
         <div className="flex flex-wrap justify-end gap-2">
           <Button size="sm" variant="destructive" disabled={busy} onClick={() => decide("rejected")}>

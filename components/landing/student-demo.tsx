@@ -100,12 +100,12 @@ export function StudentDemo() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="sd-repo" className="text-sm font-medium">Repo URL</label>
-            <input id="sd-repo" inputMode="url" autoComplete="off" spellCheck={false} className={cn(FIELD, "mt-1.5", repoErr && "border-danger-ink")} aria-invalid={!!repoErr} aria-describedby={repoErr ? "sd-repo-err" : undefined} placeholder="https://github.com/you/project" value={v.repo} onChange={(e) => set("repo", e.target.value)} onBlur={() => setTouched((t) => ({ ...t, repo: true }))} />
+            <input maxLength={200} id="sd-repo" inputMode="url" autoComplete="off" spellCheck={false} className={cn(FIELD, "mt-1.5", repoErr && "border-danger-ink")} aria-invalid={!!repoErr} aria-describedby={repoErr ? "sd-repo-err" : undefined} placeholder="https://github.com/you/project" value={v.repo} onChange={(e) => set("repo", e.target.value)} onBlur={() => setTouched((t) => ({ ...t, repo: true }))} />
             {repoErr && <p id="sd-repo-err" className="mt-1 text-xs text-danger-ink">{repoErr}</p>}
           </div>
           <div>
             <label htmlFor="sd-demo" className="text-sm font-medium">Demo URL</label>
-            <input id="sd-demo" inputMode="url" autoComplete="off" spellCheck={false} className={cn(FIELD, "mt-1.5", demoErr && "border-danger-ink")} aria-invalid={!!demoErr} aria-describedby={demoErr ? "sd-demo-err" : undefined} placeholder="https://your-demo.example.com" value={v.demo} onChange={(e) => set("demo", e.target.value)} onBlur={() => setTouched((t) => ({ ...t, demo: true }))} />
+            <input maxLength={200} id="sd-demo" inputMode="url" autoComplete="off" spellCheck={false} className={cn(FIELD, "mt-1.5", demoErr && "border-danger-ink")} aria-invalid={!!demoErr} aria-describedby={demoErr ? "sd-demo-err" : undefined} placeholder="https://your-demo.example.com" value={v.demo} onChange={(e) => set("demo", e.target.value)} onBlur={() => setTouched((t) => ({ ...t, demo: true }))} />
             {demoErr && <p id="sd-demo-err" className="mt-1 text-xs text-danger-ink">{demoErr}</p>}
           </div>
         </div>

@@ -144,7 +144,7 @@ export function PublishOpportunityModal({
           {/* Description */}
           <div className="space-y-1">
             <label htmlFor="pub-3" className="font-bold text-ink">Opportunity Description *</label>
-            <textarea id="pub-3"
+            <textarea maxLength={1500} id="pub-3"
               rows={3}
               placeholder="Describe the technical challenges, goals, and what the student will build..."
               value={description}
@@ -159,7 +159,7 @@ export function PublishOpportunityModal({
           <div className="space-y-1.5">
             <label htmlFor="pub-4" className="font-bold text-ink">Required Skills *</label>
             <div className="flex gap-2">
-              <Input id="pub-4"
+              <Input maxLength={40} id="pub-4"
                 placeholder="Add skill tag (e.g. PyTorch, React, CAD)..."
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
@@ -213,7 +213,7 @@ export function PublishOpportunityModal({
 
             <div className="space-y-1">
               <label htmlFor="pub-6" className="font-bold text-ink">Expected Weekly Contribution *</label>
-              <Input id="pub-6"
+              <Input maxLength={600} id="pub-6"
                 placeholder="e.g., 4-6 hours/week for 6 weeks"
                 value={expectedContribution}
                 onChange={(e) => setExpectedContribution(e.target.value)}

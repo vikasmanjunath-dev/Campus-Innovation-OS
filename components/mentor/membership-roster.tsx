@@ -65,7 +65,7 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
         {error && <p role="alert" className="mb-3 text-xs text-ink">{error}</p>}
         {rows?.length === 0 && <p className="text-xs text-ink-2">No memberships to manage.</p>}
         <div className="mb-3 flex flex-wrap gap-2">
-          <input
+          <input maxLength={100}
             type="search"
             aria-label="Search members"
             placeholder="Search name, role or department"

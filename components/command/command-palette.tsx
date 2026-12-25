@@ -106,7 +106,7 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
           >
             <div className="flex items-center gap-3 border-b border-hairline px-5">
               <Search aria-hidden className="h-5 w-5 shrink-0 text-ink-2" strokeWidth={1.75} />
-              <input
+              <input maxLength={100}
                 data-autofocus
                 role="combobox"
                 aria-expanded="true"

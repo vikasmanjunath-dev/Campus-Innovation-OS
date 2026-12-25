@@ -36,8 +36,8 @@ export function AddDepartment() {
   }
   return (
     <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
-      <Input aria-label="Department name" placeholder="Department name" value={name} onChange={(e) => setName(e.target.value)} />
-      <Input aria-label="Department code" placeholder="Code, e.g. ECE" value={code} onChange={(e) => setCode(e.target.value)} />
+      <Input maxLength={120} aria-label="Department name" placeholder="Department name" value={name} onChange={(e) => setName(e.target.value)} />
+      <Input maxLength={10} aria-label="Department code" placeholder="Code, e.g. ECE" value={code} onChange={(e) => setCode(e.target.value)} />
       <Button size="sm" type="submit">Save</Button>
       <Button size="sm" type="button" variant="secondary" onClick={() => setOpen(false)}>Close</Button>
       {message && <span role="status" className="text-xs text-ink-2">{message}</span>}

@@ -23,7 +23,7 @@ export default function ExplorePage() {
       <div className="space-y-3 border-b border-hairline pb-4">
         <h1 className="text-xl font-bold tracking-tight text-ink md:text-2xl">Explore projects</h1>
         <p className="text-xs text-ink-2">Work your department has chosen to share.</p>
-        <input
+        <input maxLength={100}
           type="search"
           aria-label="Search projects"
           placeholder="Search by title, problem or technology"

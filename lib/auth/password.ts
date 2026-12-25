@@ -9,7 +9,7 @@ type Result = { success: boolean; error?: string };
 
 /** Emails a reset link. The reply is the same whether or not the address has an account. */
 export async function requestPasswordResetAction(email: string): Promise<Result> {
-  const parsed = z.string().trim().email("Enter a valid email address").safeParse(email);
+  const parsed = z.string().trim().max(254, "Email is too long").email("Enter a valid email address").safeParse(email);
   if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message };
   if (isDemoMode) return { success: true };
   const app = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";

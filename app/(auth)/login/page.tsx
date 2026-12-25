@@ -62,7 +62,7 @@ function LoginForm() {
           <FormError>{serverError}</FormError>
 
           <Field label="Institutional email" error={errors.email?.message} required>
-            <Input type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder={SITE.emailPlaceholder} {...register("email")} />
+            <Input maxLength={254} type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder={SITE.emailPlaceholder} {...register("email")} />
           </Field>
 
           <Field label="Password" error={errors.password?.message} required>

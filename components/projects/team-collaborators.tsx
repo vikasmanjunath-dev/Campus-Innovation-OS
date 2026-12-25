@@ -292,7 +292,7 @@ export function TeamCollaborators({
               <div className="space-y-3">
                 <div className="relative">
                   <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-                  <Input
+                  <Input maxLength={100}
                     placeholder="Search students by skill (e.g. Next.js, LoRa, Python) or name..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -356,7 +356,7 @@ export function TeamCollaborators({
                   <label className="text-xs font-bold text-ink">
                     Contribution Role *
                   </label>
-                  <Input
+                  <Input maxLength={60}
                     placeholder="e.g., Firmware Engineer / UI Designer / Benchmarking Lead"
                     value={roleInput}
                     onChange={(e) => setRoleInput(e.target.value)}
@@ -369,7 +369,7 @@ export function TeamCollaborators({
                   <label className="text-xs font-bold text-ink">
                     Personalized Invitation Message
                   </label>
-                  <textarea
+                  <textarea maxLength={500}
                     rows={2}
                     placeholder="Explain why their skill is key to advancing the next stage..."
                     value={messageInput}

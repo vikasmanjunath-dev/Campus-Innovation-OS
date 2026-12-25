@@ -50,7 +50,8 @@ export const projectCreationSchema = z.object({
     .or(z.literal("")),
   technologyStack: z
     .array(z.string().min(1).max(40))
-    .min(1, "Specify at least one primary technology or framework"),
+    .min(1, "Specify at least one primary technology or framework")
+    .max(20, "List at most 20 technologies"),
   visibility: z.enum(["private", "institution_only", "public"] as const).default("private"),
   status: z.enum(["draft", "submitted", "active"] as const).default("submitted"),
   mentorId: idSchema("Invalid mentor selection").optional().or(z.literal("")),

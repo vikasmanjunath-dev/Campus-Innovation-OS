@@ -69,7 +69,7 @@ export default function MentorProjectsPage() {
 
         <div className="relative w-full sm:w-64">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search assigned projects"
             placeholder="Search assigned projects..."
