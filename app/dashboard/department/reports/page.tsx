@@ -18,12 +18,13 @@ import {
   Clock,
 } from "lucide-react";
 import { DepartmentFilterInput, DATE_RANGE_LABELS } from "@/lib/validation/department";
+import { useFlash } from "@/lib/hooks";
 
 export default function DepartmentReportsPage() {
   const [selectedRange, setSelectedRange] =
     React.useState<DepartmentFilterInput["dateRange"]>("academic_year");
   const [exporting, setExporting] = React.useState(false);
-  const [successBanner, setSuccessBanner] = React.useState<string | null>(null);
+  const [successBanner, setSuccessBanner] = useFlash(4000);
 
   const handleDownload = async (range: DepartmentFilterInput["dateRange"]) => {
     setExporting(true);
@@ -38,7 +39,6 @@ export default function DepartmentReportsPage() {
       setExporting(false);
     }
     setSuccessBanner(`Downloaded ${filename} successfully.`);
-    setTimeout(() => setSuccessBanner(null), 4000);
   };
 
   return (

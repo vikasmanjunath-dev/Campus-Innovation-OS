@@ -26,3 +26,22 @@ export function useLoad(load: () => unknown) {
   }, [load]);
   if (failure) throw failure.error;
 }
+
+/**
+ * A short-lived status message. Showing a new one restarts the clock, so an earlier timer can never
+ * clear a newer message. `sticky` keeps it until the next call (for errors).
+ */
+export function useFlash(ms: number) {
+  const [message, setMessage] = React.useState<string | null>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  React.useEffect(() => () => clearTimeout(timer.current), []);
+  const show = React.useCallback(
+    (text: string, { sticky = false }: { sticky?: boolean } = {}) => {
+      clearTimeout(timer.current);
+      setMessage(text);
+      if (!sticky) timer.current = setTimeout(() => setMessage(null), ms);
+    },
+    [ms]
+  );
+  return [message, show] as const;
+}

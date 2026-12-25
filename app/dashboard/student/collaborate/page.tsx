@@ -35,7 +35,7 @@ import {
   Award,
   Compass,
 } from "lucide-react";
-import { useLoad } from "@/lib/hooks";
+import { useFlash, useLoad } from "@/lib/hooks";
 
 export default function CollaborationHubPage() {
   const [opportunities, setOpportunities] = React.useState<CollaborationOpportunity[]>([]);
@@ -55,7 +55,7 @@ export default function CollaborationHubPage() {
   const [activeApplyingOpportunity, setActiveApplyingOpportunity] =
     React.useState<CollaborationOpportunity | null>(null);
   const [appliedIds, setAppliedIds] = React.useState<string[]>([]);
-  const [feedback, setFeedback] = React.useState<string | null>(null);
+  const [feedback, setFeedback] = useFlash(3000);
 
   const loadData = React.useCallback(async () => {
     setLoading(true);
@@ -91,7 +91,7 @@ export default function CollaborationHubPage() {
   ) => {
     const result = await attempt(() => respondToInvitationAction({ invitationId, decision }));
     if (!result.success) {
-      setFeedback(result.error || "Could not record your response.");
+      setFeedback(result.error || "Could not record your response.", { sticky: true });
       return;
     }
     setFeedback(
@@ -100,7 +100,6 @@ export default function CollaborationHubPage() {
         : "Invitation declined."
     );
     loadData();
-    setTimeout(() => setFeedback(null), 3000);
   };
 
   const handleApplication = async (applicationId: string, decision: "accepted" | "rejected") => {
@@ -111,7 +110,6 @@ export default function CollaborationHubPage() {
         : result.error || "Could not record the decision."
     );
     if (result.success) await loadData();
-    setTimeout(() => setFeedback(null), 3000);
   };
 
   // Filtered opportunities
@@ -189,7 +187,6 @@ export default function CollaborationHubPage() {
               setAppliedIds((prev) => [...prev, activeApplyingOpportunity.id]);
               setActiveApplyingOpportunity(null);
               setFeedback("Application submitted! The project lead has been notified.");
-              setTimeout(() => setFeedback(null), 3000);
             }}
           />
         </div>
@@ -299,7 +296,7 @@ export default function CollaborationHubPage() {
           {/* Search box */}
           <div className="relative w-full sm:w-72">
             <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-            <input
+            <input maxLength={100}
               type="text"
               aria-label="Search by skill, project, or role"
               placeholder="Search by skill, project, or role..."
