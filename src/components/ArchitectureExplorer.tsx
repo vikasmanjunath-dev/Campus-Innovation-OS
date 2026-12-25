@@ -152,7 +152,7 @@ export default function ArchitectureExplorer() {
   }, [view, diagram]);
 
   return (
-    <div className="p-4 max-w-7xl mx-auto" role="region" aria-labelledby="arch-explorer-heading">
+    <main id="main" className="p-4 max-w-7xl mx-auto" aria-labelledby="arch-explorer-heading">
       <h1 id="arch-explorer-heading" className="text-2xl font-bold mb-4" style={{ fontFamily: 'var(--font-primary)' }}>
         Campus Innovation System Architecture Explorer
       </h1>
@@ -208,6 +208,6 @@ export default function ArchitectureExplorer() {
       ) : (
         <pre className="whitespace-pre-wrap" aria-label="Diagram fallback text">{textFallback}</pre>
       )}
-    </div>
+    </main>
   );
 }

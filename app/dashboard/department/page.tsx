@@ -257,7 +257,7 @@ export default function DepartmentPulsePage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-3">
-          <div className="overflow-x-auto rounded-lg border border-hairline">
+          <div className="overflow-x-auto rounded-lg border border-hairline" role="region" aria-label="Verification standard table" tabIndex={0}>
             <table className="w-full text-left text-xs">
               <thead className="bg-fill border-b border-hairline text-ink-2 font-semibold uppercase text-xs">
                 <tr>

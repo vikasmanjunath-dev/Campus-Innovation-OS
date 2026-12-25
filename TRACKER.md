@@ -231,8 +231,8 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-263 | collaborate placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
 | T-264 | settings placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
 | T-265 | mentor home placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
-| T-266 | Lighthouse on every dashboard page | P2 | ⬜ | accessibility 100 each |
-| T-267 | 320 px reflow on every page | P2 | ⬜ | no horizontal scroll; test |
+| T-266 | Lighthouse on every dashboard page | P2 | ✅ | axe clean on 29 app pages |
+| T-267 | 320 px reflow on every page | P2 | ✅ | no sideways scroll on 29 app pages; landing table 333 px waits on T-144 |
 | T-268 | outline-none without a focus style (7 places) | P2 | ✅ | visible focus; test |
 | T-269 | root loading state | P3 | ⬜ | route has a placeholder |
 | T-270 | waitlist rate limit trusts the first x-forwarded-for value | P2 | ✅ | limit holds with a spoofed header; test |

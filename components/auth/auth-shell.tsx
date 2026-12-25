@@ -7,10 +7,12 @@ import { SITE } from "@/lib/site";
 export function AuthShell({ eyebrow, children, width = "md" }: { eyebrow: string; children: React.ReactNode; width?: "md" | "lg" }) {
   return (
     <div className="relative isolate flex min-h-svh flex-col items-center justify-center px-5 py-12 sm:px-8">
-      <Link href="/" aria-label={`${SITE.name} home`} className="relative mb-2 rounded-lg">
-        <Wordmark />
-      </Link>
-      <p className="relative mb-8 text-sm text-ink-2">{eyebrow}</p>
+      <header className="relative flex flex-col items-center">
+        <Link href="/" aria-label={`${SITE.name} home`} className="mb-2 rounded-lg">
+          <Wordmark />
+        </Link>
+        <p className="mb-8 text-sm text-ink-2">{eyebrow}</p>
+      </header>
       <main id="main" tabIndex={-1} className={`relative w-full outline-none ${width === "lg" ? "max-w-lg" : "max-w-md"}`}>
         {children}
       </main>
