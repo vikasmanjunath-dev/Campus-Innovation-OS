@@ -15,8 +15,14 @@ export const WaitlistSchema = z.object({
 export type WaitlistInput = z.infer<typeof WaitlistSchema>;
 
 const hits = new Map<string, number[]>();
+const MAX_KEYS = 1000;
+export const _rateLimitSize = () => hits.size;
 /** Small in-memory limiter: 5 submissions per 10 minutes per client. Resets on deploy; good enough for a waitlist. */
 export function rateLimited(key: string, now = Date.now(), max = Number(process.env.WAITLIST_RATE_MAX) || 5, windowMs = 600_000): boolean {
+  // Forget idle clients, or every address ever seen stays in memory.
+  if (hits.size >= MAX_KEYS) {
+    for (const [k, times] of hits) if (times.every((t) => now - t >= windowMs)) hits.delete(k);
+  }
   const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
   if (recent.length >= max) {
     hits.set(key, recent);
