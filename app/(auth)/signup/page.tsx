@@ -51,8 +51,9 @@ export default function SignUpPage() {
   });
 
   const [departments, setDepartments] = React.useState<{ id: string; institution_id: string; name: string }[]>([]);
+  const [departmentsFailed, setDepartmentsFailed] = React.useState(false);
   React.useEffect(() => {
-    getSignupDepartmentsAction().then(setDepartments).catch(() => {});
+    getSignupDepartmentsAction().then(setDepartments).catch(() => setDepartmentsFailed(true));
   }, []);
 
   const selectedRole = useWatch({ control, name: "role" });
@@ -137,6 +138,11 @@ export default function SignUpPage() {
               {errors.role?.message && <p role="alert" className="text-xs font-medium text-danger-ink">{errors.role.message}</p>}
             </fieldset>
 
+            {departmentsFailed && (
+              <p role="alert" className="text-sm text-danger-ink">
+                Could not load the department list. Refresh before signing up so you join the right department.
+              </p>
+            )}
             {departments.length > 1 ? (
               <Field label="Department" required>
                 <Select

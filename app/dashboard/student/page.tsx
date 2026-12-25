@@ -3,6 +3,7 @@
 import { MyProjectCards } from "@/components/projects/my-project-cards";
 import { isDemoMode } from "@/lib/site";
 import * as React from "react";
+import { useThrowAsync } from "@/components/department/use-load";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -79,12 +80,14 @@ export default function StudentDashboardPage() {
   ];
 
   const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>>>({ live: false, items: [] });
+  const fail = useThrowAsync();
   const load = React.useCallback(() => {
-    getMyAchievementsAction().then(setMine);
+    getMyAchievementsAction().then(setMine, fail);
     getDemoStateAction().then((s) => {
       if (s.profile) setProfile(s.profile);
-    });
-  }, []);
+    }, fail);
+  }, [fail]);
+  // Reloads when the tab changes, so edits made on another tab show.
   React.useEffect(load, [load, activeTab]);
   const all = isDemoMode ? [...mine.items, ...achievements] : mine.items;
 

@@ -154,3 +154,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-20: D-008 scores recomputed from the stated weights (were unweighted guesses), row order fixed, A-007 and PLAN M3 dates aligned to 2027-01-08.
 - 2026-12-25: backlog T-201..T-275 written. Done: T-201 (status banners no longer cleared by an older timer), T-215..T-222 (length limits on forms; caps on emails, lists, ids, web addresses). 303 unit tests, types and lint clean.
 - 2026-12-25: T-209..T-214 unused code removed, checks on. Fixed T-276 (fabricated project on public profiles), T-277, T-278, T-279. 306 unit tests.
+- 2026-12-25: T-202..T-208 failed loads are now shown; T-270 rate-limit key, T-271 header test, T-268 (no defect: only scripted focus targets and one search field), T-280 sweep clean. 310 unit tests. Note: a script emptied the student page once; restored from HEAD plus the other session's 4 layout lines.

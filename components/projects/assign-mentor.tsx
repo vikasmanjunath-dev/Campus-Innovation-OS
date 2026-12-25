@@ -16,7 +16,7 @@ export function AssignMentor({ projectId, departmentId, onAssigned }: { projectI
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    getDepartmentMentorsAction(departmentId).then(setMentors);
+    getDepartmentMentorsAction(departmentId).then(setMentors, () => setError("Could not load the mentor list. Refresh to try again."));
   }, [departmentId]);
 
   const assign = async () => {

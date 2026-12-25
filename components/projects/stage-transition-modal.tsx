@@ -61,7 +61,7 @@ export function StageTransitionModal({ projectId, currentStage, onSuccess, onCan
   const [custom, setCustom] = React.useState<string>();
   React.useEffect(() => {
     if (!nextStage || nextStage === "idea") return;
-    getStageRequirementsAction(projectId).then((r) => setCustom(r[nextStage])).catch(() => {});
+    getStageRequirementsAction(projectId).then((r) => setCustom(r[nextStage])).catch(() => setCustom("Could not load your department's extra requirements for this stage."));
   }, [projectId, nextStage]);
 
   if (!nextStage) {

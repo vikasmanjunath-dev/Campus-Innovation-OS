@@ -161,13 +161,13 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 |---|---|---|---|---|
 | | **Bugs and robustness** | | | |
 | T-201 | feedback banners: an earlier timer clears a newer message (collaborate, mentor, queue, reports) | P1 | ✅ | shared hook; unit test fails on old behaviour |
-| T-202 | explore loads without useLoad: failed load leaves the list empty | P2 | ⬜ | error screen on reject; test |
-| T-203 | student home loaders use bare then() | P2 | ⬜ | useLoad; test |
-| T-204 | achievements page loader uses bare then() | P2 | ⬜ | useLoad; test |
-| T-205 | notifications page loader uses bare then() | P2 | ⬜ | useLoad; test |
-| T-206 | assign-mentor mentor list: failed load looks like no mentors | P3 | ⬜ | message on reject; test |
-| T-207 | stage-transition requirements: failed load hides custom requirements silently | P3 | ⬜ | message on reject; test |
-| T-208 | signup department list failure is swallowed | P3 | ⬜ | message and retry; test |
+| T-202 | explore loads without useLoad: failed load leaves the list empty | P2 | ✅ | error screen on reject; test |
+| T-203 | student home loaders use bare then() | P2 | ✅ | useLoad; test |
+| T-204 | achievements page loader uses bare then() | P2 | ✅ | useLoad; test |
+| T-205 | notifications page loader uses bare then() | P2 | ✅ | useLoad; test |
+| T-206 | assign-mentor mentor list: failed load looks like no mentors | P3 | ✅ | message on reject; test |
+| T-207 | stage-transition requirements: failed load hides custom requirements silently | P3 | ✅ | message on reject; test |
+| T-208 | signup department list failure is swallowed | P3 | ✅ | message and retry; test |
 | | **Unused code, then hold it** | | | |
 | T-209 | unused code in department pipeline page | P2 | ✅ | 0 errors with noUnusedLocals |
 | T-210 | unused code in profile editor and opportunity card | P2 | ✅ | same |
@@ -233,16 +233,16 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-265 | mentor home placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
 | T-266 | Lighthouse on every dashboard page | P2 | ⬜ | accessibility 100 each |
 | T-267 | 320 px reflow on every page | P2 | ⬜ | no horizontal scroll; test |
-| T-268 | outline-none without a focus style (7 places) | P2 | ⬜ | visible focus; test |
+| T-268 | outline-none without a focus style (7 places) | P2 | ✅ | visible focus; test |
 | T-269 | root loading state | P3 | ⬜ | route has a placeholder |
-| T-270 | waitlist rate limit trusts the first x-forwarded-for value | P2 | ⬜ | limit holds with a spoofed header; test |
-| T-271 | test the security headers | P2 | ⬜ | test fails if a header is dropped |
+| T-270 | waitlist rate limit trusts the first x-forwarded-for value | P2 | ✅ | limit holds with a spoofed header; test |
+| T-271 | test the security headers | P2 | ✅ | test fails if a header is dropped |
 | T-272 | select * queries (13): read only used columns | P3 | ⬜ | no select *; tests pass |
 | T-276 | every public profile showed a built-in "mentor reviewed" project | P0 | ✅ | card removed; test |
 | T-277 | department overview showed made-up numbers while loading, fixed CSE and AY 25-26 text | P1 | ✅ | dash until loaded, computed year; test |
 | T-278 | project page named Computer Science for every project | P1 | ✅ | department from the record |
 | T-279 | interests could be saved but not edited | P1 | ✅ | editor added |
-| T-280 | sweep remaining screens for demo content shown in live mode | P1 | ⬜ | none outside isDemoMode |
+| T-280 | sweep remaining screens for demo content shown in live mode | P1 | ✅ | none outside isDemoMode |
 | | **Needs you** | | | |
 | T-273 | merge main (inactivity nudge) with dev/theme-audit | P1 | 🟥 | owner OK to merge |
 | T-274 | landing 3D scene startup (T-144) | P2 | 🟥 | owner OK for npm ci in landing/ |

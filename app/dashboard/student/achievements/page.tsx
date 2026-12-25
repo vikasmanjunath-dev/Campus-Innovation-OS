@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLoad } from "@/lib/hooks";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -57,10 +58,8 @@ export default function StudentAchievementsPage() {
   ]);
 
   const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>> | null>(null);
-  const load = React.useCallback(() => {
-    getMyAchievementsAction().then(setMine);
-  }, []);
-  React.useEffect(load, [load]);
+  const load = React.useCallback(() => getMyAchievementsAction().then(setMine), []);
+  useLoad(load);
   // Live mode shows only database records; the demo keeps its samples below new submissions
   const loading = !isDemoMode && mine === null;
   const all = isDemoMode ? [...(mine?.items ?? []), ...achievements] : (mine?.items ?? []);
