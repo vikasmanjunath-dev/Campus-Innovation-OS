@@ -152,3 +152,4 @@ Append-only: date, change, test result, commit.
 2026-12-21 T-149 added @vitest/coverage-v8 + `test:coverage`; unit-only coverage lib+components 28.9% stmts, 25.2% branches (e2e not counted)
 - 2026-12-20: red-team of plan (branch dev/redteam): goals dates still 2026-12-18 after tracker moved to 2027-01-08 (fixed, D-008); R-011 re-rated 15 (5 commits unpushed); R-014 added (legal drafts unapproved); uptime guardrail marked unmeasured until T-047. Docs only.
 - 2026-12-20: D-008 scores recomputed from the stated weights (were unweighted guesses), row order fixed, A-007 and PLAN M3 dates aligned to 2027-01-08.
+- 2026-12-25: backlog T-201..T-275 written. Done: T-201 (status banners no longer cleared by an older timer), T-215..T-222 (length limits on forms; caps on emails, lists, ids, web addresses). 303 unit tests, types and lint clean.

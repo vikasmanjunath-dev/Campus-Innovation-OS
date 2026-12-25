@@ -160,7 +160,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | ID | Task | Pri | Status | Done when |
 |---|---|---|---|---|
 | | **Bugs and robustness** | | | |
-| T-201 | feedback banners: an earlier timer clears a newer message (collaborate, mentor, queue, reports) | P1 | ⬜ | shared hook; unit test fails on old behaviour |
+| T-201 | feedback banners: an earlier timer clears a newer message (collaborate, mentor, queue, reports) | P1 | ✅ | shared hook; unit test fails on old behaviour |
 | T-202 | explore loads without useLoad: failed load leaves the list empty | P2 | ⬜ | error screen on reject; test |
 | T-203 | student home loaders use bare then() | P2 | ⬜ | useLoad; test |
 | T-204 | achievements page loader uses bare then() | P2 | ⬜ | useLoad; test |
@@ -176,14 +176,14 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-213 | unused code elsewhere | P2 | ⬜ | same |
 | T-214 | turn on noUnusedLocals and noUnusedParameters | P2 | ⬜ | tsc clean |
 | | **Input limits** | | | |
-| T-215 | length limits on sign-up and sign-in fields match server rules | P2 | ⬜ | maxLength equals zod max; test |
-| T-216 | length limits on project create and edit fields | P2 | ⬜ | same |
-| T-217 | length limits on profile and settings fields | P2 | ⬜ | same |
-| T-218 | length limits on achievement fields | P2 | ⬜ | same |
-| T-219 | length limits on collaboration and publish fields | P2 | ⬜ | same |
-| T-220 | length limits on mentor feedback and department forms | P2 | ⬜ | same |
-| T-221 | length limits on admin forms | P2 | ⬜ | same |
-| T-222 | server actions that accept text without a max length | P1 | ⬜ | every string has a cap; action test |
+| T-215 | length limits on sign-up and sign-in fields match server rules | P2 | ✅ | maxLength equals zod max; test |
+| T-216 | length limits on project create and edit fields | P2 | ✅ | same |
+| T-217 | length limits on profile and settings fields | P2 | ✅ | same |
+| T-218 | length limits on achievement fields | P2 | ✅ | same |
+| T-219 | length limits on collaboration and publish fields | P2 | ✅ | same |
+| T-220 | length limits on mentor feedback and department forms | P2 | ✅ | same |
+| T-221 | length limits on admin forms | P2 | ✅ | same |
+| T-222 | server actions that accept text without a max length | P1 | ✅ | every string has a cap; action test |
 | | **Unit tests for untested code** | | | |
 | T-223 | tests for create-project-modal | P2 | ⬜ | happy, empty and error paths |
 | T-224 | tests for team-collaborators | P2 | ⬜ | happy, empty and error paths |
