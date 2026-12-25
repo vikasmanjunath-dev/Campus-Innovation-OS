@@ -156,6 +156,7 @@ export async function getPublicProfile(slug: string): Promise<{
     .eq("slug", slug)
     .maybeSingle();
 
+  if (!isDemoMode) orThrow({ data: profile, error });
   if (error || !profile) {
     // Check fallback for mock demo
     if (isDemoMode && slug === "aarav-sharma") {

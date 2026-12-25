@@ -156,3 +156,4 @@ Append-only: date, change, test result, commit.
 - 2026-12-25: T-209..T-214 unused code removed, checks on. Fixed T-276 (fabricated project on public profiles), T-277, T-278, T-279. 306 unit tests.
 - 2026-12-25: T-202..T-208 failed loads are now shown; T-270 rate-limit key, T-271 header test, T-268 (no defect: only scripted focus targets and one search field), T-280 sweep clean. 310 unit tests. Note: a script emptied the student page once; restored from HEAD plus the other session's 4 layout lines.
 - 2026-12-25: 320 px and axe sweep of 30 pages: fixed auth landmarks, architecture main, keyboard access to 4 tables. Landing page (333 px table, one region) waits on T-144.
+- 2026-12-25: T-281 reads no longer hide database errors (department report, mentor queues, deletion status, sign-up list, project points, public profile). 325 unit tests.

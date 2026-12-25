@@ -4,6 +4,7 @@ import "@/lib/validation/zod-config";
 import { z } from "zod";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
+import { orThrow } from "@/lib/supabase/or-throw";
 
 type Result = { success: boolean; error?: string };
 
@@ -45,7 +46,7 @@ export async function getMembershipStatusAction(): Promise<"active" | "pending" 
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data } = await supabase.from("memberships").select("status").eq("user_id", user.id);
+  const data = orThrow(await supabase.from("memberships").select("status").eq("user_id", user.id));
   const all = (data ?? []).map((m: { status: string }) => m.status);
   return all.includes("active") ? "active" : all.includes("pending") ? "pending" : all.includes("rejected") ? "rejected" : null;
 }

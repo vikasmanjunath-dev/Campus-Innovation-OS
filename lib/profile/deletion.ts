@@ -21,7 +21,7 @@ export async function getMyDeletionRequestAction(): Promise<string | null> {
   if (isDemoMode) return demoState().requested;
   const auth = await session();
   if (!auth) return null;
-  const { data } = await auth.supabase.from("deletion_requests").select("created_at").eq("user_id", auth.userId).maybeSingle();
+  const data = orThrow(await auth.supabase.from("deletion_requests").select("created_at").eq("user_id", auth.userId).maybeSingle());
   return data?.created_at ?? null;
 }
 

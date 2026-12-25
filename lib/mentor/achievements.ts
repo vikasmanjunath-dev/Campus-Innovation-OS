@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { isDemoMode } from "@/lib/site";
 import { demo } from "@/lib/demo/store";
 import { achievementReviewDecisionSchema, type AchievementReviewDecisionInput } from "@/lib/validation/mentor";
+import { orThrow } from "@/lib/supabase/or-throw";
 
 export interface PendingAchievement {
   id: string;
@@ -41,12 +42,12 @@ export async function getAchievementQueueAction(): Promise<PendingAchievement[]>
   } = await supabase.auth.getUser();
   if (!user) return [];
 
-  const { data: roles } = await supabase
+  const roles = orThrow(await supabase
     .from("memberships")
     .select("department_id")
     .eq("user_id", user.id)
     .eq("status", "active")
-    .in("role", ["mentor", "department_admin", "platform_admin"]);
+    .in("role", ["mentor", "department_admin", "platform_admin"]));
   if (!roles?.length) return [];
 
   const { data, error } = await supabase
