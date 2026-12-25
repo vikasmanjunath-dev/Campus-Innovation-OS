@@ -37,7 +37,7 @@ export async function markNotificationsReadAction(): Promise<void> {
     sample().forEach((n) => (n.read_at ??= read_at));
     return;
   }
-  await createClient().from("notifications").update({ read_at }).is("read_at", null);
+  orThrow(await createClient().from("notifications").update({ read_at }).is("read_at", null));
 }
 
 /** Up to 100 notices for the notifications page. */

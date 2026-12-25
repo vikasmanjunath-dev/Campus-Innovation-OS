@@ -244,7 +244,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-279 | interests could be saved but not edited | P1 | ✅ | editor added |
 | T-280 | sweep remaining screens for demo content shown in live mode | P1 | ✅ | none outside isDemoMode |
 | T-281 | database errors read as empty, zero, not found, or a zero-filled report export | P0 | ✅ | db-failure.test.ts, 15 actions |
-| T-282 | run the same failing-database check over the write actions | P1 | ⬜ | each returns success false or throws |
+| T-282 | run the same failing-database check over the write actions | P1 | ✅ | each returns success false or throws |
 | | **Needs you** | | | |
 | T-273 | merge main (inactivity nudge) with dev/theme-audit | P1 | 🟥 | owner OK to merge |
 | T-274 | landing 3D scene startup (T-144) | P2 | 🟥 | owner OK for npm ci in landing/ |
