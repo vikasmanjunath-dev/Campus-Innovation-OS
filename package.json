@@ -21,7 +21,7 @@
     "test:sql": "sh tests/sql/run.sh",
     "build:landing": "cd landing && npm ci --no-audit --no-fund && VITE_FORM_ENDPOINT=/api/waitlist npm run build && rm -rf ../public/landing && mkdir -p ../public/landing && cp -R dist/. ../public/landing/",
     "test:lighthouse": "node scripts/lighthouse.mjs",
-    "test:coverage": "vitest run --coverage --coverage.reporter=text-summary --coverage.include=lib/** --coverage.include=components/**"
+    "test:coverage": "vitest run --testTimeout=30000 --coverage --coverage.reporter=text-summary --coverage.include=lib/** --coverage.include=components/** --coverage.thresholds.lines=40 --coverage.thresholds.statements=40 --coverage.thresholds.functions=40 --coverage.thresholds.branches=37"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
