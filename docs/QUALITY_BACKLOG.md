@@ -31,9 +31,9 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-025 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-026 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-027 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-028 | project list and filters (`app/dashboard/student/projects/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-029 | project list and filters (`app/dashboard/student/projects/page.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
-| Q-030 | project list and filters (`app/dashboard/student/projects/page.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
+| Q-028 | project list and filters (`app/dashboard/student/projects/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | student-projects-page.test.tsx, my-projects-live.test.ts; live counts and list states fixed |
+| Q-029 | project list and filters (`app/dashboard/student/projects/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | student-projects-page.test.tsx, my-projects-live.test.ts; live counts and list states fixed |
+| Q-030 | project list and filters (`app/dashboard/student/projects/page.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | student-projects-page.test.tsx, my-projects-live.test.ts; live counts and list states fixed |
 | Q-031 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-032 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-033 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |

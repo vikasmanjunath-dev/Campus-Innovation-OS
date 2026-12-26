@@ -19,6 +19,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { LifecycleStage } from "@/types";
+import { useLoad } from "@/lib/hooks";
 
 interface ProjectSummary {
   id: string;
@@ -48,9 +49,10 @@ function StudentProjects() {
 
   const router = useRouter();
   const wantsNew = useSearchParams().get("new") === "1";
-  const [projects, setProjects] = React.useState<(ProjectSummary & { approvals?: number })[]>([]);
-  const load = React.useCallback(() => {
-    getMyProjectsAction().then((rows) =>
+  const [loaded, setProjects] = React.useState<(ProjectSummary & { approvals?: number })[] | null>(null);
+  const projects = loaded ?? [];
+  const load = React.useCallback(
+    () => getMyProjectsAction().then((rows) =>
       setProjects(
         rows.map((p) => ({
           id: p.id,
@@ -66,9 +68,10 @@ function StudentProjects() {
           approvals: p.approvals,
         }))
       )
-    );
-  }, []);
-  React.useEffect(load, [load]);
+    ),
+    []
+  );
+  useLoad(load);
   // The command palette links here with ?new=1
   const createOpen = showCreateModal || wantsNew;
   const closeCreate = () => {
@@ -125,7 +128,7 @@ function StudentProjects() {
               Total Active Projects
             </CardDescription>
             <CardTitle className="text-2xl font-bold text-ink flex items-center justify-between">
-              <span>{projects.length}</span>
+              <span>{loaded ? projects.length : "—"}</span>
               <Layers className="h-5 w-5 text-link" />
             </CardTitle>
           </CardHeader>
@@ -172,6 +175,7 @@ function StudentProjects() {
             <button
               key={stage}
               onClick={() => setFilterStage(stage)}
+              aria-pressed={filterStage === stage}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
                 filterStage === stage
                   ? "bg-action text-on-action shadow-xs"
@@ -198,6 +202,15 @@ function StudentProjects() {
 
       {/* Project Cards List */}
       <div className="space-y-4">
+        {filtered.length === 0 && (
+          <p role="status" className="col-span-full rounded-xl border border-dashed border-hairline p-6 text-center text-sm text-ink-2">
+            {!loaded
+              ? "Loading your projects…"
+              : projects.length === 0
+                ? "You have no projects yet. Create one to start at the Idea stage."
+                : "No projects match this search and stage."}
+          </p>
+        )}
         {filtered.map((proj) => (
           <Card key={proj.id} className="hover:border-action/30 transition-all shadow-xs">
             <CardHeader className="pb-3">
