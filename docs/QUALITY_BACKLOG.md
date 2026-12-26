@@ -44,7 +44,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-038 | sign up (`app/(auth)/signup/page.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-039 | sign up (`app/(auth)/signup/page.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
 | Q-040 | collaboration server actions, live (`lib/collaboration/actions.ts`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-041 | collaboration server actions, live (`lib/collaboration/actions.ts`) | double submit, stale state and lost input | P1 | ⬜ | |
+| Q-041 | collaboration server actions, live (`lib/collaboration/actions.ts`) | double submit, stale state and lost input | P1 | ➖ | live paths reviewed: errors surfaced, ownership enforced by RPC and row security |
 | Q-042 | profile server actions, live (`lib/profile/actions.ts`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-043 | profile server actions, live (`lib/profile/actions.ts`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-044 | project server actions, live (`lib/project/actions.ts`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
@@ -58,6 +58,6 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-052 | whole app | coverage floor in CI so it cannot fall | P2 | ⬜ | |
 | Q-053 | whole app | full browser and axe sweep on the final build | P2 | ⬜ | |
 | Q-054 | whole app | Lighthouse on every page | P2 | ⬜ | |
-| Q-055 | whole app | dependency audit | P2 | ⬜ | |
+| Q-055 | whole app | dependency audit | P2 | ✅ | npm audit: 0 vulnerabilities |
 | Q-056 | whole app | bundle size per route | P2 | ⬜ | |
 | Q-057 | whole app | remove tests that only read source text once behaviour tests exist | P2 | ⬜ | |
