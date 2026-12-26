@@ -4,8 +4,8 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 
 | ID | Area | Check | Pri | Status | Note |
 |---|---|---|---|---|---|
-| Q-001 | create project (`components/projects/create-project-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-002 | create project (`components/projects/create-project-modal.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
+| Q-001 | create project (`components/projects/create-project-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
+| Q-002 | create project (`components/projects/create-project-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
 | Q-003 | create project (`components/projects/create-project-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
 | Q-004 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-005 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
