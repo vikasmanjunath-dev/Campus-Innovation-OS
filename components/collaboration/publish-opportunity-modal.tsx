@@ -25,7 +25,8 @@ export function PublishOpportunityModal({
   const [title, setTitle] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [expectedContribution, setExpectedContribution] = React.useState("");
-  const [spotsAvailable, setSpotsAvailable] = React.useState(1);
+  // Text, not a number, so the field can be cleared and retyped; the value is checked on publish.
+  const [spotsAvailable, setSpotsAvailable] = React.useState("1");
 
   // Skill tags
   const [skillInput, setSkillInput] = React.useState("");
@@ -52,7 +53,10 @@ export function PublishOpportunityModal({
       setError("Create a project first, then publish an opportunity for it.");
       return;
     }
-    if (skills.length === 0) {
+    // A skill typed but not yet added is still meant to be included.
+    const pending = skillInput.trim();
+    const requiredSkills = pending && !skills.includes(pending) ? [...skills, pending] : skills;
+    if (requiredSkills.length === 0) {
       setError("Please add at least one required skill tag.");
       return;
     }
@@ -64,7 +68,7 @@ export function PublishOpportunityModal({
       projectId,
       title: title.trim(),
       description: description.trim(),
-      requiredSkills: skills,
+      requiredSkills,
       spotsAvailable: Number(spotsAvailable),
       expectedContribution: expectedContribution.trim(),
     }));
@@ -205,7 +209,7 @@ export function PublishOpportunityModal({
                 min={1}
                 max={10}
                 value={spotsAvailable}
-                onChange={(e) => setSpotsAvailable(Math.max(1, parseInt(e.target.value) || 1))}
+                onChange={(e) => setSpotsAvailable(e.target.value)}
                 required
                 className="text-xs"
               />

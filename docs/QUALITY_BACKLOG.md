@@ -16,8 +16,8 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-010 | command palette (`components/command/command-palette.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-011 | command palette (`components/command/command-palette.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-012 | command palette (`components/command/command-palette.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-013 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-014 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
+| Q-013 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | publish-opportunity-modal.test.tsx; dropped skill and spots field fixed |
+| Q-014 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | publish-opportunity-modal.test.tsx; dropped skill and spots field fixed |
 | Q-015 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
 | Q-016 | submit an achievement (`components/profiles/achievement-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-017 | submit an achievement (`components/profiles/achievement-modal.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
