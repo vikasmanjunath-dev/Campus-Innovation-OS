@@ -2,6 +2,7 @@
 
 import { dbMessage } from "@/lib/db-error";
 import { orThrow } from "@/lib/supabase/or-throw";
+import { fetchAllByIds } from "@/lib/supabase/fetch-all";
 import { activeMembership } from "@/lib/auth/membership";
 import { idSchema } from "@/lib/validation/id";
 import { demo, demoId, demoMentorName, demoProject, isPending, DEMO_MENTORS, DEMO_USER } from "@/lib/demo/store";
@@ -371,8 +372,28 @@ export async function getMyProjectsAction(): Promise<
   orThrow({ data, error });
   if (!data) return [];
   const departments = Array.from(new Set(data.map((p) => p.department_id)));
-  const mentors = (await Promise.all(departments.map(getDepartmentMentorsAction))).flat();
-  return data.map((p) => ({ ...p, mentor_name: mentors.find((m) => m.id === p.mentor_id)?.display_name ?? null }));
+  const ids = data.map((p) => p.id as string);
+  // The counts on each card and in the page totals; one paged query per table, not per project.
+  const perProject = (table: string, columns: string) =>
+    fetchAllByIds<{ project_id: string; status?: string; points?: number }>(ids, (chunk, from, to) =>
+      supabase.from(table).select(columns).in("project_id", chunk).order("id").range(from, to) as any
+    );
+  const [mentorLists, members, requests, history, points] = await Promise.all([
+    Promise.all(departments.map(getDepartmentMentorsAction)),
+    perProject("project_members", "project_id"),
+    perProject("stage_requests", "project_id, status"),
+    perProject("project_stage_history", "project_id"),
+    perProject("project_points", "project_id, points"),
+  ]);
+  const mentors = mentorLists.flat();
+  return data.map((p) => ({
+    ...p,
+    mentor_name: mentors.find((m) => m.id === p.mentor_id)?.display_name ?? null,
+    team_size: members.filter((m) => m.project_id === p.id).length || 1,
+    pending_review: requests.some((r) => r.project_id === p.id && isPending(r as { status: string })),
+    approvals: history.filter((h) => h.project_id === p.id).length,
+    points: points.filter((x) => x.project_id === p.id).reduce((n, x) => n + (x.points ?? 0), 0),
+  }));
 }
 
 /** Sets the first mentor of a project. A database trigger rejects ineligible mentors and later changes. */

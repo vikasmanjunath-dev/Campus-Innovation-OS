@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getMyProjectsAction } from "@/lib/project/actions";
-import { isDemoMode } from "@/lib/site";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -156,7 +155,7 @@ function StudentProjects() {
               Approved Progression History
             </CardDescription>
             <CardTitle className="text-2xl font-bold text-success-ink flex items-center justify-between">
-              <span>{isDemoMode ? projects.reduce((n, p) => n + (p.approvals ?? 0), 0) : "—"}</span>
+              <span>{projects.reduce((n, p) => n + (p.approvals ?? 0), 0)}</span>
               <Sparkles className="h-5 w-5 text-success-ink" />
             </CardTitle>
           </CardHeader>
