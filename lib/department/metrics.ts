@@ -21,6 +21,8 @@ export interface PipelineProject {
   title: string;
   current_stage: LifecycleStage;
   mentor_name: string;
+  /** Set for live rows so two mentors with the same name stay separate. */
+  mentor_id?: string | null;
   student_lead: string;
   team_size: number;
   status: string;
@@ -147,6 +149,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     title: p.title,
     current_stage: p.current_stage,
     mentor_name: p.mentor_id ? name(p.mentor_id) : "Not assigned",
+    mentor_id: p.mentor_id,
     student_lead: name(p.created_by),
     team_size: Math.max(1, teams.get(p.id) ?? 0),
     status: p.status.replace(/^./, (c) => c.toUpperCase()),

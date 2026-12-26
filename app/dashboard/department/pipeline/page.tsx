@@ -1,16 +1,19 @@
 "use client";
 
-import { isDemoMode } from "@/lib/site";
-import { useThrowAsync } from "@/components/department/use-load";
+import { useStageProjects } from "@/components/department/use-stage-projects";
 import { ReassignMentor } from "@/components/department/reassign-mentor";
-import { getAssignableMentorsAction, getDepartmentListsAction } from "@/lib/department/actions";
-import { isStalled, STALE_DAYS, type PipelineProject } from "@/lib/department/metrics";
+import { getAssignableMentorsAction } from "@/lib/department/actions";
+import { isStalled, STALE_DAYS } from "@/lib/department/metrics";
 import * as React from "react";
 import { isoDay } from "@/lib/format";
 import { ExportCsv } from "@/components/ui/export-csv";
 import { useShowMore } from "@/components/ui/show-more";
 import Link from "next/link";
 import { StageBadge } from "@/components/ui/stage-badge";
+import { StageMeter } from "@/components/ui/stage-meter";
+import { StageFilter, type StageFilterValue } from "@/components/ui/stage-filter";
+import { StageDistribution } from "@/components/ui/stage-distribution";
+import { countByStage } from "@/lib/stage-summary";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import {
@@ -18,26 +21,18 @@ import {
   ExternalLink,
   Search,
 } from "lucide-react";
-import { SAMPLE_PROJECTS } from "@/lib/department/sample";
 
 
 export default function DepartmentPipelinePage() {
-  const [filterStage, setFilterStage] = React.useState<string>("all");
+  const [filterStage, setFilterStage] = React.useState<StageFilterValue>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [staleOnly, setStaleOnly] = React.useState(false);
 
-  // null until the first load finishes, so an empty table is never shown as the answer too early.
-  const [live, setLive] = React.useState<PipelineProject[] | null>(null);
-  const fail = useThrowAsync();
+  const { projects, loading } = useStageProjects();
   const [mentors, setMentors] = React.useState<{ id: string; display_name: string }[]>([]);
   React.useEffect(() => {
     getAssignableMentorsAction().then(setMentors).catch(() => {});
   }, []);
-  React.useEffect(() => {
-    if (!isDemoMode) getDepartmentListsAction().then((r) => setLive(r.projects)).catch(fail);
-  }, [fail]);
-  const loading = !isDemoMode && live === null;
-  const projects = isDemoMode ? SAMPLE_PROJECTS : (live ?? []);
 
   const filtered = projects.filter((p) => {
     const matchesStage = filterStage === "all" || p.current_stage === filterStage;
@@ -84,22 +79,12 @@ export default function DepartmentPipelinePage() {
         </div>
       </div>
 
+      <StageDistribution projects={projects} />
+
       {/* Filter and Search */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          {["all", "idea", "prototype", "validation", "pilot", "launched"].map((stage) => (
-            <button
-              key={stage}
-              onClick={() => setFilterStage(stage)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
-                filterStage === stage
-                  ? "bg-action text-on-action shadow-xs"
-                  : "bg-surface border border-hairline text-ink-2 hover:bg-fill-2"
-              }`}
-            >
-              {stage}
-            </button>
-          ))}
+          <StageFilter value={filterStage} counts={countByStage(projects)} onChange={setFilterStage} />
           <button
             type="button"
             aria-pressed={staleOnly}
@@ -153,6 +138,7 @@ export default function DepartmentPipelinePage() {
                 </td>
                 <td className="py-3 px-4">
                   <StageBadge stage={p.current_stage} />
+                  <StageMeter stage={p.current_stage} className="mt-1.5 w-24" />
                 </td>
                 <td className="py-3 px-4">{p.student_lead}</td>
                 <td className="py-3 px-4 text-ink-2 font-medium">

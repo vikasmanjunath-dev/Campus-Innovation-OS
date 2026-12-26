@@ -27,4 +27,6 @@
 | [docs/MENTOR_TEST.md](docs/MENTOR_TEST.md) | Mentor review test before the pilot |
 | [docs/LANDING.md](docs/LANDING.md) | 3D landing page |
 | [docs/UI_AUDIT.md](docs/UI_AUDIT.md) | UI audit |
+| [docs/STAGE_JOURNEY.md](docs/STAGE_JOURNEY.md) | Stage journey, mentor, pipeline, reports and members stage views |
+| [docs/INACTIVITY_NUDGE.md](docs/INACTIVITY_NUDGE.md) | Quiet-project nudge for students |
 | [ANALYSIS_REPORT.md](ANALYSIS_REPORT.md) | Code audit of 27 Nov 2026 |

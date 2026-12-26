@@ -133,7 +133,7 @@ export type ClaimTag = "Documented" | "Checkable" | "Self-reported";
 /** Proof ledger. `source` is where a reader (or the claims check) can re-verify the number. */
 export const CLAIMS = [
   { id: "stages", value: "5", label: "lifecycle stages, each with an evidence requirement", tag: "Documented", source: "lib/stages.ts" },
-  { id: "contrast", value: "121/121", label: "colour pairs pass WCAG AA, light and dark", tag: "Checkable", source: "npm run test:contrast" },
+  { id: "contrast", value: "125/125", label: "colour pairs pass WCAG AA, light and dark", tag: "Checkable", source: "npm run test:contrast" },
   { id: "users", value: "0", label: "real users so far. This is a demo build.", tag: "Self-reported", source: "No pilot has run" },
 ] as const satisfies readonly { id: string; value: string; label: string; tag: ClaimTag; source: string }[];
 

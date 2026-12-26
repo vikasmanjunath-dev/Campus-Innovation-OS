@@ -6,7 +6,6 @@ import { createClient } from "@/lib/supabase/server";
 import { isDemoMode } from "@/lib/site";
 import { demo } from "@/lib/demo/store";
 import { achievementReviewDecisionSchema, type AchievementReviewDecisionInput } from "@/lib/validation/mentor";
-import { orThrow } from "@/lib/supabase/or-throw";
 
 export interface PendingAchievement {
   id: string;
@@ -42,12 +41,16 @@ export async function getAchievementQueueAction(): Promise<PendingAchievement[]>
   } = await supabase.auth.getUser();
   if (!user) return [];
 
-  const roles = orThrow(await supabase
+  const { data: roles, error: rolesError } = await supabase
     .from("memberships")
     .select("department_id")
     .eq("user_id", user.id)
     .eq("status", "active")
-    .in("role", ["mentor", "department_admin", "platform_admin"]));
+    .in("role", ["mentor", "department_admin", "platform_admin"]);
+  if (rolesError) {
+    console.error("getAchievementQueue roles:", rolesError.message);
+    throw new Error("Could not load achievements.");
+  }
   if (!roles?.length) return [];
 
   const { data, error } = await supabase

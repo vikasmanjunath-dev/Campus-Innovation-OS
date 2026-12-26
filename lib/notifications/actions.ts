@@ -31,13 +31,18 @@ export async function getNotificationsAction(): Promise<NotificationItem[]> {
   return (data ?? []) as NotificationItem[];
 }
 
-export async function markNotificationsReadAction(): Promise<void> {
+export async function markNotificationsReadAction(): Promise<{ success: boolean; error?: string }> {
   const read_at = new Date().toISOString();
   if (isDemoMode) {
     sample().forEach((n) => (n.read_at ??= read_at));
-    return;
+    return { success: true };
   }
-  orThrow(await createClient().from("notifications").update({ read_at }).is("read_at", null));
+  const { error } = await createClient().from("notifications").update({ read_at }).is("read_at", null);
+  if (error) {
+    console.error("markNotificationsRead:", error.message);
+    return { success: false, error: "Could not mark your notifications as read. Try again." };
+  }
+  return { success: true };
 }
 
 /** Up to 100 notices for the notifications page. */

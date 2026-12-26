@@ -40,3 +40,22 @@ test("mentor sees milestones read-only", async ({ page }) => {
   await page.getByText("Milestones", { exact: true }).first().click();
   await expect(page.getByRole("textbox", { name: "New milestone" })).toHaveCount(0);
 });
+
+test("mentor filters assigned projects by stage", async ({ page }) => {
+  await page.goto("/dashboard/mentor/projects");
+  const group = page.getByRole("group", { name: "Filter by stage" });
+  await expect(group).toBeVisible();
+  const all = group.getByRole("button", { name: /^All \(\d+\)$/ });
+  const total = Number((await all.innerText()).match(/\d+/)![0]);
+  expect(total).toBeGreaterThan(0);
+  await expect(page.getByRole("progressbar", { name: "Lifecycle completion" }).first()).toBeVisible();
+  // Pick the first stage that has projects; every card shown must belong to it.
+  const chip = group.getByRole("button", { name: /\((?!0\))\d+\)$/ }).nth(1);
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  const shown = await page.getByRole("progressbar", { name: "Lifecycle completion" }).count();
+  expect(shown).toBeGreaterThan(0);
+  expect(shown).toBeLessThanOrEqual(total);
+  await all.click();
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+});

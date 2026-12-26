@@ -48,3 +48,11 @@ test("an overdue milestone shows on the student dashboard", async ({ page }) => 
   await expect(card).toBeVisible();
   await expect(page.getByText("Overdue · 15 Jan 2026")).toBeVisible();
 });
+
+test("a project page shows its lifecycle progress", async ({ page }) => {
+  await page.goto("/dashboard/student/projects/mock-project-aeromesh");
+  const progress = page.getByRole("region", { name: "Stage progress" });
+  await expect(progress).toBeVisible();
+  await expect(progress.getByText(/% of the lifecycle complete/)).toBeVisible();
+  await expect(progress.locator("[aria-current=step]")).toHaveCount(1);
+});

@@ -49,6 +49,8 @@ to project outcome.
 -   Evidence required for stage-transition requests.
 -   Mentor decisions: approve, request changes, or reject with reason.
 -   Timestamped project history.
+-   Lifecycle progress on each project: step, completion and what the next stage needs.
+-   A prompt after 30 days without activity, matching the department's stalled rule.
 
 ### Department Pulse
 
@@ -56,6 +58,7 @@ to project outcome.
 -   Active projects and verified achievements.
 -   Activity trends and stage progression.
 -   Mentor review turnaround.
+-   Stage distribution, a per-stage snapshot with stalled counts, and mentor load by stage, each with CSV export.
 -   CSV export for a selected reporting period.
 
 ## Roles

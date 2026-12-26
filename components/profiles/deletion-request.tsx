@@ -2,6 +2,7 @@
 
 import { formatDate } from "@/lib/format";
 import * as React from "react";
+import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
 import { ConfirmButton } from "@/components/projects/confirm-button";
 import { getMyDeletionRequestAction, setDeletionRequestAction } from "@/lib/profile/deletion";
@@ -12,6 +13,12 @@ export function DeletionRequest() {
     getMyDeletionRequestAction().then(setSince);
   }, []);
   React.useEffect(load, [load]);
+  const [error, setError] = React.useState<string | null>(null);
+  const withdraw = async () => {
+    const result = await attempt(() => setDeletionRequestAction(false));
+    setError(result.success ? null : result.error ?? "Could not withdraw your request.");
+    if (result.success) load();
+  };
 
   if (since === undefined) return null;
   return (
@@ -23,7 +30,8 @@ export function DeletionRequest() {
       {since ? (
         <>
           <p role="status" className="text-xs">Requested on {formatDate(since)}.</p>
-          <Button size="sm" variant="secondary" onClick={() => setDeletionRequestAction(false).then(load)}>Withdraw request</Button>
+          <Button size="sm" variant="secondary" onClick={withdraw}>Withdraw request</Button>
+          {error && <p role="alert" className="text-xs">{error}</p>}
         </>
       ) : (
         <ConfirmButton label="Request deletion" confirm="Send request" action={() => setDeletionRequestAction(true)} onDone={load} />

@@ -15,7 +15,6 @@ import {
 import { LifecycleStage } from "@/types";
 import { SAMPLE_ACHIEVEMENTS, SAMPLE_PROJECTS } from "./sample";
 import { buildReport, reportCsv, type DepartmentReport, type ReportRows } from "./metrics";
-import { orThrow } from "@/lib/supabase/or-throw";
 
 export interface DepartmentMetrics {
   totalProjects: number;
@@ -119,12 +118,16 @@ async function loadLiveReport(range: DepartmentFilterInput["dateRange"], withAct
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const mine = orThrow(await supabase
+  const { data: mine, error: mineError } = await supabase
     .from("memberships")
     .select("department_id, department:department_id(name)")
     .eq("user_id", user?.id ?? "00000000-0000-0000-0000-000000000000")
     .eq("role", "department_admin")
-    .eq("status", "active"));
+    .eq("status", "active");
+  if (mineError) {
+    console.error("department membership read failed:", mineError.message);
+    throw new Error("Could not load your data.");
+  }
   const depts = (mine ?? []).map((m: any) => m.department_id as string);
   const department = (mine ?? []).map((m: any) => m.department?.name).filter(Boolean).join(", ");
 

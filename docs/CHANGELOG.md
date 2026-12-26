@@ -5,6 +5,18 @@ All notable changes to Campus Innovation OS are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Student project page shows lifecycle progress: step number, completion percentage, a labelled progress bar and the evidence the next stage asks for.
+- Tests: direct unit tests for utilities, the capped body reader, password actions, evidence paths, command palette search, motion tokens, the scene store, capability detection and masks, monthly trend, and the avatar, progress ring, segmented control, show-more, password input, skeleton, empty state, CSV export, stage tracker and points display.
+- Student project page: a quiet-project nudge after 30 days without activity, matching the department's stalled rule.
+- Department members: mentor load by stage (active projects per mentor at each stage, total, stalled) with CSV export.
+- Department reports: stage snapshot table (projects, share, stalled per stage) with CSV export, plus the distribution bar.
+- Department pipeline: stage distribution bar, counts on the stage filter (now labelled and keyboard-pressable) and a progress meter per row.
+- Mentor projects page: stage filter with counts and a progress meter on each card.
+- `lib/stage-journey.ts` derives that view from a stage (`getStageJourney`) and exports an `isLifecycleStage` guard.
+
 ## [1.0.0-rc] - 2026-11-27
 
 ### Added

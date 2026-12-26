@@ -15,8 +15,17 @@ describe("safeRedirectPath", () => {
     "/login",
     "/dashboard\n/x",
     "%E0%A4%A",
+    "/dashboardevil",
+    "/dashboard/../login",
+    "/dashboard/%2e%2e/login",
+    "/dashboard/./x",
   ])("rejects %s", (bad) => {
     expect(safeRedirectPath(bad)).toBe("/dashboard/student");
+  });
+  it("allows the dashboard root and dots inside a query or name", () => {
+    for (const ok of ["/dashboard", "/dashboard?tab=1", "/dashboard/a?x=../y", "/dashboard/v1.2"]) {
+      expect(safeRedirectPath(ok)).toBe(ok);
+    }
   });
   it("falls back for empty values and honours a custom fallback", () => {
     expect(safeRedirectPath(null)).toBe("/dashboard/student");

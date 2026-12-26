@@ -158,3 +158,12 @@ Append-only: date, change, test result, commit.
 - 2026-12-25: 320 px and axe sweep of 30 pages: fixed auth landmarks, architecture main, keyboard access to 4 tables. Landing page (333 px table, one region) waits on T-144.
 - 2026-12-25: T-281 reads no longer hide database errors (department report, mentor queues, deletion status, sign-up list, project points, public profile). 325 unit tests.
 - 2026-12-25: final build verified in browser: 121 e2e pass, 49 flows pass (mobile spec timed out once under load, passed alone). T-237, T-239 tests added.
+- 2026-12-18: T-133 done: stage journey on the student project page; helper adds guard, position, previous and remaining; component adds progress bar semantics and state tags; 308 unit tests pass, typecheck and lint clean.
+- 2026-12-18: T-134 done: mentor stage filter and card meter; 320 unit tests, typecheck and lint clean, 9 flow tests pass on a production build.
+- 2026-12-18: hard date reached for the mentor test (goals: 2 mentors, 5 sample requests, <25 min, weekly intent) and a named sponsor (Q1). No result recorded; asked the owner. A miss needs a re-baseline decision (PLAN: slip >20%).
+- 2026-12-18: T-135 done: department pipeline distribution, counted filter and row meters; unit, typecheck, lint clean; 11 flow tests pass on a production build.
+- 2026-12-18: T-136 done: reports stage snapshot with stalled counts and CSV; pipeline now loads through the shared hook; 332 unit tests, typecheck and lint clean, 16 flow tests pass on a production build.
+- 2026-12-18: T-137 done: mentor load by stage on the members page; 342 unit tests, typecheck and lint clean, 13 flow tests pass on a production build.
+- 2026-12-19: T-138 audit of mentor load: id grouping fix, scale guard (20,000 projects), CSV formula check; 347 unit tests, typecheck and lint clean, 54 flow tests pass.
+- 2026-12-20: T-139 done: inactivity nudge, same rule as the department's stalled flag, reset by milestones and stage history; 360 unit tests, typecheck and lint clean, 54 flow tests pass.
+- 2026-12-20: T-140 done: gap-filling tests and doc refresh; 474 unit tests pass, typecheck and lint clean; no production code changed.

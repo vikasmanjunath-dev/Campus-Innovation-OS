@@ -79,3 +79,36 @@ test("department sets the evidence requirement students see", async ({ page }) =
   await page.getByRole("button", { name: "Request Stage Transition" }).click();
   await expect(d.getByText(text)).toBeVisible();
 });
+
+test("pipeline shows stage distribution and filters by stage", async ({ page }) => {
+  await page.goto("/dashboard/department/pipeline");
+  await expect(page.getByRole("region", { name: "Stage distribution" })).toBeVisible();
+  const group = page.getByRole("group", { name: "Filter by stage" });
+  const all = group.getByRole("button", { name: /^All \(\d+\)$/ });
+  await expect(all).toHaveAttribute("aria-pressed", "true");
+  const rowsBefore = await page.locator("tbody tr").count();
+  const chip = group.getByRole("button", { name: /\((?!0\))\d+\)$/ }).nth(1);
+  const n = Number((await chip.innerText()).match(/\((\d+)\)/)![1]);
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("tbody tr")).toHaveCount(n);
+  expect(n).toBeLessThanOrEqual(rowsBefore);
+});
+
+test("reports page shows the stage snapshot", async ({ page }) => {
+  await page.goto("/dashboard/department/reports");
+  const snap = page.getByRole("region", { name: "Stage snapshot" });
+  await expect(snap).toBeVisible();
+  await expect(snap.getByRole("row")).toHaveCount(6);
+  await expect(snap.getByRole("rowheader")).toHaveText(["Idea", "Prototype", "Validation", "Pilot", "Launched"]);
+  await expect(snap.getByRole("button", { name: /Export CSV/ })).toBeEnabled();
+  await expect(page.getByRole("region", { name: "Stage distribution" })).toBeVisible();
+});
+
+test("members page shows mentor load by stage", async ({ page }) => {
+  await page.goto("/dashboard/department/members");
+  const table = page.getByRole("table", { name: /Active projects per mentor/ });
+  await expect(table).toBeVisible();
+  await expect(table.getByRole("columnheader")).toHaveText(["Mentor", "Idea", "Prototype", "Validation", "Pilot", "Launched", "Total", "Stalled"]);
+  expect(await table.getByRole("rowheader").count()).toBeGreaterThan(0);
+});
