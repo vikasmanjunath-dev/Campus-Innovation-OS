@@ -10,6 +10,7 @@ export const EVIDENCE_MAX_BYTES = 10 * 1024 * 1024;
 
 /** Returns an error message, or null when the file is acceptable. */
 export function validateEvidence(file: File): string | null {
+  if (file.size === 0) return "That file is empty. Choose the PDF or image that shows your work.";
   if (file.size > EVIDENCE_MAX_BYTES) return "That file is over 10 MB. Choose a smaller PDF or image.";
   if (!(EVIDENCE_MIMES as readonly string[]).includes(file.type))
     return "Unsupported file type. Use a PDF, PNG, JPEG or WebP.";
