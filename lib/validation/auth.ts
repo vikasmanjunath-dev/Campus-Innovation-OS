@@ -1,5 +1,6 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
+import "@/lib/validation/messages";
 
 export const userRoleSchema = z.enum([
   "student",

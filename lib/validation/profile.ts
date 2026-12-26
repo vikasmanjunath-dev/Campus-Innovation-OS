@@ -1,5 +1,6 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
+import "@/lib/validation/messages";
 import { Profile, ProfileVisibility } from "@/types";
 
 // z.url() alone accepts "javascript:" and "data:", which would run script from a public profile.

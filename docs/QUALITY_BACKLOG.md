@@ -10,8 +10,8 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-004 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-005 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-006 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-007 | request a stage change (`components/projects/stage-transition-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-008 | request a stage change (`components/projects/stage-transition-modal.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
+| Q-007 | request a stage change (`components/projects/stage-transition-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
+| Q-008 | request a stage change (`components/projects/stage-transition-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
 | Q-009 | request a stage change (`components/projects/stage-transition-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
 | Q-010 | command palette (`components/command/command-palette.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-011 | command palette (`components/command/command-palette.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
