@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import * as React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -12,9 +13,10 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
   const [dueOn, setDueOn] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
 
+  const fail = useThrowAsync();
   const load = React.useCallback(() => {
-    getMilestonesAction(projectId).then(setItems);
-  }, [projectId]);
+    getMilestonesAction(projectId).then(setItems, fail);
+  }, [projectId, fail]);
   React.useEffect(load, [load]);
 
   const run = async (action: Promise<{ success: boolean; error?: string }>) => {

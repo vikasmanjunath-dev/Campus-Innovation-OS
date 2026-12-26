@@ -213,15 +213,15 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-248 | tests for auth actions (live paths) | P2 | ⬜ | happy, empty and error paths |
 | T-249 | coverage floor in CI | P2 | ⬜ | fails if line coverage drops |
 | | **Type strictness (noUncheckedIndexedAccess, 284 errors)** | | | |
-| T-250 | index safety in lib/department | P3 | ⬜ | 0 errors in that area |
-| T-251 | index safety in lib/project | P3 | ⬜ | 0 errors in that area |
-| T-252 | index safety in lib/collaboration and lib/profile | P3 | ⬜ | 0 errors in that area |
-| T-253 | index safety in lib/demo and remaining lib | P3 | ⬜ | 0 errors in that area |
-| T-254 | index safety in components | P3 | ⬜ | 0 errors in that area |
-| T-255 | index safety in app | P3 | ⬜ | 0 errors in that area |
-| T-256 | index safety in components/landing scene | P3 | ⬜ | 0 errors in that area |
-| T-257 | index safety in tests and scripts | P3 | ⬜ | 0 errors in that area |
-| T-258 | turn on noUncheckedIndexedAccess | P3 | ⬜ | tsc clean |
+| T-250 | index safety in lib/department | P3 | ✅ | 0 errors in that area |
+| T-251 | index safety in lib/project | P3 | ✅ | 0 errors in that area |
+| T-252 | index safety in lib/collaboration and lib/profile | P3 | ✅ | 0 errors in that area |
+| T-253 | index safety in lib/demo and remaining lib | P3 | ✅ | 0 errors in that area |
+| T-254 | index safety in components | P3 | ✅ | 0 errors in that area |
+| T-255 | index safety in app | P3 | ✅ | 0 errors in that area |
+| T-256 | index safety in components/landing scene | P3 | ✅ | 0 errors in that area |
+| T-257 | index safety in tests and scripts | P3 | ✅ | 0 errors in that area |
+| T-258 | turn on noUncheckedIndexedAccess | P3 | ✅ | tsc clean |
 | | **Remove any (29)** | | | |
 | T-259 | replace any in lib actions | P3 | ⬜ | no any; tsc clean |
 | T-260 | replace any in lib other | P3 | ⬜ | no any; tsc clean |

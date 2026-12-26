@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import * as React from "react";
 import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
@@ -13,9 +14,10 @@ export function StageRequirements() {
   const [values, setValues] = React.useState<Requirements | null>(null);
   const [message, setMessage] = React.useState("");
 
+  const fail = useThrowAsync();
   React.useEffect(() => {
-    getStageRequirementsAction().then(setValues);
-  }, []);
+    getStageRequirementsAction().then(setValues, fail);
+  }, [fail]);
 
   const save = async (stage: (typeof STAGES)[number]) => {
     const result = await attempt(() => setStageRequirementAction({ stage, requirement: values?.[stage] ?? "" }));
