@@ -13,9 +13,9 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-007 | request a stage change (`components/projects/stage-transition-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
 | Q-008 | request a stage change (`components/projects/stage-transition-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
 | Q-009 | request a stage change (`components/projects/stage-transition-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-010 | command palette (`components/command/command-palette.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-011 | command palette (`components/command/command-palette.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
-| Q-012 | command palette (`components/command/command-palette.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
+| Q-010 | command palette (`components/command/command-palette.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
+| Q-011 | command palette (`components/command/command-palette.tsx`) | double submit, stale state and lost input | P1 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
+| Q-012 | command palette (`components/command/command-palette.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
 | Q-013 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | publish-opportunity-modal.test.tsx; dropped skill and spots field fixed |
 | Q-014 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | publish-opportunity-modal.test.tsx; dropped skill and spots field fixed |
 | Q-015 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
