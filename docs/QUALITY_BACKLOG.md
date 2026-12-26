@@ -19,8 +19,8 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-013 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | publish-opportunity-modal.test.tsx; dropped skill and spots field fixed |
 | Q-014 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | publish-opportunity-modal.test.tsx; dropped skill and spots field fixed |
 | Q-015 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-016 | submit an achievement (`components/profiles/achievement-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-017 | submit an achievement (`components/profiles/achievement-modal.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
+| Q-016 | submit an achievement (`components/profiles/achievement-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | achievement-modal.test.tsx; orphaned uploads and bad dates fixed |
+| Q-017 | submit an achievement (`components/profiles/achievement-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | achievement-modal.test.tsx; orphaned uploads and bad dates fixed |
 | Q-018 | submit an achievement (`components/profiles/achievement-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
 | Q-019 | edit profile (`components/profiles/profile-editor.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
 | Q-020 | edit profile (`components/profiles/profile-editor.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
