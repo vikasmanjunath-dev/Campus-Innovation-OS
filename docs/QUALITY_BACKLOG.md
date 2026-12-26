@@ -7,8 +7,8 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-001 | create project (`components/projects/create-project-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
 | Q-002 | create project (`components/projects/create-project-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
 | Q-003 | create project (`components/projects/create-project-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-004 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
-| Q-005 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
+| Q-004 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | team-collaborators.test.tsx; stuck submit, stale auto-close, duplicate offer fixed |
+| Q-005 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | double submit, stale state and lost input | P1 | ✅ | team-collaborators.test.tsx; stuck submit, stale auto-close, duplicate offer fixed |
 | Q-006 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
 | Q-007 | request a stage change (`components/projects/stage-transition-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
 | Q-008 | request a stage change (`components/projects/stage-transition-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
