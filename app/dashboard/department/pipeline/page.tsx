@@ -3,7 +3,7 @@
 import { useStageProjects } from "@/components/department/use-stage-projects";
 import { ReassignMentor } from "@/components/department/reassign-mentor";
 import { getAssignableMentorsAction } from "@/lib/department/actions";
-import { isStalled, STALE_DAYS, type PipelineProject } from "@/lib/department/metrics";
+import { isStalled, STALE_DAYS } from "@/lib/department/metrics";
 import * as React from "react";
 import { isoDay } from "@/lib/format";
 import { ExportCsv } from "@/components/ui/export-csv";
@@ -15,16 +15,12 @@ import { StageFilter, type StageFilterValue } from "@/components/ui/stage-filter
 import { StageDistribution } from "@/components/ui/stage-distribution";
 import { countByStage } from "@/lib/stage-summary";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { ButtonLink } from "@/components/ui/button";
 import {
-  FolderGit2,
   ArrowLeft,
   ExternalLink,
   Search,
-  Filter,
 } from "lucide-react";
-import { LifecycleStage } from "@/types";
 
 
 export default function DepartmentPipelinePage() {
@@ -103,7 +99,7 @@ export default function DepartmentPipelinePage() {
 
         <div className="relative w-full sm:w-64">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search projects or leads"
             placeholder="Search projects or leads..."
@@ -115,7 +111,7 @@ export default function DepartmentPipelinePage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-hairline bg-surface shadow-xs">
+      <div className="overflow-x-auto rounded-xl border border-hairline bg-surface shadow-xs" role="region" aria-label="Project pipeline table" tabIndex={0}>
         <table className="w-full text-left text-xs">
           <thead className="bg-fill border-b border-hairline text-ink-2 font-semibold uppercase text-xs">
             <tr>

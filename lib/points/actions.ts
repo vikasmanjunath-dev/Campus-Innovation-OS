@@ -3,14 +3,13 @@
 import { isDemoMode } from "@/lib/site";
 import { demo, demoId } from "@/lib/demo/store";
 import { createClient } from "@/lib/supabase/server";
+import { orThrow } from "@/lib/supabase/or-throw";
 import {
   awardPointsSchema,
-  POINT_VALUES,
   calculateTotalPoints,
   type AwardPointsInput,
 } from "@/lib/validation/points";
 import { ProjectPoint } from "@/types";
-import { revalidatePath } from "next/cache";
 
 export interface PointsActionResult {
   success: boolean;
@@ -70,7 +69,8 @@ export async function getProjectPointsAction(projectId: string): Promise<{
     .eq("project_id", projectId)
     .order("created_at", { ascending: false });
 
-  if (error || !dbPoints || dbPoints.length === 0) {
+  orThrow({ data: dbPoints, error });
+  if (!dbPoints?.length) {
     return { total: 0, points: [] };
   }
 

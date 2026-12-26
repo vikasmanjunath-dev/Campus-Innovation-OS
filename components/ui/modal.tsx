@@ -50,10 +50,10 @@ export function useFocusTrap(active: boolean, container: React.RefObject<HTMLEle
       const current = document.activeElement as HTMLElement | null;
       if (e.shiftKey && (current === first || !node.contains(current))) {
         e.preventDefault();
-        last.focus();
+        last!.focus();
       } else if (!e.shiftKey && (current === last || !node.contains(current))) {
         e.preventDefault();
-        first.focus();
+        first!.focus();
       }
     };
     document.addEventListener("keydown", onKeyDown, true);
@@ -123,7 +123,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
         <div className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-6">
           <motion.div
             aria-hidden
-            className="absolute inset-0 bg-scrim backdrop-blur-sm"
+            className="absolute inset-0 bg-scrim"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -143,7 +143,7 @@ export function Modal({ open, onClose, title, description, children, footer, siz
             transition={reduce ? { duration: 0.15 } : spring.sheet}
             className={cn(
               "relative flex max-h-[92svh] w-full flex-col overflow-hidden bg-surface text-ink shadow-raised outline-none",
-              "rounded-t-2xl sm:rounded-2xl",
+              "rounded-t-2xl sm:rounded-xl",
               WIDTH[size],
               className
             )}

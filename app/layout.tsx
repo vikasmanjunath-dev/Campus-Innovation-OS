@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import "./tokens.css";
 import "./globals.css";
 import { Providers } from "@/components/providers/providers";
 import { themeInitScript } from "@/components/theme/theme-provider";

@@ -9,13 +9,11 @@ import { ExportCsv } from "@/components/ui/export-csv";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import {
   Award,
   ArrowLeft,
   CheckCircle2,
   FileText,
-  Calendar,
   ShieldCheck,
   Search,
 } from "lucide-react";
@@ -77,7 +75,7 @@ export default function DepartmentVerifiedAchievementsPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full sm:w-72">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search credentials, students, types"
             placeholder="Search credentials, students, types..."

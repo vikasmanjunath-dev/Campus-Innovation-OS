@@ -10,10 +10,9 @@ import {
   type ProfileEditInput,
 } from "@/lib/validation/profile";
 import { updateProfileAction } from "@/lib/profile/actions";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   Lock,
   Globe,
@@ -194,7 +193,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label htmlFor="pf-displayName" className="text-xs font-semibold text-ink">Display Name</label>
-              <Input id="pf-displayName" {...register("displayName")} placeholder="Aarav Sharma" />
+              <Input maxLength={60} id="pf-displayName" {...register("displayName")} placeholder="Aarav Sharma" />
               {errors.displayName && (
                 <p className="text-xs text-danger-ink">{errors.displayName.message}</p>
               )}
@@ -204,7 +203,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               <label htmlFor="pf-slug" className="text-xs font-semibold text-ink">
                 Public Profile Handle (/u/[slug])
               </label>
-              <Input id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
+              <Input maxLength={30} id="pf-slug" {...register("slug")} placeholder="aarav-sharma" />
               {/* Keyed by the handle, so an old "copied" note does not stay after an edit. */}
               {watchedVisibility === "public" && profileEditSchema.shape.slug.safeParse(currentValues.slug).success && (
                 <CopyProfileLink key={currentValues.slug} slug={currentValues.slug!} />
@@ -217,7 +216,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
 
           <div className="space-y-1">
             <label htmlFor="pf-bio" className="text-xs font-semibold text-ink">Builder Bio</label>
-            <textarea id="pf-bio"
+            <textarea maxLength={500} id="pf-bio"
               {...register("bio")}
               rows={3}
               placeholder="Tell mentors and collaborators about what you build, your domain interests, and key technical achievements..."
@@ -232,7 +231,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
               <label htmlFor="pf-programme" className="text-xs font-semibold text-ink">Academic Programme</label>
-              <Input id="pf-programme"
+              <Input maxLength={100} id="pf-programme"
                 {...register("programme")}
                 placeholder="B.Tech Computer Science & Engineering"
               />
@@ -258,7 +257,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
               Technical Skills & Competencies
             </label>
             <div className="flex gap-2">
-              <Input
+              <Input maxLength={40}
                 aria-label="Add a skill"
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
@@ -296,6 +295,50 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
             </div>
           </div>
 
+          {/* Interests */}
+          <div className="space-y-2">
+            <label className="text-xs font-semibold text-ink">
+              Interests
+            </label>
+            <div className="flex gap-2">
+              <Input maxLength={40}
+                aria-label="Add an interest"
+                value={interestInput}
+                onChange={(e) => setInterestInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addInterest();
+                  }
+                }}
+                placeholder="Type an interest (e.g. robotics, agritech) and press Enter"
+                className="text-xs"
+              />
+              <Button type="button" onClick={addInterest} variant="secondary" size="sm" className="gap-1 text-xs">
+                <Plus className="h-3.5 w-3.5" />
+                <span>Add</span>
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {watchedInterests.map((interest) => (
+                <span
+                  key={interest}
+                  className="inline-flex items-center gap-1 rounded-md bg-fill-2 px-2.5 py-1 text-xs font-medium text-ink border border-hairline"
+                >
+                  <span>{interest}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeInterest(interest)}
+                  aria-label={`Remove ${interest}`}
+                    className="inline-flex min-h-[24px] min-w-[24px] items-center justify-center text-ink-2 hover:text-ink"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                </span>
+              ))}
+            </div>
+          </div>
+
           {/* Section 4: External Links */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="space-y-1">
@@ -303,30 +346,30 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                 <Github className="h-3.5 w-3.5" />
                 <span>GitHub Profile</span>
               </label>
-              <Input id="pf-githubUrl" {...register("githubUrl")} placeholder="https://github.com/..." />
+              <Input maxLength={200} id="pf-githubUrl" {...register("githubUrl")} placeholder="https://github.com/..." />
             </div>
             <div className="space-y-1">
               <label htmlFor="pf-linkedinUrl" className="text-xs font-semibold text-ink flex items-center gap-1">
                 <Linkedin className="h-3.5 w-3.5" />
                 <span>LinkedIn Profile</span>
               </label>
-              <Input id="pf-linkedinUrl" {...register("linkedinUrl")} placeholder="https://linkedin.com/in/..." />
+              <Input maxLength={200} id="pf-linkedinUrl" {...register("linkedinUrl")} placeholder="https://linkedin.com/in/..." />
             </div>
             <div className="space-y-1">
               <label htmlFor="pf-websiteUrl" className="text-xs font-semibold text-ink flex items-center gap-1">
                 <LinkIcon className="h-3.5 w-3.5" />
                 <span>Portfolio Website</span>
               </label>
-              <Input id="pf-websiteUrl" {...register("websiteUrl")} placeholder="https://..." />
+              <Input maxLength={200} id="pf-websiteUrl" {...register("websiteUrl")} placeholder="https://..." />
             </div>
           </div>
 
           {/* Section 5: Institutional Visibility Controls */}
           <div className="rounded-xl border border-hairline bg-fill p-4 space-y-3">
             <div>
-              <h4 className="text-xs font-bold text-ink">
+              <h3 className="text-xs font-bold text-ink">
                 Institutional Visibility & Privacy Setting
-              </h4>
+              </h3>
               <p className="text-xs text-ink-2">
                 Choose who can view your profile information. Private by default.
               </p>
@@ -376,7 +419,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
                     <span>Institution Only</span>
                   </div>
                   <p className="text-xs text-ink-2 font-normal">
-                    Visible to verified faculty and students in CSE.
+                    Visible to verified faculty and students at your institution.
                   </p>
                 </div>
               </label>

@@ -12,7 +12,7 @@ describe("overdue reviews", () => {
   });
 
   it("lists only late pending requests, oldest first", async () => {
-    const [first] = demo.requests;
+    const first = demo.requests[0]!;
     demo.requests.push(
       { ...first, id: "new", status: "submitted", created_at: new Date().toISOString() },
       { ...first, id: "old", status: "submitted", created_at: "2000-01-01T00:00:00Z" },

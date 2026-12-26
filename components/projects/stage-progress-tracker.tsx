@@ -1,10 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { LifecycleStage, VerificationStatus } from "@/types";
 import { STAGES_ORDER, STAGE_META, getNextStage } from "@/lib/validation/project";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { CheckCircle2, Clock, ArrowRight, ShieldAlert } from "lucide-react";
+import { CheckCircle2, Clock, ShieldAlert } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface StageProgressTrackerProps {
@@ -24,7 +23,7 @@ export function StageProgressTracker({
   const currentIdx = STAGES_ORDER.indexOf(currentStage);
 
   return (
-    <div className={cn("rounded-2xl border border-hairline bg-surface p-5 shadow-xs space-y-4", className)}>
+    <div className={cn("rounded-xl border border-hairline bg-surface p-5 shadow-xs space-y-4", className)}>
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3">
         <div className="flex items-center gap-2">
           <span className="text-xs font-semibold text-ink-2">Approved State:</span>
@@ -33,7 +32,7 @@ export function StageProgressTracker({
 
         {pendingRequest ? (
           <div className="inline-flex items-center gap-1.5 rounded-full bg-warning-soft px-2.5 py-1 text-xs font-medium text-warning-ink border border-warning-line">
-            <Clock className="h-3.5 w-3.5 text-warning-ink animate-pulse" />
+            <Clock className="h-3.5 w-3.5 text-warning-ink" />
             <span>
               Transition Pending Review: {STAGE_META[currentStage].label} → {STAGE_META[pendingRequest.toStage].label}
             </span>

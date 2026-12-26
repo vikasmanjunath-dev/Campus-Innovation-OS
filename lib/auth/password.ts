@@ -4,12 +4,13 @@ import "@/lib/validation/zod-config";
 import { z } from "zod";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
+import { orThrow } from "@/lib/supabase/or-throw";
 
 type Result = { success: boolean; error?: string };
 
 /** Emails a reset link. The reply is the same whether or not the address has an account. */
 export async function requestPasswordResetAction(email: string): Promise<Result> {
-  const parsed = z.string().trim().email("Enter a valid email address").safeParse(email);
+  const parsed = z.string().trim().max(254, "Email is too long").email("Enter a valid email address").safeParse(email);
   if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message };
   if (isDemoMode) return { success: true };
   const app = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
@@ -45,7 +46,7 @@ export async function getMembershipStatusAction(): Promise<"active" | "pending" 
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data } = await supabase.from("memberships").select("status").eq("user_id", user.id);
+  const data = orThrow(await supabase.from("memberships").select("status").eq("user_id", user.id));
   const all = (data ?? []).map((m: { status: string }) => m.status);
   return all.includes("active") ? "active" : all.includes("pending") ? "pending" : all.includes("rejected") ? "rejected" : null;
 }

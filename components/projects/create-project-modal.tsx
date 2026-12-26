@@ -127,7 +127,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
     );
 
   const next = async () => {
-    if (await trigger([...STEPS[step].fields])) setStep((s) => s + 1);
+    if (await trigger([...STEPS[step]!.fields])) setStep((s) => s + 1);
   };
 
   const onSubmit = async (data: ProjectCreationInput) => {
@@ -162,7 +162,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
       onClose={() => onCancel?.()}
       dismissible={!submitting}
       title="New project"
-      description={`Step ${step + 1} of ${STEPS.length} · ${STEPS[step].title}`}
+      description={`Step ${step + 1} of ${STEPS.length} · ${STEPS[step]!.title}`}
       footer={
         <div className="space-y-3">
           <div className="min-h-[1rem] text-xs text-ink-2" aria-live="polite">
@@ -239,7 +239,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
         {step === 0 && (
           <>
             <Field label="Project title" required error={errors.title?.message}>
-              <Input {...register("title")} placeholder="e.g. AeroMesh drone telemetry network" data-autofocus />
+              <Input maxLength={120} {...register("title")} placeholder="e.g. AeroMesh drone telemetry network" data-autofocus />
             </Field>
             <Field
               label="Problem you are solving"
@@ -247,7 +247,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
               hint="At least 20 characters. Who has this problem, and why does it matter?"
               error={errors.problemStatement?.message}
             >
-              <Textarea rows={5} {...register("problemStatement")} />
+              <Textarea maxLength={2000} rows={5} {...register("problemStatement")} />
             </Field>
           </>
         )}
@@ -255,14 +255,14 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
         {step === 1 && (
           <>
             <Field label="Your solution" required error={errors.solutionDescription?.message}>
-              <Textarea rows={4} {...register("solutionDescription")} />
+              <Textarea maxLength={2000} rows={4} {...register("solutionDescription")} />
             </Field>
             <Field label="Expected outcome" hint="What will exist when you are done?" error={errors.expectedOutcome?.message}>
-              <Input {...register("expectedOutcome")} />
+              <Input maxLength={1000} {...register("expectedOutcome")} />
             </Field>
             <div className="space-y-2">
               <Field label="Tech stack" hint="Press Enter to add" error={errors.technologyStack?.message as string | undefined}>
-                <Input
+                <Input maxLength={40}
                   value={techInput}
                   onChange={(e) => setTechInput(e.target.value)}
                   onKeyDown={(e) => {

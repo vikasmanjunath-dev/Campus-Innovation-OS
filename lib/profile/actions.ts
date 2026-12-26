@@ -15,7 +15,7 @@ import {
   type ProfileEditInput,
   type AchievementSubmissionInput,
 } from "@/lib/validation/profile";
-import { Profile, Achievement, EvidenceFile, ProfileVisibility } from "@/types";
+import { Profile, Achievement } from "@/types";
 import { revalidatePath } from "next/cache";
 
 export interface ProfileActionResult {
@@ -156,6 +156,7 @@ export async function getPublicProfile(slug: string): Promise<{
     .eq("slug", slug)
     .maybeSingle();
 
+  if (!isDemoMode) orThrow({ data: profile, error });
   if (error || !profile) {
     // Check fallback for mock demo
     if (isDemoMode && slug === "aarav-sharma") {
@@ -467,7 +468,7 @@ export async function exportMyDataAction(): Promise<{ filename: string; json: st
         .catch((error) => { reading = table; throw error; });
     }));
     // What others wrote about the user's work is their data too.
-    const ids = (key: string) => own[key].map((row) => row.id);
+    const ids = (key: string) => own[key]!.map((row) => row.id);
     reading = "reviews";
     received = await fetchAllByIds<{ id: string }>([...ids("stage_requests"), ...ids("achievements")], (chunk, from, to) =>
       supabase.from("reviews").select("*").in("target_id", chunk).order("id").range(from, to));

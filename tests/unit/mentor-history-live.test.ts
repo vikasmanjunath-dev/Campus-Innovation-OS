@@ -38,7 +38,7 @@ describe("live review history", () => {
     expect(history[1]).toMatchObject({ project_title: "Hackathon", student_name: "Ravi" });
     // A target the mentor may no longer read keeps the decision, without details.
     expect(history[2]).toMatchObject({ feedback: "Old." });
-    expect(history[2].project_title).toBeUndefined();
+    expect(history[2]!.project_title).toBeUndefined();
   });
 });
 

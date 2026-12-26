@@ -4,9 +4,7 @@ import * as React from "react";
 import { ExportCsv } from "@/components/ui/export-csv";
 import Link from "next/link";
 import { getMentorHistoryAction, MentorReviewHistoryItem } from "@/lib/mentor/actions";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardDescription, CardContent } from "@/components/ui/card";
 import { StageBadge } from "@/components/ui/stage-badge";
 import {
   History,
@@ -98,7 +96,7 @@ export default function MentorHistoryPage() {
 
         <div className="relative w-full sm:w-64">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search review feedback or project"
             placeholder="Search review feedback or project..."
@@ -115,7 +113,7 @@ export default function MentorHistoryPage() {
           Loading review history...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-hairline bg-fill space-y-2">
+        <div className="py-16 text-center rounded-xl border border-dashed border-hairline bg-fill space-y-2">
           <History className="h-8 w-8 text-ink-2 mx-auto" />
           <h3 className="text-sm font-bold text-ink">No Review Records Found</h3>
           <p className="text-xs text-ink-2">

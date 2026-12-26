@@ -36,7 +36,7 @@ export function AchievementActions({ id, status, description, onChanged }: { id:
     <div className="mt-3 space-y-2">
       {editing ? (
         <>
-          <Textarea aria-label="Revised description" rows={3} value={text} onChange={(e) => setText(e.target.value)} />
+          <Textarea maxLength={1000} aria-label="Revised description" rows={3} value={text} onChange={(e) => setText(e.target.value)} />
           <div className="flex gap-2">
             <Button size="sm" disabled={busy} onClick={resubmit}>Send for review</Button>
             <Button size="sm" variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>

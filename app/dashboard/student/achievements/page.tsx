@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLoad } from "@/lib/hooks";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -13,19 +14,17 @@ import { AchievementCard } from "@/components/profiles/achievement-card";
 import {
   Award,
   PlusCircle,
-  FileCheck2,
   AlertCircle,
   ArrowLeft,
   ShieldCheck,
   Clock,
-  Sparkles,
 } from "lucide-react";
 
 export default function StudentAchievementsPage() {
   const [showAchievementModal, setShowAchievementModal] = React.useState(false);
 
   // Demo student achievements store (matches student dashboard state)
-  const [achievements, setAchievements] = React.useState([
+  const [achievements] = React.useState([
     {
       id: "ach-1",
       title: "Smart India Hackathon Finalist",
@@ -59,10 +58,8 @@ export default function StudentAchievementsPage() {
   ]);
 
   const [mine, setMine] = React.useState<Awaited<ReturnType<typeof getMyAchievementsAction>> | null>(null);
-  const load = React.useCallback(() => {
-    getMyAchievementsAction().then(setMine);
-  }, []);
-  React.useEffect(load, [load]);
+  const load = React.useCallback(() => getMyAchievementsAction().then(setMine), []);
+  useLoad(load);
   // Live mode shows only database records; the demo keeps its samples below new submissions
   const loading = !isDemoMode && mine === null;
   const all = isDemoMode ? [...(mine?.items ?? []), ...achievements] : (mine?.items ?? []);
@@ -171,7 +168,7 @@ export default function StudentAchievementsPage() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-ink flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-link" />
+            <Award className="h-4 w-4 text-link" />
             <span>Recorded Credentials & Evidence</span>
           </h2>
           <span className="text-xs text-ink-2">

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useLoad } from "@/lib/hooks";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { useShowMore } from "@/components/ui/show-more";
@@ -9,9 +10,7 @@ import { exploreProjectsAction, type ExploreProject } from "@/lib/project/explor
 export default function ExplorePage() {
   const [projects, setProjects] = React.useState<ExploreProject[] | null>(null);
   const [query, setQuery] = React.useState("");
-  React.useEffect(() => {
-    exploreProjectsAction().then(setProjects);
-  }, []);
+  useLoad(React.useCallback(() => exploreProjectsAction().then(setProjects), []));
   const q = query.trim().toLowerCase();
   const matches = (projects ?? []).filter((p) =>
     `${p.title} ${p.problem_statement} ${p.technology_stack.join(" ")}`.toLowerCase().includes(q)
@@ -23,7 +22,7 @@ export default function ExplorePage() {
       <div className="space-y-3 border-b border-hairline pb-4">
         <h1 className="text-xl font-bold tracking-tight text-ink md:text-2xl">Explore projects</h1>
         <p className="text-xs text-ink-2">Work your department has chosen to share.</p>
-        <input
+        <input maxLength={100}
           type="search"
           aria-label="Search projects"
           placeholder="Search by title, problem or technology"

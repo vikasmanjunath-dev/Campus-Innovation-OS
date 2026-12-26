@@ -58,13 +58,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     return () => mq.removeEventListener("change", onChange);
   }, [theme]);
 
-  // Pause the mesh drift when the tab is hidden.
-  React.useEffect(() => {
-    const onVis = () => document.documentElement.setAttribute("data-hidden", String(document.hidden));
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-
   const setTheme = React.useCallback((t: Theme) => {
     setThemeState(t);
     try {

@@ -23,12 +23,10 @@ import {
   FileText,
   ExternalLink,
   FolderGit2,
-  Sparkles,
   ArrowRight,
-  ShieldCheck,
   History,
 } from "lucide-react";
-import { useLoad } from "@/lib/hooks";
+import { useFlash, useLoad } from "@/lib/hooks";
 import { WaitingBadge } from "@/components/mentor/waiting-badge";
 import { formatDate } from "@/lib/format";
 
@@ -38,13 +36,13 @@ export default function MentorDashboardPage() {
   const [history, setHistory] = React.useState<MentorReviewHistoryItem[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [activeReviewItem, setActiveReviewItem] = React.useState<ReviewQueueItem | null>(null);
-  const [feedbackBanner, setFeedbackBanner] = React.useState<string | null>(null);
+  const [feedbackBanner, setFeedbackBanner] = useFlash(5000);
 
   const loadData = React.useCallback(async () => {
     setLoading(true);
     const [q, proj, hist] = await Promise.all([
       getMentorQueueAction().catch(() => {
-        setFeedbackBanner("Could not load the review queue. Refresh to try again.");
+        setFeedbackBanner("Could not load the review queue. Refresh to try again.", { sticky: true });
         return [] as ReviewQueueItem[];
       }),
       getMentorAssignedProjectsAction(),
@@ -54,7 +52,7 @@ export default function MentorDashboardPage() {
     setAssignedProjects(proj);
     setHistory(hist);
     setLoading(false);
-  }, []);
+  }, [setFeedbackBanner]);
 
   useLoad(loadData);
 
@@ -64,14 +62,13 @@ export default function MentorDashboardPage() {
       `Review submitted successfully (${decision.toUpperCase().replace("_", " ")}). The student team has been notified and audit event appended.`
     );
     loadData();
-    setTimeout(() => setFeedbackBanner(null), 5000);
   };
 
   const approvedCount = history.filter((h) => h.decision === "approved").length;
 
   return (
     <div className="space-y-8">
-      <section aria-labelledby="mentor-name" className="rounded-2xl bg-surface p-6 shadow-rest md:p-8">
+      <section aria-labelledby="mentor-name" className="rounded-xl bg-surface p-6 shadow-rest md:p-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -243,7 +240,7 @@ export default function MentorDashboardPage() {
             </Link>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-hairline bg-surface shadow-xs">
+          <div className="overflow-x-auto rounded-xl border border-hairline bg-surface shadow-xs" role="region" aria-label="Mentored projects table" tabIndex={0}>
             <table className="w-full text-left text-xs">
               <thead className="bg-fill border-b border-hairline text-ink-2 font-semibold uppercase text-xs">
                 <tr>

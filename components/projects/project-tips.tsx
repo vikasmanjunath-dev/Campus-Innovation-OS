@@ -11,7 +11,7 @@ import {
   Circle,
   AlertOctagon,
   ArrowUpRight,
-  Sparkles,
+  Award,
   Compass,
 } from "lucide-react";
 import { useMounted } from "@/lib/hooks";
@@ -122,7 +122,7 @@ export function ProjectTips({ projectId, stage, className = "" }: ProjectTipsPro
                       </span>
                     ) : tip.category === "improvement_suggestion" ? (
                       <span className="inline-flex items-center gap-1 rounded bg-action/10 px-1.5 py-0.5 text-xs font-bold text-link border border-action/30">
-                        <Sparkles className="h-3 w-3" />
+                        <Award className="h-3 w-3" />
                         Polish
                       </span>
                     ) : (
@@ -132,13 +132,13 @@ export function ProjectTips({ projectId, stage, className = "" }: ProjectTipsPro
                       </span>
                     )}
 
-                    <h4
+                    <h3
                       className={`font-bold ${
                         isDone ? "line-through text-ink-2" : "text-ink"
                       }`}
                     >
                       {tip.title}
-                    </h4>
+                    </h3>
                   </div>
 
                   <button

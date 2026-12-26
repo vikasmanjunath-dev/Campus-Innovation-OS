@@ -11,7 +11,7 @@ export function safeRedirectPath(value: string | null | undefined, fallback = "/
     return fallback;
   }
   if (!v.startsWith("/") || v.startsWith("//") || v.includes("\\") || /[\u0000-\u001f]/.test(v)) return fallback;
-  const route = v.split(/[?#]/)[0];
+  const route = v.split(/[?#]/)[0]!;
   // Dot segments are resolved by the browser and could leave the dashboard.
   if (route.split("/").some((s) => s === "." || s === "..")) return fallback;
   if (route !== "/dashboard" && !route.startsWith("/dashboard/") && v !== "/" && v !== "/reset-password") return fallback;

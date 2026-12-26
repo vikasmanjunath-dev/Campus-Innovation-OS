@@ -10,7 +10,6 @@ import { AchievementReviewList } from "@/components/mentor/achievement-review-li
 import { ReviewDecisionModal } from "@/components/mentor/review-decision-modal";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { StageBadge } from "@/components/ui/stage-badge";
 import {
   ClipboardCheck,
@@ -19,7 +18,7 @@ import {
   ArrowLeft,
   Search,
 } from "lucide-react";
-import { useLoad } from "@/lib/hooks";
+import { useFlash, useLoad } from "@/lib/hooks";
 import { WaitingBadge } from "@/components/mentor/waiting-badge";
 import { useShowMore } from "@/components/ui/show-more";
 
@@ -29,17 +28,17 @@ export default function MentorQueuePage() {
   const [filterStage, setFilterStage] = React.useState<string>("all");
   const [searchQuery, setSearchQuery] = React.useState("");
   const [activeItem, setActiveItem] = React.useState<ReviewQueueItem | null>(null);
-  const [banner, setBanner] = React.useState<string | null>(null);
+  const [banner, setBanner] = useFlash(4000);
 
   const loadData = React.useCallback(async () => {
     setLoading(true);
     try {
       setQueue(await getMentorQueueAction());
     } catch {
-      setBanner("Could not load the review queue. Refresh to try again.");
+      setBanner("Could not load the review queue. Refresh to try again.", { sticky: true });
     }
     setLoading(false);
-  }, []);
+  }, [setBanner]);
 
   useLoad(loadData);
 
@@ -98,7 +97,6 @@ export default function MentorQueuePage() {
             setActiveItem(null);
             setBanner(`Decision submitted (${decision.toUpperCase().replace("_", " ")}). The team has been notified.`);
             loadData();
-            setTimeout(() => setBanner(null), 4000);
           }}
         />
       )}
@@ -123,7 +121,7 @@ export default function MentorQueuePage() {
 
         <div className="relative w-full sm:w-64">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search queue by project or lead"
             placeholder="Search queue by project or lead..."
@@ -140,7 +138,7 @@ export default function MentorQueuePage() {
           Loading stage requests...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-hairline bg-fill space-y-2">
+        <div className="py-16 text-center rounded-xl border border-dashed border-hairline bg-fill space-y-2">
           <CheckCircle2 className="h-8 w-8 text-success-ink mx-auto" />
           <h3 className="text-sm font-bold text-ink">No Pending Requests</h3>
           <p className="text-xs text-ink-2">

@@ -74,10 +74,10 @@ describe("stageSnapshot", () => {
   });
 
   it("treats a project at exactly the stale limit as active", () => {
-    expect(stageSnapshot([row("idea", "active", 30)], now)[0].stalled).toBe(0);
+    expect(stageSnapshot([row("idea", "active", 30)], now)[0]!.stalled).toBe(0);
   });
 
   it("does not call a project with no recorded activity stalled", () => {
-    expect(stageSnapshot([{ current_stage: "idea", status: "active" }], now)[0].stalled).toBe(0);
+    expect(stageSnapshot([{ current_stage: "idea", status: "active" }], now)[0]!.stalled).toBe(0);
   });
 });

@@ -24,8 +24,8 @@ describe("MentorLoadTable", () => {
     render(<MentorLoadTable projects={projects} now={now} />);
     const rows = screen.getAllByRole("row").slice(1);
     expect(rows).toHaveLength(2);
-    expect(within(rows[0]).getByRole("rowheader")).toHaveTextContent("Dr. A");
-    expect(within(rows[0]).getAllByRole("cell").map((c) => c.textContent)).toEqual(["1", "0", "0", "1", "0", "2", "1"]);
+    expect(within(rows[0]!).getByRole("rowheader")).toHaveTextContent("Dr. A");
+    expect(within(rows[0]!).getAllByRole("cell").map((c) => c.textContent)).toEqual(["1", "0", "0", "1", "0", "2", "1"]);
   });
 
   it("offers a CSV export when there are rows", () => {

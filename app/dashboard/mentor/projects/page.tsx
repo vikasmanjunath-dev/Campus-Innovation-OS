@@ -8,7 +8,7 @@ import { getMentorAssignedProjectsAction } from "@/lib/mentor/actions";
 import { Project } from "@/types";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button, ButtonLink } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { StageMeter } from "@/components/ui/stage-meter";
 import { StageFilter, type StageFilterValue } from "@/components/ui/stage-filter";
@@ -18,8 +18,6 @@ import {
   ArrowLeft,
   ExternalLink,
   Search,
-  Layers,
-  Sparkles,
 } from "lucide-react";
 import { useShowMore } from "@/components/ui/show-more";
 import { useLoad } from "@/lib/hooks";
@@ -75,7 +73,7 @@ export default function MentorProjectsPage() {
 
         <div className="relative w-full sm:w-64">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search assigned projects"
             placeholder="Search assigned projects..."
@@ -95,7 +93,7 @@ export default function MentorProjectsPage() {
           Loading assigned projects...
         </div>
       ) : filtered.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-hairline bg-fill space-y-2">
+        <div className="py-16 text-center rounded-xl border border-dashed border-hairline bg-fill space-y-2">
           <FolderGit2 className="h-8 w-8 text-ink-2 mx-auto" />
           <h3 className="text-sm font-bold text-ink">No Projects Found</h3>
           <p className="text-xs text-ink-2">

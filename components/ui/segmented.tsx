@@ -44,7 +44,7 @@ export function Segmented<T extends string>({ value, onChange, options, label, c
     else if (e.key === "End") next = n - 1;
     if (next < 0) return;
     e.preventDefault();
-    onChange(options[next].value);
+    onChange(options[next]!.value);
     refs.current[next]?.focus();
   };
 

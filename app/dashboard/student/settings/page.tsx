@@ -15,9 +15,6 @@ import {
   Settings,
   ArrowLeft,
   ExternalLink,
-  ShieldCheck,
-  Globe,
-  Lock,
 } from "lucide-react";
 
 const EMPTY_PROFILE: ProfileEditInput = {

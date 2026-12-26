@@ -14,7 +14,7 @@ describe("sitemap and robots", () => {
     expect(urls.filter((p) => /^\/(dashboard|auth|api)\b/.test(p))).toEqual([]);
   });
   it("tells crawlers to skip private areas and where the sitemap is", () => {
-    expect(rule.disallow).toEqual(expect.arrayContaining(["/dashboard/", "/auth/", "/api/"]));
+    expect(rule!.disallow).toEqual(expect.arrayContaining(["/dashboard/", "/auth/", "/api/"]));
     expect(robots().sitemap).toMatch(/\/sitemap\.xml$/);
   });
 });

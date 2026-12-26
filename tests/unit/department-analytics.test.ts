@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
   departmentFilterSchema,
-  DATE_RANGE_LABELS,
 } from "@/lib/validation/department";
 import {
   getDepartmentAnalyticsAction,

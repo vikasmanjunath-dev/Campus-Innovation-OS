@@ -70,9 +70,9 @@ test.describe("Landing: hero and audience", () => {
 
   test("heading order never skips a level", async ({ page }) => {
     await page.goto("/" + calm);
-    const levels = await page.locator("h1,h2,h3,h4").evaluateAll((els) => els.map((e) => +e.tagName[1]));
+    const levels = await page.locator("h1,h2,h3,h4").evaluateAll((els) => els.map((e) => +e.tagName[1]!));
     expect(levels[0]).toBe(1);
-    levels.forEach((l, i) => i && expect(l - levels[i - 1]).toBeLessThanOrEqual(1));
+    levels.forEach((l, i) => i && expect(l - levels[i - 1]!).toBeLessThanOrEqual(1));
   });
 });
 

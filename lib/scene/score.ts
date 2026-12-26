@@ -172,7 +172,7 @@ export function gateAt(p: number): 0 | 1 | 2 | 3 | 4 | 5 {
 /** 0..1 progress inside gate n's own range. */
 export function localProgress(p: number, n: number): number {
   const g = GATES[n - 1];
-  return clamp((p - g.p[0]) / (g.p[1] - g.p[0]));
+  return clamp((p - g!.p[0]) / (g!.p[1] - g!.p[0]));
 }
 
 /**
@@ -182,8 +182,8 @@ export function localProgress(p: number, n: number): number {
 export function keyPosition(p: number, keys: readonly CameraKey[] = CAMERA_KEYS): { i: number; f: number } {
   const pp = clamp(p);
   for (let i = 0; i < keys.length - 1; i++) {
-    const a = keys[i].p;
-    const b = keys[i + 1].p;
+    const a = keys[i]!.p;
+    const b = keys[i + 1]!.p;
     if (pp <= b) {
       const raw = b === a ? 0 : (pp - a) / (b - a);
       return { i, f: lerp(raw, easeInOutCubic(raw), 0.55) };

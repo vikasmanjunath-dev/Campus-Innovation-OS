@@ -17,8 +17,8 @@ describe("Explore page", () => {
     const box = screen.getByRole("searchbox", { name: "Search projects" });
     for (const [q, hit, miss] of [["SOIL", "SoilSense", "AeroMesh"], ["lora", "AeroMesh", "SoilSense"], ["moisture", "SoilSense", "AeroMesh"]]) {
       fireEvent.change(box, { target: { value: q } });
-      expect(screen.getByText(hit)).toBeInTheDocument();
-      expect(screen.queryByText(miss)).toBeNull();
+      expect(screen.getByText(hit!)).toBeInTheDocument();
+      expect(screen.queryByText(miss!)).toBeNull();
     }
     fireEvent.change(box, { target: { value: "zzz" } });
     expect(screen.getByText("No shared projects found.")).toBeInTheDocument();

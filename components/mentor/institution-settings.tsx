@@ -30,9 +30,9 @@ function InstitutionForm({ institution }: { institution: InstitutionRow }) {
     <form onSubmit={save} className="space-y-3 rounded-xl border border-hairline bg-surface p-4 text-sm text-ink">
       <h2 className="font-semibold">Institution</h2>
       <label htmlFor={`${id}-name`} className="block">Institution name</label>
-      <Input id={`${id}-name`} value={name} onChange={(e) => setName(e.target.value)} />
+      <Input maxLength={120} id={`${id}-name`} value={name} onChange={(e) => setName(e.target.value)} />
       <label htmlFor={`${id}-domains`} className="block">Allowed sign-up email domains</label>
-      <Input id={`${id}-domains`} value={domains} onChange={(e) => setDomains(e.target.value)} placeholder="college.edu" aria-describedby={`${id}-help`} />
+      <Input maxLength={500} id={`${id}-domains`} value={domains} onChange={(e) => setDomains(e.target.value)} placeholder="college.edu" aria-describedby={`${id}-help`} />
       <p id={`${id}-help`} className="text-xs text-ink-2">Leave empty to allow any address. A wrong domain stops new people signing up.</p>
       <label className="flex min-h-11 items-center gap-2">
         <input type="checkbox" checked={publicAllowed} onChange={(e) => setPublicAllowed(e.target.checked)} />

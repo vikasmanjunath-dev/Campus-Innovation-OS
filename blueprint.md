@@ -153,6 +153,7 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 
 | D-006 public pages | **institution switch, restrictive policy for signed-out readers (4.3)** · force-downgrade stored visibility (2.8) · no control (1.9) | nothing rewritten, reversible; signed-in access unchanged. Revisit if an institution wants it closed to members of other institutions too |
 | D-007 publishing for CI | **one snapshot commit on `ci/snapshot` (4.0)** · push full history (2.6) · stay local (2.2) | CI and off-machine copy without releasing history; `main` follows the owner's batch plan. Revisit when batches are done |
+| D-008 owner dates | **move 2026-12-18 gates to 2027-01-08 (4.3)** · drop the sponsor gate (3.4) · hold 12-18 and cancel the pilot (2.7) | scores use the weights above; 12-18 passed with Q1–Q3 unanswered; cohort start 2027-01-11 and the M4 window (01-11 to 02-07) are unchanged; reversible; revisit if 2027-01-08 passes unmet, then cancel or re-plan [A] |
 
 ## Risks (probability × impact, 1–5)
 | ID | Risk | Score | Mitigation | Trigger |
@@ -161,7 +162,7 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 | R-002 | real data before the retention rule is agreed and shown | 3×5=15 | institution confirms D-002; notice in app (T-045) | pilot invite |
 | R-009 | mentors do not review | 4×4=16 | mentor test, queue, sponsor | >7 days median |
 | R-010 | one maintainer (bus factor 1) | 4×4=16 | docs, runbook, push work off one machine | any absence |
-| R-011 | newest work only on one machine; `main` far behind | 2×5=10 | push `ci/snapshot` after each batch of work (D-007) | disk loss |
+| R-011 | newest work only on one machine; 5 commits on `dev/theme-audit` unpushed (2026-12-20) [F] | 3×5=15 | push `ci/snapshot` after each batch of work (D-007) | disk loss |
 | R-003 | impostor accounts | 3×3=9 | domain allow-list or approval | unknown sign-up |
 | R-004 | unreviewed permissions | 2×5=10 | second reviewer before launch | launch |
 | R-005 | abuse floods | 2×3=6 | D-004 (T-014) | error spike |
@@ -169,6 +170,7 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 | R-007 | orphan uploads | 2×2=4 | periodic sweep | storage growth |
 | R-008 | malicious upload | 2×4=8 | type and size limits, download only | report |
 | R-012 | injected script runs: script policy is report-only | 2×4=8 | enforce after reading real reports (T-046) | csp-report entries |
+| R-014 | draft privacy notice and terms never approved, or approved late | 3×4=12 | institution and a lawyer approve both (T-132); operator name, contact, law, liability supplied | pilot invite |
 | R-013 | outage or errors unnoticed | 3×3=9 | alerting on hosted logs (T-047) | first pilot week |
 
 **Pre-mortem (dead by 2027-06):** mentors ignore the queue (R-009); students submit once; HOD still asks for spreadsheets; no sponsor renewal; a privacy incident; the only developer leaves (R-010).
@@ -178,7 +180,7 @@ Existing: ADR-0001…0005 in `docs/adr/`. Weights: privacy/security .35, effort 
 |---|---|---|
 | A-001 | the problem is painful | 5 student, 2 mentor, 1 HOD interviews |
 | A-002 | no existing tool the college already uses | ask HOD |
-| A-007 | the institution accepts the adopted retention, no-email and cohort defaults | written confirmation by 2026-12-18 |
+| A-007 | the institution accepts the adopted retention, no-email and cohort defaults | written confirmation by 2027-01-08 (D-008) |
 | A-003 | cohort and dates in goals.md | sponsor confirms |
 | A-004 | mentors will review weekly | demo test (goals.md) |
 | A-005 | DPDP Act applies, adults only | institution legal contact |

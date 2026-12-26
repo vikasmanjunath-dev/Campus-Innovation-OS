@@ -82,7 +82,7 @@ describe("demo-mode platform actions", () => {
   it("approves a membership and records it", async () => {
     const pending = (await listMembershipsAction()).find((m) => m.status === "pending")!;
     expect((await decideMembershipAction({ membershipId: pending.id, decision: "active" })).success).toBe(true);
-    expect((await listAuditAction())[0].action).toBe("MEMBERSHIP_ACTIVE");
+    expect((await listAuditAction())[0]!.action).toBe("MEMBERSHIP_ACTIVE");
   });
 
   it("rejects a duplicate pending invitation", async () => {
@@ -94,8 +94,8 @@ describe("demo-mode platform actions", () => {
   it("removes an application from the inbox once decided", async () => {
     const [first] = await getApplicationsToReviewAction();
     expect(first).toBeDefined();
-    await respondToApplicationAction({ applicationId: first.id, decision: "rejected" });
-    expect((await getApplicationsToReviewAction()).some((a) => a.id === first.id)).toBe(false);
+    await respondToApplicationAction({ applicationId: first!.id, decision: "rejected" });
+    expect((await getApplicationsToReviewAction()).some((a) => a.id === first!.id)).toBe(false);
     expect((await applyForOpportunityAction({ opportunityId: "opp-2", statement: "short" })).success).toBe(false);
   });
 

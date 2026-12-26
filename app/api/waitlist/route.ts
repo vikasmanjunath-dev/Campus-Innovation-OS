@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { readCapped } from "@/lib/read-capped";
-import { WaitlistSchema, rateLimited, saveSignup } from "@/lib/waitlist";
+import { WaitlistSchema, clientKey, rateLimited, saveSignup } from "@/lib/waitlist";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 export async function POST(req: Request) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  const ip = clientKey(req.headers);
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: "Too many tries. Wait a few minutes." }, { status: 429 });
 
   // The largest valid form is well under this.

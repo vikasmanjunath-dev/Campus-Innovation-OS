@@ -10,13 +10,12 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
 import { CreateProjectModal } from "@/components/projects/create-project-modal";
 import {
-  FolderGit2,
   PlusCircle,
   Search,
   ArrowRight,
   Clock,
   Layers,
-  Sparkles,
+  Award,
 } from "lucide-react";
 import { LifecycleStage } from "@/types";
 import { useLoad } from "@/lib/hooks";
@@ -159,7 +158,7 @@ function StudentProjects() {
             </CardDescription>
             <CardTitle className="text-2xl font-bold text-success-ink flex items-center justify-between">
               <span>{projects.reduce((n, p) => n + (p.approvals ?? 0), 0)}</span>
-              <Sparkles className="h-5 w-5 text-success-ink" />
+              <Award className="h-5 w-5 text-success-ink" />
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-ink-2">
@@ -189,7 +188,7 @@ function StudentProjects() {
 
         <div className="relative w-full sm:w-64">
           <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
-          <input
+          <input maxLength={100}
             type="text"
             aria-label="Search projects"
             placeholder="Search projects..."
@@ -226,7 +225,7 @@ function StudentProjects() {
                 <div className="flex items-center gap-2">
                   {typeof proj.points === "number" && (
                     <span className="inline-flex items-center gap-1 rounded-md bg-warning-soft px-2 py-0.5 text-xs font-bold text-warning-ink border border-warning-line">
-                      <Sparkles className="h-3 w-3 text-warning-ink" />
+                      <Award className="h-3 w-3 text-warning-ink" />
                       <span>{proj.points} pts</span>
                     </span>
                   )}

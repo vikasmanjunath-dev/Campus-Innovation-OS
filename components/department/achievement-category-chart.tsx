@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import {
   PieChart,
   Pie,
@@ -28,7 +27,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
   const reduceMotion = useReducedMotion();
 
   if (!mounted) {
-    return <div className="h-64 w-full bg-fill animate-pulse rounded-lg" />;
+    return <div className="h-64 w-full bg-fill rounded-lg" />;
   }
 
   const total = data.reduce((acc, curr) => acc + curr.count, 0);
@@ -40,7 +39,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
           <Tooltip
             content={({ active, payload }) => {
               if (active && payload && payload.length) {
-                const item = payload[0].payload;
+                const item = payload[0]!.payload;
                 const pct = total > 0 ? Math.round((item.count / total) * 100) : 0;
                 return (
                   <div className="rounded-lg border border-hairline bg-surface p-2.5 shadow-rest text-xs space-y-0.5">
@@ -60,7 +59,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
           <Legend
             verticalAlign="bottom"
             height={36}
-            formatter={(value: string, entry: any) => (
+            formatter={(_value: string, entry: any) => (
               <span className="text-xs font-medium text-ink-2">
                 {entry.payload.label} ({entry.payload.count})
               </span>
@@ -77,7 +76,7 @@ export function AchievementCategoryChart({ data }: AchievementCategoryChartProps
             paddingAngle={3}
             isAnimationActive={!reduceMotion}
           >
-            {data.map((entry, index) => (
+            {data.map((_entry, index) => (
               <Cell key={`cell-${index}`} fill={SERIES[index % SERIES.length]} stroke="rgb(var(--surface))" />
             ))}
           </Pie>

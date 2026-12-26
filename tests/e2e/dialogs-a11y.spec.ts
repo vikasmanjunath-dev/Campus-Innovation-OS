@@ -59,7 +59,7 @@ for (const scheme of ["light", "dark"] as const) {
       await expect
         .poll(async () => {
           const res = await axe.analyze();
-          return res.violations.map((v) => `${v.id}: ${v.nodes[0].html.slice(0, 100)} | ${v.nodes[0].any[0]?.message.slice(0, 100)}`);
+          return res.violations.map((v) => `${v.id}: ${v.nodes[0]!.html.slice(0, 100)} | ${v.nodes[0]!.any[0]?.message.slice(0, 100)}`);
         }, { timeout: 15_000 })
         .toEqual([]);
     });

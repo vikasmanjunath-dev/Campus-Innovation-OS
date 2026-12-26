@@ -165,14 +165,14 @@ export default function ProjectWorkspacePage() {
       </div>
 
       {/* Project Workspace Header */}
-      <div className="rounded-2xl bg-surface p-6 shadow-rest md:p-8 space-y-4">
+      <div className="rounded-xl bg-surface p-6 shadow-rest md:p-8 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <StageBadge stage={project.current_stage} />
-              <span className="text-sm text-ink-2">
-                Department of Computer Science & Engineering
-              </span>
+              {(project.departments?.name ?? project.department_name) && (
+                <span className="text-sm text-ink-2">{project.departments?.name ?? project.department_name}</span>
+              )}
             </div>
             <h1 className="font-display text-2xl text-ink md:text-3xl">
               {project.title}
@@ -190,7 +190,7 @@ export default function ProjectWorkspacePage() {
               </Button>
             ) : (
               <div className="inline-flex items-center gap-1.5 rounded-xl bg-warning/20 text-warning-ink border border-warning-line px-3 py-1.5 text-xs font-semibold">
-                <Clock className="h-3.5 w-3.5 animate-pulse" />
+                <Clock className="h-3.5 w-3.5" />
                 <span>Review In Progress</span>
               </div>
             )}
@@ -327,9 +327,9 @@ export default function ProjectWorkspacePage() {
 
               {project.expected_outcome && (
                 <div className="rounded-lg bg-fill p-3.5 border border-hairline space-y-1">
-                  <h4 className="text-xs font-bold text-ink">
+                  <h3 className="text-xs font-bold text-ink">
                     Expected Target Outcome:
-                  </h4>
+                  </h3>
                   <p className="text-ink-2">{project.expected_outcome}</p>
                 </div>
               )}

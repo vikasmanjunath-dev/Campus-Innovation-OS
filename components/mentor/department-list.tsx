@@ -38,8 +38,8 @@ function Row({ department }: { department: DepartmentRow }) {
   return (
     <li className="py-2">
       <form onSubmit={save} className="flex flex-wrap items-center gap-2">
-        <Input aria-label="Department name" value={name} onChange={(e) => setName(e.target.value)} />
-        <Input aria-label="Department code" value={code} onChange={(e) => setCode(e.target.value)} />
+        <Input maxLength={120} aria-label="Department name" value={name} onChange={(e) => setName(e.target.value)} />
+        <Input maxLength={10} aria-label="Department code" value={code} onChange={(e) => setCode(e.target.value)} />
         <Button size="sm" type="submit">Save</Button>
         <Button size="sm" type="button" variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>
         {error && <span role="alert" className="w-full text-xs text-ink">{error}</span>}

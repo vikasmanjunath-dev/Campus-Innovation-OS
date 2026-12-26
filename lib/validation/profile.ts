@@ -2,11 +2,12 @@ import "@/lib/validation/zod-config";
 import { z } from "zod";
 import { isoDay } from "@/lib/format";
 import "@/lib/validation/messages";
-import { Profile, ProfileVisibility } from "@/types";
+import { Profile } from "@/types";
 
 // z.url() alone accepts "javascript:" and "data:", which would run script from a public profile.
 const webUrl = z
   .string()
+  .max(200, "Web address is too long")
   .url("Must be a valid URL")
   .refine((v) => /^https?:\/\//i.test(v), "Use a web address starting with https://");
 
@@ -23,8 +24,8 @@ export const profileEditSchema = z.object({
   bio: z.string().max(500, "Bio cannot exceed 500 characters").optional().or(z.literal("")),
   programme: z.string().max(100).optional().or(z.literal("")),
   studyYear: z.coerce.number().min(1).max(5).optional(),
-  skills: z.array(z.string().min(1).max(40)).default([]),
-  interests: z.array(z.string().min(1).max(40)).default([]),
+  skills: z.array(z.string().min(1).max(40)).max(30, "Add at most 30 skills").default([]),
+  interests: z.array(z.string().min(1).max(40)).max(30, "Add at most 30 interests").default([]),
   visibility: z.enum(["private", "institution_only", "public"] as const).default("private"),
   githubUrl: webUrl.optional().or(z.literal("")),
   linkedinUrl: webUrl.optional().or(z.literal("")),

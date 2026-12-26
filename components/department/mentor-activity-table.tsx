@@ -1,8 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { Badge } from "@/components/ui/badge";
-import { Clock, CheckCircle2, TrendingUp } from "lucide-react";
+import { Clock, CheckCircle2 } from "lucide-react";
 
 interface MentorWorkload {
   mentorName: string;
@@ -18,7 +17,7 @@ interface MentorActivityTableProps {
 
 export function MentorActivityTable({ workloads }: MentorActivityTableProps) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-hairline bg-surface shadow-xs">
+    <div className="overflow-x-auto rounded-xl border border-hairline bg-surface shadow-xs" role="region" aria-label="Mentor activity table" tabIndex={0}>
       <table className="w-full text-left text-xs">
         <thead className="bg-fill border-b border-hairline text-ink-2 font-semibold uppercase text-xs">
           <tr>

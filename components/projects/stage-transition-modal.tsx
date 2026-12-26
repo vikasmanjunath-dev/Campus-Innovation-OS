@@ -61,7 +61,7 @@ export function StageTransitionModal({ projectId, currentStage, onSuccess, onCan
   const [custom, setCustom] = React.useState<string>();
   React.useEffect(() => {
     if (!nextStage || nextStage === "idea") return;
-    getStageRequirementsAction(projectId).then((r) => setCustom(r[nextStage])).catch(() => {});
+    getStageRequirementsAction(projectId).then((r) => setCustom(r[nextStage])).catch(() => setCustom("Could not load your department's extra requirements for this stage."));
   }, [projectId, nextStage]);
 
   if (!nextStage) {
@@ -192,11 +192,11 @@ export function StageTransitionModal({ projectId, currentStage, onSuccess, onCan
           hint="At least 20 characters. Mention milestones, benchmarks or test results."
           error={errors.progressDescription?.message}
         >
-          <Textarea rows={4} {...register("progressDescription")} />
+          <Textarea maxLength={2000} rows={4} {...register("progressDescription")} />
         </Field>
 
         <Field label="Note for your mentor" hint="Optional">
-          <Input {...register("studentNotes")} placeholder="e.g. Demo hardware is in Lab 304" />
+          <Input maxLength={1000} {...register("studentNotes")} placeholder="e.g. Demo hardware is in Lab 304" />
         </Field>
 
         <FileDrop

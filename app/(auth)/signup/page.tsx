@@ -51,8 +51,9 @@ export default function SignUpPage() {
   });
 
   const [departments, setDepartments] = React.useState<{ id: string; institution_id: string; name: string }[]>([]);
+  const [departmentsFailed, setDepartmentsFailed] = React.useState(false);
   React.useEffect(() => {
-    getSignupDepartmentsAction().then(setDepartments).catch(() => {});
+    getSignupDepartmentsAction().then(setDepartments).catch(() => setDepartmentsFailed(true));
   }, []);
 
   const selectedRole = useWatch({ control, name: "role" });
@@ -96,11 +97,11 @@ export default function SignUpPage() {
             <FormError>{serverError}</FormError>
 
             <Field label="Full name" error={errors.displayName?.message} required>
-              <Input autoComplete="name" placeholder="Aarav Sharma" {...register("displayName")} />
+              <Input maxLength={60} autoComplete="name" placeholder="Aarav Sharma" {...register("displayName")} />
             </Field>
 
             <Field label="Institutional email" error={errors.email?.message} required>
-              <Input type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder={SITE.emailPlaceholder} {...register("email")} />
+              <Input maxLength={254} type="email" autoComplete="email" inputMode="email" autoCapitalize="none" spellCheck={false} placeholder={SITE.emailPlaceholder} {...register("email")} />
             </Field>
 
             <Field label="Password" hint="At least 8 characters." error={errors.password?.message} required>
@@ -108,7 +109,7 @@ export default function SignUpPage() {
             </Field>
 
             <Field label="Public profile handle" hint="Your public page will live at /u/your-handle." error={errors.slug?.message} required>
-              <Input autoCapitalize="none" spellCheck={false} placeholder="aarav-sharma" {...register("slug")} />
+              <Input maxLength={128} autoCapitalize="none" spellCheck={false} placeholder="aarav-sharma" {...register("slug")} />
             </Field>
 
             <fieldset className="space-y-2">
@@ -137,6 +138,11 @@ export default function SignUpPage() {
               {errors.role?.message && <p role="alert" className="text-xs font-medium text-danger-ink">{errors.role.message}</p>}
             </fieldset>
 
+            {departmentsFailed && (
+              <p role="alert" className="text-sm text-danger-ink">
+                Could not load the department list. Refresh before signing up so you join the right department.
+              </p>
+            )}
             {departments.length > 1 ? (
               <Field label="Department" required>
                 <Select

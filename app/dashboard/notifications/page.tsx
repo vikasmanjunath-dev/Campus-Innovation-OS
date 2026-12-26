@@ -2,6 +2,7 @@
 
 import { formatDate } from "@/lib/format";
 import * as React from "react";
+import { useLoad } from "@/lib/hooks";
 import Link from "next/link";
 import { attempt } from "@/lib/attempt";
 import { Button } from "@/components/ui/button";
@@ -12,10 +13,8 @@ export default function NotificationsPage() {
   const [unreadOnly, setUnreadOnly] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
-  const load = React.useCallback(() => {
-    getAllNotificationsAction().then(setItems);
-  }, []);
-  React.useEffect(load, [load]);
+  const load = React.useCallback(() => getAllNotificationsAction().then(setItems), []);
+  useLoad(load);
 
   const markAll = async () => {
     const result = await attempt(() => markNotificationsReadAction());

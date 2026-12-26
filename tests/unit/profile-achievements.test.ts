@@ -108,7 +108,7 @@ describe("Milestone 3: Campus Builders Profile & Evidence Security", () => {
       const result = achievementSubmissionSchema.safeParse(oversizedSubmission);
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.error.issues[0].message).toContain("cannot exceed 10MB");
+        expect(result.error.issues[0]!.message).toContain("cannot exceed 10MB");
       }
     });
 

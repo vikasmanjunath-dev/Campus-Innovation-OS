@@ -5,7 +5,7 @@ import { publishOpportunityAction } from "@/lib/collaboration/actions";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, X, Sparkles, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { Plus, X, Award, ShieldAlert } from "lucide-react";
 import { attempt } from "@/lib/attempt";
 
 interface PublishOpportunityModalProps {
@@ -89,7 +89,7 @@ export function PublishOpportunityModal({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-action/10 text-link">
-              <Sparkles className="h-4 w-4" />
+              <Award className="h-4 w-4" />
             </div>
             <div>
               <CardTitle className="text-base font-bold text-ink">
@@ -148,7 +148,7 @@ export function PublishOpportunityModal({
           {/* Description */}
           <div className="space-y-1">
             <label htmlFor="pub-3" className="font-bold text-ink">Opportunity Description *</label>
-            <textarea id="pub-3"
+            <textarea maxLength={1500} id="pub-3"
               rows={3}
               placeholder="Describe the technical challenges, goals, and what the student will build..."
               value={description}
@@ -163,7 +163,7 @@ export function PublishOpportunityModal({
           <div className="space-y-1.5">
             <label htmlFor="pub-4" className="font-bold text-ink">Required Skills *</label>
             <div className="flex gap-2">
-              <Input id="pub-4"
+              <Input maxLength={40} id="pub-4"
                 placeholder="Add skill tag (e.g. PyTorch, React, CAD)..."
                 value={skillInput}
                 onChange={(e) => setSkillInput(e.target.value)}
@@ -217,7 +217,7 @@ export function PublishOpportunityModal({
 
             <div className="space-y-1">
               <label htmlFor="pub-6" className="font-bold text-ink">Expected Weekly Contribution *</label>
-              <Input id="pub-6"
+              <Input maxLength={600} id="pub-6"
                 placeholder="e.g., 4-6 hours/week for 6 weeks"
                 value={expectedContribution}
                 onChange={(e) => setExpectedContribution(e.target.value)}

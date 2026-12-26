@@ -74,7 +74,7 @@ const median = (xs: number[]) => {
   if (!xs.length) return 0;
   const s = [...xs].sort((a, b) => a - b);
   const mid = Math.floor(s.length / 2);
-  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  return s.length % 2 ? s[mid] : (s[mid - 1]! + s[mid]!) / 2;
 };
 const round1 = (n: number) => Math.round(n * 10) / 10;
 const pct = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);
@@ -102,7 +102,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
       assignedCount: projectIds.size,
       reviewsCompleted: mine.length,
       approvalRate: round1(mine.length ? (mine.filter((r) => r.decision === "approved").length / mine.length) * 100 : 0),
-      avgTurnaroundDays: round1(median(decided.filter((r) => projectIds.has(r.project_id)).map(days))),
+      avgTurnaroundDays: round1(median(decided.filter((r) => projectIds.has(r.project_id)).map(days))!),
     };
   });
 
@@ -115,7 +115,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
     unverifiedSubmissions: rows.achievements.filter((a) => a.verification_status === "draft").length,
     pendingReview: rows.achievements.filter((a) => ["submitted", "under_review"].includes(a.verification_status)).length,
     stageAdvancements: decided.filter((r) => r.status === "verified").length,
-    medianTurnaroundDays: round1(median(decided.map(days))),
+    medianTurnaroundDays: round1(median(decided.map(days))!),
     stageDistribution: STAGES.map(([stage, label], i) => {
       const reached = rows.projects.filter((p) => stageIndex(p.current_stage) >= i).length;
       return {
@@ -125,7 +125,7 @@ export function buildReport(rows: ReportRows, range: DepartmentFilterInput["date
         conversionPct: `${pct(reached, total)}%`,
       };
     }),
-    achievementCategories: types.map((t, i) => ({
+    achievementCategories: types.map((t) => ({
       category: t,
       label: t.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase()),
       count: verified.filter((a) => a.achievement_type === t).length,

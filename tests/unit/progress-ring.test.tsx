@@ -26,6 +26,6 @@ describe("ProgressRing", () => {
     const { container } = render(<ProgressRing value={25} size={52} stroke={4} />);
     const arc = container.querySelectorAll("circle")[1];
     const circumference = 2 * Math.PI * 24;
-    expect(Number(arc.getAttribute("stroke-dashoffset"))).toBeCloseTo(circumference * 0.75, 3);
+    expect(Number(arc!.getAttribute("stroke-dashoffset"))).toBeCloseTo(circumference * 0.75, 3);
   });
 });

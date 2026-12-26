@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Achievement } from "@/types";
 import { getAuthorizedEvidenceSignedUrl } from "@/lib/profile/actions";
 import {
-  Award,
   CheckCircle2,
   Clock,
   AlertTriangle,
@@ -104,7 +103,7 @@ export function AchievementCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h4 className="text-sm font-bold text-ink">{achievement.title}</h4>
+            <h3 className="text-sm font-bold text-ink">{achievement.title}</h3>
             <span className="rounded-md bg-fill-2 px-2 py-0.5 text-xs font-semibold uppercase text-ink-2">
               {achievement.achievement_type?.replace("_", " ")}
             </span>

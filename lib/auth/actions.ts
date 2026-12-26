@@ -201,6 +201,9 @@ export async function signOutAction(): Promise<void> {
 export async function getSignupDepartmentsAction(): Promise<{ id: string; institution_id: string; name: string }[]> {
   if (isDemoMode) return [];
   const { data, error } = await createClient().rpc("list_signup_departments");
-  if (error) console.error("list_signup_departments:", error.message);
+  if (error) {
+    console.error("list_signup_departments:", error.message);
+    throw new Error("Could not load the department list.");
+  }
   return data ?? [];
 }

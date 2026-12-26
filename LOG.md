@@ -144,6 +144,20 @@ Append-only: date, change, test result, commit.
 - 2026-12-15: T-130: the pipeline now reads activity with one joined query per table instead of 100-id batches; 2.2 s to 1.6 s at 5,000 projects, live journey 20/20 (on committed code).
 - 2026-12-15: T-132 done: draft /terms page (owner asked), shared DraftDocument with privacy.
 - 2026-12-15: T-132 audit of /terms: draft pages now noindex and out of the sitemap, dated, link home (was sign-up) for signed-in readers; 289 unit, 49 flow, 121 browser pass. Static page; axe both themes, reflow, focus already covered by existing route lists.
+- 2026-12-18: hard date reached for the mentor test (goals: 2 mentors, 5 sample requests, <25 min, weekly intent) and a named sponsor (Q1). No result recorded; asked the owner. A miss needs a re-baseline decision (PLAN: slip >20%).
+- 2026-12-18: re-baseline (D-008): owner said the two-mentor test is not done, move the date. Assumed 2027-01-08 (before the 2027-01-11 pilot start) for the test, sponsor, KR1.1, KR1.3, A-007; pilot start unchanged. Docs only, no code.
+- 2026-12-18: hardening pass 1 (T-140..T-149). Lighthouse on 14 pages before/after: login 83 to 100 (shift 0.199 to 0), profile and dashboard accessibility to 100, dashboard shift 0.117 to 0. 288 unit, 49 flows, 118 e2e (4 dialog contrast checks flaked under load, 24/24 alone). Open: T-144..T-149.
+- 2026-12-18: hardening pass 2: favicon.ico, Lighthouse check in CI (4 pages at 100 locally), landing scene blocked on `npm ci` in landing/ (T-144). 290 unit, build 0.
+- 2026-12-18: hardening pass 3: secrets and unsafe-HTML scan clean (T-150); T-145 and T-146 parked with measured reasons.
+2026-12-21 T-149 added @vitest/coverage-v8 + `test:coverage`; unit-only coverage lib+components 28.9% stmts, 25.2% branches (e2e not counted)
+- 2026-12-20: red-team of plan (branch dev/redteam): goals dates still 2026-12-18 after tracker moved to 2027-01-08 (fixed, D-008); R-011 re-rated 15 (5 commits unpushed); R-014 added (legal drafts unapproved); uptime guardrail marked unmeasured until T-047. Docs only.
+- 2026-12-20: D-008 scores recomputed from the stated weights (were unweighted guesses), row order fixed, A-007 and PLAN M3 dates aligned to 2027-01-08.
+- 2026-12-25: backlog T-201..T-275 written. Done: T-201 (status banners no longer cleared by an older timer), T-215..T-222 (length limits on forms; caps on emails, lists, ids, web addresses). 303 unit tests, types and lint clean.
+- 2026-12-25: T-209..T-214 unused code removed, checks on. Fixed T-276 (fabricated project on public profiles), T-277, T-278, T-279. 306 unit tests.
+- 2026-12-25: T-202..T-208 failed loads are now shown; T-270 rate-limit key, T-271 header test, T-268 (no defect: only scripted focus targets and one search field), T-280 sweep clean. 310 unit tests. Note: a script emptied the student page once; restored from HEAD plus the other session's 4 layout lines.
+- 2026-12-25: 320 px and axe sweep of 30 pages: fixed auth landmarks, architecture main, keyboard access to 4 tables. Landing page (333 px table, one region) waits on T-144.
+- 2026-12-25: T-281 reads no longer hide database errors (department report, mentor queues, deletion status, sign-up list, project points, public profile). 325 unit tests.
+- 2026-12-25: final build verified in browser: 121 e2e pass, 49 flows pass (mobile spec timed out once under load, passed alone). T-237, T-239 tests added.
 - 2026-12-18: T-133 done: stage journey on the student project page; helper adds guard, position, previous and remaining; component adds progress bar semantics and state tags; 308 unit tests pass, typecheck and lint clean.
 - 2026-12-18: T-134 done: mentor stage filter and card meter; 320 unit tests, typecheck and lint clean, 9 flow tests pass on a production build.
 - 2026-12-18: hard date reached for the mentor test (goals: 2 mentors, 5 sample requests, <25 min, weekly intent) and a named sponsor (Q1). No result recorded; asked the owner. A miss needs a re-baseline decision (PLAN: slip >20%).

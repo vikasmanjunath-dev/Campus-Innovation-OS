@@ -23,7 +23,6 @@ function CalmBackdrop() {
   const gate = useScene((s) => s.gate);
   return (
     <div className="absolute inset-0">
-      <div className="calm-glow" />
       <div className="calm-rings">
         {GATES.map((g, i) => (
           <div key={g.n} className="calm-ring" data-active={gate === g.n || (gate === 0 && g.n === 1)} style={{ ["--s" as string]: String(1 - i * 0.17) }} />
@@ -121,7 +120,7 @@ function DiveControls() {
         ))}
       </nav>
       <div className="pointer-events-auto absolute bottom-3 left-3 flex flex-col items-start gap-1.5 sm:bottom-4 sm:left-4">
-        <div role="group" aria-label="3D view" className="flex rounded-full border border-[var(--lp-line)] bg-black/60 p-0.5 backdrop-blur-md">
+        <div role="group" aria-label="3D view" className="flex rounded-full border border-[var(--lp-line)] bg-black/60 p-0.5">
           {(["calm", "full"] as const).map((m) => (
             <button
               key={m}

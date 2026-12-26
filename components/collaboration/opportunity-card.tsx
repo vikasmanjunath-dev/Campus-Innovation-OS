@@ -1,12 +1,10 @@
 "use client";
 
-import * as React from "react";
 import { CollaborationOpportunity } from "@/types";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StageBadge } from "@/components/ui/stage-badge";
-import { Users, Clock, Send, Sparkles, Briefcase } from "lucide-react";
+import { Users, Send, Briefcase } from "lucide-react";
 import { formatDate } from "@/lib/format";
 
 interface OpportunityCardProps {

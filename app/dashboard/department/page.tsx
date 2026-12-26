@@ -1,11 +1,11 @@
 "use client";
 
+import { academicYearLabel } from "@/lib/format";
 import { downloadText } from "@/lib/download";
 import { MonthlyTrend } from "@/components/department/monthly-trend";
 import { MyDepartment } from "@/components/navigation/identity";
 import { useThrowAsync } from "@/components/department/use-load";
 import * as React from "react";
-import Link from "next/link";
 import {
   getDepartmentAnalyticsAction,
   exportDepartmentPulseCSVAction,
@@ -22,7 +22,6 @@ import { Button } from "@/components/ui/button";
 import {
   BarChart3,
   Download,
-  Calendar,
   CheckCircle,
   FileCheck,
   TrendingUp,
@@ -39,16 +38,13 @@ import { useLoad } from "@/lib/hooks";
 export default function DepartmentPulsePage() {
   const [dateRange, setDateRange] = React.useState<DepartmentFilterInput["dateRange"]>("academic_year");
   const [data, setData] = React.useState<DepartmentMetrics | null>(null);
-  const [loading, setLoading] = React.useState(true);
   const [exporting, setExporting] = React.useState(false);
 
   const fail = useThrowAsync();
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     try {
       setData(await getDepartmentAnalyticsAction({ dateRange }));
-      setLoading(false);
     } catch (error) {
       fail(error);
     }
@@ -92,7 +88,7 @@ export default function DepartmentPulsePage() {
             options={[
               { value: "30d", label: "30 days" },
               { value: "semester", label: "Semester" },
-              { value: "academic_year", label: "AY 25-26" },
+              { value: "academic_year", label: academicYearLabel() },
               { value: "all", label: "All time" },
             ]}
           />
@@ -114,12 +110,12 @@ export default function DepartmentPulsePage() {
               Active Projects
             </CardDescription>
             <CardTitle className="text-2xl font-bold text-ink flex items-center justify-between">
-              <span>{data?.totalProjects ?? 24}</span>
+              <span>{data?.totalProjects ?? "—"}</span>
               <Layers className="h-5 w-5 text-link" />
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-ink-2">
-            Across 5 stages in CSE Department
+            Across 5 stages in your department
           </CardContent>
         </Card>
 
@@ -144,7 +140,7 @@ export default function DepartmentPulsePage() {
               Stage Advancements
             </CardDescription>
             <CardTitle className="text-2xl font-bold text-ink flex items-center justify-between">
-              <span>{data?.stageAdvancements ?? 14}</span>
+              <span>{data?.stageAdvancements ?? "—"}</span>
               <TrendingUp className="h-5 w-5 text-link" />
             </CardTitle>
           </CardHeader>
@@ -159,7 +155,7 @@ export default function DepartmentPulsePage() {
               Review Turnaround
             </CardDescription>
             <CardTitle className="text-2xl font-bold text-ink flex items-center justify-between">
-              <span>{data?.medianTurnaroundDays ?? 2.8} Days</span>
+              <span>{data ? `${data.medianTurnaroundDays} Days` : "—"}</span>
               <Clock className="h-5 w-5 text-warning-ink" />
             </CardTitle>
           </CardHeader>
@@ -261,7 +257,7 @@ export default function DepartmentPulsePage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="pt-3">
-          <div className="overflow-x-auto rounded-lg border border-hairline">
+          <div className="overflow-x-auto rounded-lg border border-hairline" role="region" aria-label="Verification standard table" tabIndex={0}>
             <table className="w-full text-left text-xs">
               <thead className="bg-fill border-b border-hairline text-ink-2 font-semibold uppercase text-xs">
                 <tr>

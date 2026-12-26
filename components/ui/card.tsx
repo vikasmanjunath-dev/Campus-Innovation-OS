@@ -22,7 +22,8 @@ CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn("text-base font-semibold leading-snug tracking-[-0.02em]", className)} {...props} />
+    // h2: pages have one h1, and a card title skipping to h3 breaks the heading order.
+    <h2 ref={ref} className={cn("text-base font-semibold leading-snug tracking-[-0.02em]", className)} {...props} />
   )
 );
 CardTitle.displayName = "CardTitle";

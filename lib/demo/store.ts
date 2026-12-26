@@ -110,7 +110,7 @@ function seed() {
         updated_at: "2026-02-13T08:00:00Z",
       },
     ];
-  const biosync: Project = { ...assigned[1], mentor_id: "mock-mentor-id-2" };
+  const biosync: Project = { ...assigned[1]!, mentor_id: "mock-mentor-id-2" };
 
   // Other students' projects shown in the department pipeline
   const other = (id: string, title: string, stage: Project["current_stage"], mentor: string, stack: string[]): Project => ({

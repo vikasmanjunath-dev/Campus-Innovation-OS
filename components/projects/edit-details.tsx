@@ -44,9 +44,9 @@ export function EditDetails({ project, onSaved }: { project: Project; onSaved: (
         >
           <div className="space-y-3">
             {error && <FormError>{error}</FormError>}
-            <Field label="Title" required><Input value={form.title} onChange={set("title")} /></Field>
-            <Field label="Problem" required><Textarea rows={4} value={form.problemStatement} onChange={set("problemStatement")} /></Field>
-            <Field label="Solution" required><Textarea rows={4} value={form.solutionDescription} onChange={set("solutionDescription")} /></Field>
+            <Field label="Title" required><Input maxLength={120} value={form.title} onChange={set("title")} /></Field>
+            <Field label="Problem" required><Textarea maxLength={2000} rows={4} value={form.problemStatement} onChange={set("problemStatement")} /></Field>
+            <Field label="Solution" required><Textarea maxLength={2000} rows={4} value={form.solutionDescription} onChange={set("solutionDescription")} /></Field>
           </div>
         </Modal>
       )}

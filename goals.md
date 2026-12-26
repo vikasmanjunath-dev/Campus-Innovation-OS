@@ -22,9 +22,9 @@ Inputs: activated students · submissions per active student · % decided · med
 | KR | Baseline → target | By | Source |
 |---|---|---|---|
 | **O1 Safe to pilot** | | | |
-| KR1.1 live journeys on hosted staging | 0 → 19/19 | 2026-12-18 | `npm run test:live` |
+| KR1.1 live journeys on hosted staging | 0 → 19/19 | 2027-01-08 (was 2026-12-18, D-008) | `npm run test:live` |
 | KR1.2 CI green on GitHub | never run → green · **met 2026-11-28** [F] | 2026-12-11 | Actions |
-| KR1.3 retention rule agreed, deletion rehearsed, users shown the notice | rehearsed in SQL [F]; rule and notice pending | 2026-12-18 | signed note, runbook log, sign-up page |
+| KR1.3 retention rule agreed, deletion rehearsed, users shown the notice | rehearsed in SQL [F]; rule and notice pending | 2027-01-08 (was 2026-12-18, D-008) | signed note, runbook log, sign-up page |
 | **O2 Students use it** | | | |
 | KR2.1 activation (profile saved) of invited | 0 → ≥60% | 2027-01-24 | `profiles` |
 | KR2.2 projects / stage requests | 0 → ≥8 / ≥20 | 2027-02-07 | `projects`, `stage_requests` |
@@ -38,7 +38,7 @@ Inputs: activated students · submissions per active student · % decided · med
 
 Dates and cohort (1 department, 1 HOD, 3 mentors, 25 students, 4 weeks) are [A-003].
 
-**Guardrails (must stay at):** private-data exposures 0 · self-verifications 0 · lost evidence files 0 · uptime ≥99.5% during pilot · paid spend 0 without approval.
+**Guardrails (must stay at):** private-data exposures 0 · self-verifications 0 · lost evidence files 0 · uptime ≥99.5% during pilot (measured by T-047 alerts; unmeasured until then) · paid spend 0 without approval.
 
 ## Scope
 | Must | Should | Could | Won't (PRD §4) |
@@ -51,11 +51,11 @@ Dates and cohort (1 department, 1 HOD, 3 mentors, 25 students, 4 weeks) are [A-0
 | Stop or pivot if | When | Action |
 |---|---|---|
 | any private data visible to the wrong user | any time | take offline, fix, notify |
-| no named sponsor and department | 2026-12-18 | postpone pilot |
+| no named sponsor and department | 2027-01-08 (2026-12-18 passed unmet; postponed per D-008) | postpone pilot |
 | activation <30% | 2027-01-24 | interview 8 students, fix onboarding before inviting more |
 | <3 stage requests | 2027-01-24 | pivot to achievements and portfolio only |
 | median review >14 days | 2027-02-07 | redesign mentor workflow or drop stage gating |
 
-**Cheapest test of the riskiest assumption (A-004, mentors will review):** before 2026-12-18, give 2 mentors 5 sample requests on the demo; pass = both finish in <25 min and say they would do it weekly.
+**Cheapest test of the riskiest assumption (A-004, mentors will review):** before 2027-01-08 (D-008), give 2 mentors 5 sample requests on the demo; pass = both finish in <25 min and say they would do it weekly.
 
 **10x option (not scoped):** verified record accepted by employers or accreditation bodies; test only after the pilot.

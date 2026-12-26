@@ -44,7 +44,7 @@ describe("searchCommands", () => {
   });
 
   it("finds a page by its title", () => {
-    expect(searchCommands("review queue")[0].id).toBe("p-queue");
+    expect(searchCommands("review queue")[0]!.id).toBe("p-queue");
   });
 
   it("finds a page by a keyword, ranked below a title match", () => {

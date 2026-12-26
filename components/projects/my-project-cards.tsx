@@ -19,7 +19,7 @@ export function MyProjectCards() {
   if (!projects) return <p className="text-xs text-ink-2">Loading projects…</p>;
   if (!projects.length) {
     return (
-      <p className="rounded-2xl bg-surface p-6 text-sm text-ink-2 shadow-rest">
+      <p className="rounded-xl bg-surface p-6 text-sm text-ink-2 shadow-rest">
         No projects yet. <Link href="/dashboard/student/projects" className="text-link hover:underline">Create your first project</Link>.
       </p>
     );

@@ -46,7 +46,7 @@ export function LandingRoot({ initialAudience, children }: { initialAudience: Au
       secs = SECTION_IDS.map((id, k) => {
         const el = document.getElementById(id);
         const r = el?.getBoundingClientRect();
-        const [p0, p1] = k === 0 ? INTRO_RANGE : GATES[k - 1].p;
+        const [p0, p1] = k === 0 ? INTRO_RANGE : GATES[k - 1]!.p;
         return { top: (r?.top ?? 0) + window.scrollY, h: r?.height ?? 1, p0, p1 };
       });
     };
@@ -55,10 +55,10 @@ export function LandingRoot({ initialAudience, children }: { initialAudience: Au
       if (!secs.length) return;
       const y = window.scrollY + window.innerHeight * 0.45;
       let p = 0;
-      if (y >= secs[secs.length - 1].top + secs[secs.length - 1].h) p = 1;
+      if (y >= secs[secs.length - 1]!.top + secs[secs.length - 1]!.h) p = 1;
       else {
         const s = secs.find((s) => y < s.top + s.h) ?? secs[0];
-        p = s.p0 + (s.p1 - s.p0) * clamp((y - s.top) / s.h);
+        p = s!.p0 + (s!.p1 - s!.p0) * clamp((y - s!.top) / s!.h);
       }
       setProgress(p, gateAt(p));
     };

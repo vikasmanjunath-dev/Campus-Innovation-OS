@@ -15,7 +15,7 @@ export function errorRecord(
     time: new Date().toISOString(),
     method: request.method,
     // Query strings are dropped; public profile handles are derived from names.
-    path: scrub(request.path.split("?")[0].replace(/^\/u\/[^/]+/, "/u/<handle>")),
+    path: scrub(request.path.split("?")[0]!.replace(/^\/u\/[^/]+/, "/u/<handle>")),
     route: context.routePath,
     type: context.routeType,
     name: e?.name ?? "Error",

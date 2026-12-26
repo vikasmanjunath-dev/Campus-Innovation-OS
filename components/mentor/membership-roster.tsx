@@ -15,7 +15,10 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    listMembershipsAction().then(setRows);
+    listMembershipsAction().then(setRows, () => {
+      setRows([]);
+      setError("Could not load memberships. Refresh to try again.");
+    });
   }, []);
 
   const [query, setQuery] = React.useState("");
@@ -63,9 +66,9 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
       </CardHeader>
       <CardContent>
         {error && <p role="alert" className="mb-3 text-xs text-ink">{error}</p>}
-        {rows?.length === 0 && <p className="text-xs text-ink-2">No memberships to manage.</p>}
+        {rows?.length === 0 && !error && <p className="text-xs text-ink-2">No memberships to manage.</p>}
         <div className="mb-3 flex flex-wrap gap-2">
-          <input
+          <input maxLength={100}
             type="search"
             aria-label="Search members"
             placeholder="Search name, role or department"

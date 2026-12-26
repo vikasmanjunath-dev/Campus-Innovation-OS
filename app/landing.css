@@ -29,9 +29,7 @@
 .lp-panel {
   background: var(--lp-panel);
   border: 1px solid var(--lp-line);
-  border-radius: 28px;
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
-  backdrop-filter: blur(18px) saturate(1.2);
+  border-radius: 12px;
 }
 .lp-tag {
   font-family: var(--font-mono);
@@ -65,8 +63,7 @@
   transform: scale(var(--s));
   transition: opacity 0.4s ease-out, box-shadow 0.4s ease-out;
 }
-.calm-ring[data-active="true"] { opacity: 0.95; box-shadow: 0 0 40px 2px color-mix(in srgb, var(--aud) 55%, transparent), inset 0 0 40px 0 color-mix(in srgb, var(--aud) 25%, transparent); }
-.calm-glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 30% 50%, color-mix(in srgb, var(--aud) 14%, transparent), transparent 70%), radial-gradient(40% 30% at 80% 20%, rgba(90, 110, 170, 0.12), transparent 70%); }
+.calm-ring[data-active="true"] { opacity: 0.95; box-shadow: 0 0 0 2px color-mix(in srgb, var(--aud) 70%, transparent); }
 
 /* In-view reveal: hidden only when scripting is on, so the page reads with JS off. */
 @media (scripting: enabled) {

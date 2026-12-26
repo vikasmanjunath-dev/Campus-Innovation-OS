@@ -14,8 +14,8 @@ const p = (mentor_name: string, current_stage: LifecycleStage, status = "active"
 describe("mentorStageLoad", () => {
   it("splits each mentor's projects by stage", () => {
     const [a] = mentorStageLoad([p("A", "idea"), p("A", "idea"), p("A", "pilot")], now);
-    expect(a.total).toBe(3);
-    expect(a.byStage).toEqual({ idea: 2, prototype: 0, validation: 0, pilot: 1, launched: 0 });
+    expect(a!.total).toBe(3);
+    expect(a!.byStage).toEqual({ idea: 2, prototype: 0, validation: 0, pilot: 1, launched: 0 });
   });
 
   it("orders busiest first, then alphabetically", () => {
@@ -25,14 +25,14 @@ describe("mentorStageLoad", () => {
 
   it("counts stalled projects and leaves archived ones out of the load", () => {
     const [a] = mentorStageLoad([p("A", "idea", "active", 45), p("A", "idea", "archived", 90), p("A", "pilot")], now);
-    expect(a.total).toBe(2);
-    expect(a.stalled).toBe(1);
+    expect(a!.total).toBe(2);
+    expect(a!.stalled).toBe(1);
   });
 
   it("keeps an unassigned bucket visible like any mentor", () => {
     const rows = mentorStageLoad([p("Not assigned", "idea")], now);
     expect(rows).toHaveLength(1);
-    expect(rows[0].mentor).toBe("Not assigned");
+    expect(rows[0]!.mentor).toBe("Not assigned");
   });
 
   it("returns nothing for no projects and skips unknown stages", () => {
@@ -71,7 +71,7 @@ describe("mentorStageLoad at scale", () => {
   it("groups 20,000 projects across 200 mentors well inside a frame budget", () => {
     const stages: LifecycleStage[] = ["idea", "prototype", "validation", "pilot", "launched"];
     const many = Array.from({ length: 20_000 }, (_, i) => ({
-      ...p(`Mentor ${i % 200}`, stages[i % 5], "active", i % 60),
+      ...p(`Mentor ${i % 200}`, stages[i % 5]!, "active", i % 60),
       mentor_id: `m${i % 200}`,
     }));
     const t0 = performance.now();

@@ -12,7 +12,7 @@ describe("ExportCsv", () => {
   it("saves a dated UTF-8 file with a byte order mark so Excel reads it correctly", () => {
     render(<ExportCsv name="pipeline" header={["A", "B"]} rows={[["x", 1]]} />);
     fireEvent.click(screen.getByRole("button", { name: /Export CSV/ }));
-    const [file, text, type] = save.mock.calls[0];
+    const [file, text, type] = save.mock.calls[0]!;
     expect(file).toMatch(/^pipeline-\d{4}-\d{2}-\d{2}\.csv$/);
     expect(text.startsWith("﻿")).toBe(true);
     expect(text).toContain('"A","B"');
@@ -30,6 +30,6 @@ describe("ExportCsv", () => {
   it("neutralises spreadsheet formulas in the saved text", () => {
     render(<ExportCsv name="f" header={["A"]} rows={[["=SUM(A1)"]]} />);
     fireEvent.click(screen.getByRole("button", { name: /Export CSV/ }));
-    expect(save.mock.calls[0][1]).toContain("'=SUM(A1)");
+    expect(save.mock.calls[0]![1]).toContain("'=SUM(A1)");
   });
 });

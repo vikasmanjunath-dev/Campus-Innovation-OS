@@ -5,7 +5,7 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 
 **Progress:** M0 100% · M1 100% · M2 100% (local only) · M3 54/57 · M4 0/4 · M5 1/3
 
-**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024 · by 2026-12-18: mentor test (goals §Cheapest test), sponsor named
+**Next 5:** owner: Q3 → T-020 → T-021 → T-047 · owner: Q1 → T-024 · by 2027-01-08: mentor test (goals §Cheapest test), sponsor named
 
 **Blockers:** hosting accounts (Q3), sponsor (Q1), institution retention confirmation (Q2), second reviewer (T-027)
 
@@ -143,8 +143,114 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-128 | M3 | seven screens, three file names and the achievement date field used the UTC day | bug | P2 | 1 | ✅ | — | India day everywhere; unit test | audit |
 | T-129 | M3 | profile links pointed at an empty address until the profile loaded | bug | P2 | 1 | ✅ | — | no link before load; unit test; live journey | audit |
 | T-130 | M3 | pipeline page is slower at 5,000 projects since it dates activity from milestones and feedback | perf | P3 | 3 | ✅ | — | compare at equal load; if over 0.5 s slower, date activity in the database; joined query: 2.2 s to 1.6 s at 5,000 projects | T-126 |
+| T-140 | M3 | sign-in form waited for JavaScript behind a shorter skeleton: Lighthouse 83, shift 0.199, LCP 3.4 s | perf | P1 | 1 | ✅ | — | 100, shift 0, LCP 0.8 s; unit test | hardening |
+| T-141 | M3 | student dashboard hint cards pushed the content below them down (shift 0.117) | perf | P2 | 1 | ✅ | — | shift 0 | hardening |
+| T-142 | M3 | heading levels skipped (card title h3 under h1, h4 under it) and public profile had no main landmark | a11y | P2 | 1 | ✅ | — | accessibility 100 on 9 pages; unit test | hardening |
+| T-143 | M3 | no root error page, security contact file or opener policy | ops | P2 | 1 | ✅ | — | global-error page, security.txt, COOP header; unit test | hardening |
+| T-144 | M3 | landing 3D scene blocks the main thread: 3 tasks of 1.3 s, Lighthouse 70 at 4x CPU slowdown | perf | P2 | 3 | 🟥 | owner: OK to run `npm ci` in landing/ (download of locked packages) | start it when idle and skip it for reduced motion; TBT under 300 ms; can't build or test the scene without it; the scene already starts when idle and falls back to calm mode; suspect first-frame shader compile, try compileAsync | hardening |
+| T-145 | M3 | loading placeholders replaced by content shift the page on collaborate 0.083, settings 0.09, mentor 0.041 (Lighthouse throttled: up to 0.69) | perf | P3 | 3 | ⏸ | — | each under 0.05; parked: unthrottled shifts 0.04 to 0.09 are under the 0.1 'good' limit; revisit if one passes it | hardening |
+| T-146 | M3 | Lighthouse LCP 4.2 s on 7 dashboard pages while measured LCP is 0.2 to 0.3 s: find the shared cause | perf | P3 | 2 | ⏸ | — | cause named; Lighthouse LCP under 2.5 s; parked: dashboard pages render in the browser, so the first paint waits for the script; unthrottled LCP 0.2 to 0.3 s (trace: server 6 ms, render 259 ms); fixing it means server-rendered page shells, a large change for a pilot on campus Wi-Fi | hardening |
+| T-147 | M3 | /favicon.ico returns 404 | ops | P3 | 1 | ✅ | — | served; no 404 in console; favicon.ico served 200 image/x-icon; unit test | hardening |
+| T-148 | M3 | hold the scores: run Lighthouse on key pages in CI | test | P2 | 3 | ✅ | — | fails below 95 on login, signup, profile, privacy; `npm run test:lighthouse` in CI after the flows: login, signup, privacy, profile; floors 85/100/95/100 | hardening |
+| T-149 | M3 | no coverage measurement (needs the v8 coverage package, a download) | test | P3 | 2 | ✅ | owner OK 2026-12-21; `npm run test:coverage` | unit coverage of lib+components 28.9% stmts / 25.2% branches (e2e/flow suites not counted); CI report not added | hardening |
+| T-150 | M3 | scan for secrets, service-role use in browser code, unsafe HTML | security | P1 | 1 | ✅ | — | none found: .env.local ignored and untracked, service key only in server env, 2 static script tags, 0 vulnerable packages | hardening |
 
-## Needs you (overdue since 2026-12-04; hard date 2026-12-18; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
+## Backlog 2026-12-25
+
+| ID | Task | Pri | Status | Done when |
+|---|---|---|---|---|
+| | **Bugs and robustness** | | | |
+| T-201 | feedback banners: an earlier timer clears a newer message (collaborate, mentor, queue, reports) | P1 | ✅ | shared hook; unit test fails on old behaviour |
+| T-202 | explore loads without useLoad: failed load leaves the list empty | P2 | ✅ | error screen on reject; test |
+| T-203 | student home loaders use bare then() | P2 | ✅ | useLoad; test |
+| T-204 | achievements page loader uses bare then() | P2 | ✅ | useLoad; test |
+| T-205 | notifications page loader uses bare then() | P2 | ✅ | useLoad; test |
+| T-206 | assign-mentor mentor list: failed load looks like no mentors | P3 | ✅ | message on reject; test |
+| T-207 | stage-transition requirements: failed load hides custom requirements silently | P3 | ✅ | message on reject; test |
+| T-208 | signup department list failure is swallowed | P3 | ✅ | message and retry; test |
+| | **Unused code, then hold it** | | | |
+| T-209 | unused code in department pipeline page | P2 | ✅ | 0 errors with noUnusedLocals |
+| T-210 | unused code in profile editor and opportunity card | P2 | ✅ | same |
+| T-211 | unused code in student home, settings, collaborate | P2 | ✅ | same |
+| T-212 | unused code in department reports and charts | P2 | ✅ | same |
+| T-213 | unused code elsewhere | P2 | ✅ | same |
+| T-214 | turn on noUnusedLocals and noUnusedParameters | P2 | ✅ | tsc clean |
+| | **Input limits** | | | |
+| T-215 | length limits on sign-up and sign-in fields match server rules | P2 | ✅ | maxLength equals zod max; test |
+| T-216 | length limits on project create and edit fields | P2 | ✅ | same |
+| T-217 | length limits on profile and settings fields | P2 | ✅ | same |
+| T-218 | length limits on achievement fields | P2 | ✅ | same |
+| T-219 | length limits on collaboration and publish fields | P2 | ✅ | same |
+| T-220 | length limits on mentor feedback and department forms | P2 | ✅ | same |
+| T-221 | length limits on admin forms | P2 | ✅ | same |
+| T-222 | server actions that accept text without a max length | P1 | ✅ | every string has a cap; action test |
+| | **Unit tests for untested code** | | | |
+| T-223 | tests for create-project-modal | P2 | ⬜ | happy, empty and error paths |
+| T-224 | tests for team-collaborators | P2 | ⬜ | happy, empty and error paths |
+| T-225 | tests for stage-transition-modal | P2 | ⬜ | happy, empty and error paths |
+| T-226 | tests for command-palette | P2 | ⬜ | happy, empty and error paths |
+| T-227 | tests for publish-opportunity-modal | P2 | ⬜ | happy, empty and error paths |
+| T-228 | tests for profile-editor | P2 | ⬜ | happy, empty and error paths |
+| T-229 | tests for achievement-modal | P2 | ⬜ | happy, empty and error paths |
+| T-230 | tests for theme-provider | P2 | ⬜ | happy, empty and error paths |
+| T-231 | tests for membership-roster | P2 | ✅ | happy, empty and error paths |
+| T-232 | tests for mentor achievements actions | P2 | ⬜ | happy, empty and error paths |
+| T-233 | tests for user-menu | P2 | ✅ | happy, empty and error paths |
+| T-234 | tests for password actions | P2 | ⬜ | happy, empty and error paths |
+| T-235 | tests for achievement-review-list | P2 | ✅ | happy, empty and error paths |
+| T-236 | tests for review-decision-modal | P2 | ⬜ | happy, empty and error paths |
+| T-237 | tests for notification-bell | P2 | ✅ | happy, empty and error paths |
+| T-238 | tests for department requirements actions | P2 | ⬜ | happy, empty and error paths |
+| T-239 | tests for waitlist-form | P2 | ✅ | happy, empty and error paths |
+| T-240 | tests for landing teacher demo | P2 | ⬜ | happy, empty and error paths |
+| T-241 | tests for landing dive and root | P2 | ⬜ | happy, empty and error paths |
+| T-242 | tests for scene store | P2 | ⬜ | happy, empty and error paths |
+| T-243 | tests for collaboration actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-244 | tests for profile actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-245 | tests for project actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-246 | tests for department actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-247 | tests for admin actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-248 | tests for auth actions (live paths) | P2 | ⬜ | happy, empty and error paths |
+| T-249 | coverage floor in CI | P2 | ⬜ | fails if line coverage drops |
+| | **Type strictness (noUncheckedIndexedAccess, 284 errors)** | | | |
+| T-250 | index safety in lib/department | P3 | ⬜ | 0 errors in that area |
+| T-251 | index safety in lib/project | P3 | ⬜ | 0 errors in that area |
+| T-252 | index safety in lib/collaboration and lib/profile | P3 | ⬜ | 0 errors in that area |
+| T-253 | index safety in lib/demo and remaining lib | P3 | ⬜ | 0 errors in that area |
+| T-254 | index safety in components | P3 | ⬜ | 0 errors in that area |
+| T-255 | index safety in app | P3 | ⬜ | 0 errors in that area |
+| T-256 | index safety in components/landing scene | P3 | ⬜ | 0 errors in that area |
+| T-257 | index safety in tests and scripts | P3 | ⬜ | 0 errors in that area |
+| T-258 | turn on noUncheckedIndexedAccess | P3 | ⬜ | tsc clean |
+| | **Remove any (29)** | | | |
+| T-259 | replace any in lib actions | P3 | ⬜ | no any; tsc clean |
+| T-260 | replace any in lib other | P3 | ⬜ | no any; tsc clean |
+| T-261 | replace any in components | P3 | ⬜ | no any; tsc clean |
+| T-262 | replace any in app | P3 | ⬜ | no any; tsc clean |
+| | **UX, accessibility, performance** | | | |
+| T-263 | collaborate placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
+| T-264 | settings placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
+| T-265 | mentor home placeholders shift the page (T-145) | P3 | ⬜ | shift under 0.05 |
+| T-266 | Lighthouse on every dashboard page | P2 | ✅ | axe clean on 29 app pages |
+| T-267 | 320 px reflow on every page | P2 | ✅ | no sideways scroll on 29 app pages; landing table 333 px waits on T-144 |
+| T-268 | outline-none without a focus style (7 places) | P2 | ✅ | visible focus; test |
+| T-269 | root loading state | P3 | ⬜ | route has a placeholder |
+| T-270 | waitlist rate limit trusts the first x-forwarded-for value | P2 | ✅ | limit holds with a spoofed header; test |
+| T-271 | test the security headers | P2 | ✅ | test fails if a header is dropped |
+| T-272 | select * queries (13): read only used columns | P3 | ⬜ | no select *; tests pass |
+| T-276 | every public profile showed a built-in "mentor reviewed" project | P0 | ✅ | card removed; test |
+| T-277 | department overview showed made-up numbers while loading, fixed CSE and AY 25-26 text | P1 | ✅ | dash until loaded, computed year; test |
+| T-278 | project page named Computer Science for every project | P1 | ✅ | department from the record |
+| T-279 | interests could be saved but not edited | P1 | ✅ | editor added |
+| T-280 | sweep remaining screens for demo content shown in live mode | P1 | ✅ | none outside isDemoMode |
+| T-281 | database errors read as empty, zero, not found, or a zero-filled report export | P0 | ✅ | db-failure.test.ts, 15 actions |
+| T-282 | run the same failing-database check over the write actions | P1 | ✅ | each returns success false or throws |
+| | **Needs you** | | | |
+| T-273 | merge main (inactivity nudge) with dev/theme-audit | P1 | 🟥 | owner OK to merge |
+| T-274 | landing 3D scene startup (T-144) | P2 | 🟥 | owner OK for npm ci in landing/ |
+| T-275 | push and let CI run | P1 | 🟥 | owner says push |
+
+## Needs you (overdue since 2026-12-04; hard date 2027-01-08; planning assumes the default if silent; nothing is pushed, created, spent or deleted without your yes)
 | Q | Question | Default | Unblocks |
 |---|---|---|---|
 | Q1 | Which department and sponsor, starting when? | one CSE department, 25 students, from 2027-01-11 | T-024 |

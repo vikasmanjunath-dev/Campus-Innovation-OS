@@ -19,10 +19,10 @@ function Block({ id, title, lead, children, tinted }: { id: string; title: strin
 export function Verification() {
   return (
     <Block id="verification" title={VERIFICATION.title} lead={VERIFICATION.lead} tinted>
-      <p className="max-w-2xl border-l-2 border-link pl-4 text-lg font-medium text-ink">{VERIFICATION.limit}</p>
+      <p className="max-w-2xl rounded-lg bg-fill px-4 py-3 text-lg font-medium text-ink">{VERIFICATION.limit}</p>
       <ul className="mt-8 grid gap-4 md:grid-cols-3">
         {EVIDENCE_TAGS.map((t) => (
-          <li key={t.id} className="rounded-3xl bg-surface p-6 shadow-rest">
+          <li key={t.id} className="rounded-xl bg-surface p-6 shadow-rest">
             <span className="inline-block rounded-full border px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-ink" style={{ borderColor: STATUS[t.id].hex }}>{t.label}</span>
             <p className="mt-3 text-ink">{t.means}</p>
             <p className="mt-2 text-sm text-ink-2">{t.status}</p>
@@ -31,7 +31,7 @@ export function Verification() {
       </ul>
       <ol className="mt-8 grid gap-4 md:grid-cols-3">
         {VERIFICATION.steps.map((s) => (
-          <li key={s.n} className="rounded-3xl p-6 shadow-[inset_0_0_0_1px_var(--hairline)]">
+          <li key={s.n} className="rounded-xl p-6 shadow-[inset_0_0_0_1px_var(--hairline)]">
             <p className="font-mono text-sm text-ink-2">Step {s.n}</p>
             <h3 className="mt-1 font-display text-xl font-bold text-ink">{s.title}</h3>
             <p className="mt-2 text-ink-2">{s.text}</p>
@@ -56,7 +56,7 @@ export function Privacy() {
     <Block id="privacy" title={PRIVACY.title} lead={PRIVACY.lead}>
       <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {PRIVACY.items.map((i) => (
-          <li key={i.h} className="rounded-3xl bg-surface p-6 shadow-rest">
+          <li key={i.h} className="rounded-xl bg-surface p-6 shadow-rest">
             <h3 className="font-display text-lg font-bold text-ink">{i.h}</h3>
             <p className="mt-2 text-ink-2">{i.t}</p>
           </li>
@@ -87,7 +87,7 @@ export function Faq() {
 export function NotProven() {
   return (
     <Block id="not-proven" title={NOT_PROVEN.title} lead={NOT_PROVEN.lead}>
-      <div className="overflow-x-auto rounded-3xl shadow-[inset_0_0_0_1px_var(--hairline)]">
+      <div className="overflow-x-auto rounded-xl shadow-[inset_0_0_0_1px_var(--hairline)]">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <caption className="sr-only">Claims we cannot yet make, and what would close each gap</caption>
           <thead>

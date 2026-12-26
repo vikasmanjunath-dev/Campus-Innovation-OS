@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search } from "lucide-react";
-import { Wordmark, LogoMark } from "@/components/brand/logo";
+import { LogoMark } from "@/components/brand/logo";
 import { Badge } from "@/components/ui/badge";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { openCommandPalette } from "@/components/command/command-palette-host";
@@ -56,7 +56,7 @@ export function Topbar() {
       </div>
 
       <div className="flex items-center gap-1 sm:gap-2">
-        {isDemoMode && <RoleSwitcher role={role} className="hidden lg:inline-flex" />}
+        {isDemoMode && <RoleSwitcher role={role} className="hidden xl:inline-flex" />}
         <button
           type="button"
           onClick={openCommandPalette}

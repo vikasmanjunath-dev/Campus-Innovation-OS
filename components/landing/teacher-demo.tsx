@@ -23,7 +23,7 @@ export function TeacherDemo() {
   const [nudge, setNudge] = React.useState(false);
   const c = counts();
   const p = CLASS[sel];
-  const st = statusOf(p);
+  const st = statusOf(p!);
   const shown = CLASS.filter((x) => filter === "all" || statusOf(x) === filter).length;
 
   // While this gate is in view the 3D class nodes follow the filter; otherwise the audience default returns.
@@ -74,7 +74,7 @@ export function TeacherDemo() {
                 aria-pressed={sel === x.id}
                 aria-label={`${teamName(x)}, ${x.title}, ${STATUS_LABEL[s]}`}
                 onClick={() => { setSel(x.id); setNudge(false); focusNode(x.id); }}
-                className={cn("flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-2xl border transition-all duration-150", sel === x.id ? "border-[var(--aud)] bg-white/10" : "border-[var(--lp-line)] hover:bg-white/5", dim && "opacity-35")}
+                className={cn("flex min-h-[56px] w-full flex-col items-center justify-center gap-1 rounded-xl border transition-all duration-150", sel === x.id ? "border-[var(--aud)] bg-white/10" : "border-[var(--lp-line)] hover:bg-white/5", dim && "opacity-35")}
               >
                 <Icon aria-hidden className={cn("h-4 w-4", TONE[s])} />
                 <span className="lp-tag">{String(x.id + 1).padStart(2, "0")}</span>
@@ -84,32 +84,32 @@ export function TeacherDemo() {
         })}
       </ul>
 
-      <div className="rounded-2xl border border-[var(--lp-line)] bg-black/30 p-4 sm:p-5">
+      <div className="rounded-xl border border-[var(--lp-line)] bg-black/30 p-4 sm:p-5">
         <div className="flex items-center gap-4">
-          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${p.done} of ${MILESTONES.length} milestones signed off`} className="shrink-0">
+          <svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label={`${p!.done} of ${MILESTONES.length} milestones signed off`} className="shrink-0">
             <circle cx="32" cy="32" r={R} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="6" />
-            <circle cx="32" cy="32" r={R} fill="none" stroke="var(--aud)" strokeWidth="6" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - p.done / MILESTONES.length)} transform="rotate(-90 32 32)" style={{ transition: "stroke-dashoffset .4s ease-out" }} />
-            <text x="32" y="37" textAnchor="middle" fontSize="15" fontWeight="700" fill="currentColor">{p.done}/{MILESTONES.length}</text>
+            <circle cx="32" cy="32" r={R} fill="none" stroke="var(--aud)" strokeWidth="6" strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - p!.done / MILESTONES.length)} transform="rotate(-90 32 32)" style={{ transition: "stroke-dashoffset .4s ease-out" }} />
+            <text x="32" y="37" textAnchor="middle" fontSize="15" fontWeight="700" fill="currentColor">{p!.done}/{MILESTONES.length}</text>
           </svg>
           <div className="min-w-0">
-            <h3 className="break-words font-display text-xl font-bold">{p.title}</h3>
+            <h3 className="break-words font-display text-xl font-bold">{p!.title}</h3>
             <p className="text-sm text-[var(--lp-text-2)]">
-              {teamName(p)} · <span className={cn("font-medium", TONE[st])}>{STATUS_LABEL[st]}</span> · last commit {p.lastCommitDays} {p.lastCommitDays === 1 ? "day" : "days"} ago
+              {teamName(p!)} · <span className={cn("font-medium", TONE[st])}>{STATUS_LABEL[st]}</span> · last commit {p!.lastCommitDays} {p!.lastCommitDays === 1 ? "day" : "days"} ago
             </p>
           </div>
         </div>
         <ol className="mt-4 grid grid-cols-5 gap-1.5" aria-label="Milestones">
           {MILESTONES.map((m, i) => {
-            const state = i < p.done ? "Signed off" : i === p.done ? "Next" : "Not started";
+            const state = i < p!.done ? "Signed off" : i === p!.done ? "Next" : "Not started";
             return (
-              <li key={m} className={cn("rounded-xl border px-2 py-2 text-center", i < p.done ? "border-transparent bg-white/10" : i === p.done ? "border-[var(--aud)]" : "border-[var(--lp-line)]")}>
+              <li key={m} className={cn("rounded-xl border px-2 py-2 text-center", i < p!.done ? "border-transparent bg-white/10" : i === p!.done ? "border-[var(--aud)]" : "border-[var(--lp-line)]")}>
                 <span className="block text-xs font-medium sm:text-sm">{m}</span>
                 <span className="lp-tag mt-1 block text-[10px] text-[var(--lp-text-2)]">{state}</span>
               </li>
             );
           })}
         </ol>
-        <p className="mt-3 text-sm"><span className="font-medium">Blocker: </span><span className="text-[var(--lp-text-2)]">{p.blocker ?? "None reported."}</span></p>
+        <p className="mt-3 text-sm"><span className="font-medium">Blocker: </span><span className="text-[var(--lp-text-2)]">{p!.blocker ?? "None reported."}</span></p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button type="button" onClick={() => setNudge((n) => !n)} aria-expanded={nudge} aria-controls="nudge-preview" className="aud-bg inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold">
             <Send aria-hidden className="h-4 w-4" /> {nudge ? "Hide nudge" : "Preview nudge"}
@@ -118,7 +118,7 @@ export function TeacherDemo() {
         </div>
         <div id="nudge-preview" hidden={!nudge} className="mt-3 rounded-xl border border-dashed border-[var(--lp-line)] p-3 text-sm text-[var(--lp-text-2)]">
           <p className="lp-tag mb-1.5">Message that would be sent</p>
-          {nudgeText(p)}
+          {nudgeText(p!)}
         </div>
       </div>
     </div>

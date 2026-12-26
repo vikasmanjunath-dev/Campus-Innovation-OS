@@ -5,7 +5,7 @@ import { ProjectPoint } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Trophy, Sparkles, ChevronDown, ChevronUp, History, ShieldCheck } from "lucide-react";
+import { Trophy, Award, ChevronDown, ChevronUp, History, ShieldCheck } from "lucide-react";
 import { formatDate } from "@/lib/format";
 
 interface PointsDisplayProps {
@@ -105,7 +105,7 @@ export function PointsDisplay({
                       </div>
                     </div>
                     <span className="inline-flex items-center gap-0.5 rounded-md bg-warning-soft px-2 py-0.5 text-xs font-bold text-warning-ink shrink-0">
-                      <Sparkles className="h-3 w-3 text-warning-ink" />
+                      <Award className="h-3 w-3 text-warning-ink" />
                       +{item.points} pts
                     </span>
                   </div>
