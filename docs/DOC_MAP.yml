@@ -1,0 +1,7 @@
+# source glob: [documents that go stale when it changes]
+supabase/migrations/*: [STATE.md, DATA_MODEL.md]
+app/**: [STATE.md, API.md]
+package.json: [STATE.md]
+tests/**: [STATE.md, TESTING.md]
+components/**: [STATE.md]
+lib/**: [STATE.md, API.md]

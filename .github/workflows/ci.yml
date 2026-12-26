@@ -27,6 +27,8 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:claims
+      # Documentation checks: broken links, undefined or duplicate IDs, missing headers.
+      - run: python3 tools/docs_check.py --root docs --defs goals.md --defs PRD.md --defs TRACKER.md --defs blueprint.md
       - run: npm run test:contrast
       - run: npm run test:e2e
       - run: npm run test:flows
