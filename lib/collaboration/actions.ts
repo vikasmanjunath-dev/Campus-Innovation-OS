@@ -215,7 +215,7 @@ export async function inviteCollaboratorAction(input: InviteCollaboratorInput): 
       return { success: false, error: "This student already has a pending invitation." };
     }
     const student = mockStudents.find((s) => s.id === inviteeId);
-    const id = `inv-${Date.now()}`;
+    const id = demoId("inv");
     mockInvitationsStore.push({
       id,
       project_id: projectId,
@@ -273,11 +273,11 @@ export async function respondToInvitationAction(input: RespondInvitationInput): 
 
   if (isDemoMode) {
     const target = mockInvitationsStore.find((i) => i.id === invitationId);
-    if (target) {
-      target.status = decision;
-      target.updated_at = now();
-      if (decision === "accepted") addDemoMember(target.project_id, target.invitee_id, target.invitee?.display_name, target.contribution_role);
-    }
+    if (!target) return { success: false, error: "Invitation not found" };
+    if (target.status !== "pending") return { success: false, error: "This invitation has already been answered or cancelled." };
+    target.status = decision;
+    target.updated_at = now();
+    if (decision === "accepted") addDemoMember(target.project_id, target.invitee_id, target.invitee?.display_name, target.contribution_role);
     revalidatePath("/dashboard/student");
     return { success: true };
   }
@@ -332,7 +332,7 @@ export async function publishOpportunityAction(input: PublishOpportunityInput): 
   };
 
   if (isDemoMode) {
-    const id = `opp-${Date.now()}`;
+    const id = demoId("opp");
     mockOpportunitiesStore.unshift({
       ...row,
       id,
@@ -410,7 +410,12 @@ export async function applyForOpportunityAction(input: ApplyOpportunityInput): P
   const { opportunityId, statement } = parsed.data;
 
   if (isDemoMode) {
-    const id = `app-${Date.now()}`;
+    const opportunity = mockOpportunitiesStore.find((o) => o.id === opportunityId);
+    if (opportunity?.status !== "open") return { success: false, error: "You cannot apply to this opportunity." };
+    if (mockApplicationsStore.some((a) => a.opportunity_id === opportunityId && a.applicant_id === "mock-student-id")) {
+      return { success: false, error: "You have already applied." };
+    }
+    const id = demoId("app");
     mockApplicationsStore.push({
       id,
       opportunity_id: opportunityId,
@@ -488,14 +493,14 @@ export async function respondToApplicationAction(input: RespondApplicationInput)
 
   if (isDemoMode) {
     const target = mockApplicationsStore.find((a) => a.id === applicationId);
-    if (target) {
-      target.status = decision;
-      const opp = mockOpportunitiesStore.find((o) => o.id === target.opportunity_id);
-      if (opp && decision === "accepted") {
-        addDemoMember(opp.project_id, target.applicant_id, target.applicant?.display_name, `Hub: ${opp.title}`);
-        const accepted = mockApplicationsStore.filter((a) => a.opportunity_id === opp.id && a.status === "accepted").length;
-        if (accepted >= opp.spots_available) opp.status = "closed";
-      }
+    if (!target) return { success: false, error: "Application not found" };
+    if (target.status !== "pending") return { success: false, error: "This application has already been decided." };
+    target.status = decision;
+    const opp = mockOpportunitiesStore.find((o) => o.id === target.opportunity_id);
+    if (opp && decision === "accepted") {
+      addDemoMember(opp.project_id, target.applicant_id, target.applicant?.display_name, `Hub: ${opp.title}`);
+      const accepted = mockApplicationsStore.filter((a) => a.opportunity_id === opp.id && a.status === "accepted").length;
+      if (accepted >= opp.spots_available) opp.status = "closed";
     }
     revalidatePath("/dashboard/student/collaborate");
     return { success: true };

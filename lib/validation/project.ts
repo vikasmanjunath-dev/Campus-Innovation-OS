@@ -33,14 +33,17 @@ export function isValidStageProgression(
 export const projectCreationSchema = z.object({
   title: z
     .string()
+    .trim()
     .min(3, "Title must be at least 3 characters")
     .max(120, "Title cannot exceed 120 characters"),
   problemStatement: z
     .string()
+    .trim()
     .min(20, "Please provide a detailed problem statement (minimum 20 characters)")
     .max(2000),
   solutionDescription: z
     .string()
+    .trim()
     .min(20, "Please provide a detailed solution description (minimum 20 characters)")
     .max(2000),
   expectedOutcome: z
@@ -65,6 +68,7 @@ export const stageTransitionRequestSchema = z.object({
   toStage: z.enum(["idea", "prototype", "validation", "pilot", "launched"] as const),
   progressDescription: z
     .string()
+    .trim()
     .min(20, "Please explain what was achieved in this stage (min 20 characters)")
     .max(2000),
   studentNotes: z.string().max(1000).optional().or(z.literal("")),

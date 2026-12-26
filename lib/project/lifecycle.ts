@@ -7,7 +7,7 @@ import "@/lib/validation/zod-config";
 import { z } from "zod";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
-import { demo } from "@/lib/demo/store";
+import { demo, demoId } from "@/lib/demo/store";
 import { idSchema } from "@/lib/validation/id";
 import { projectCreationSchema } from "@/lib/validation/project";
 
@@ -68,7 +68,7 @@ export async function addProjectFeedbackAction(input: { projectId: string; body:
   if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message };
   const { projectId, body } = parsed.data;
   if (isDemoMode) {
-    (demoFeedback()[projectId] ??= []).unshift({ id: `fb-${Date.now()}`, author_name: "Dr. Radhika Nair", body, created_at: new Date().toISOString() });
+    (demoFeedback()[projectId] ??= []).unshift({ id: demoId("fb"), author_name: "Dr. Radhika Nair", body, created_at: new Date().toISOString() });
   } else {
     const supabase = createClient();
     const {

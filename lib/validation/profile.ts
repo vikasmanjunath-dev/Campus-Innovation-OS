@@ -1,6 +1,7 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
 import { Profile } from "@/types";
+import { isoDay } from "@/lib/format";
 
 // z.url() alone accepts "javascript:" and "data:", which would run script from a public profile.
 const webUrl = z
@@ -12,6 +13,7 @@ const webUrl = z
 export const profileEditSchema = z.object({
   displayName: z
     .string()
+    .trim()
     .min(2, "Full name must be at least 2 characters")
     .max(60, "Name cannot exceed 60 characters"),
   slug: z
@@ -31,7 +33,7 @@ export const profileEditSchema = z.object({
 });
 
 export const achievementSubmissionSchema = z.object({
-  title: z.string().min(3, "Title must be at least 3 characters").max(120),
+  title: z.string().trim().min(3, "Title must be at least 3 characters").max(120),
   achievementType: z.enum([
     "hackathon",
     "competition",
@@ -41,8 +43,11 @@ export const achievementSubmissionSchema = z.object({
     "patent",
     "other",
   ]),
-  achievedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD"),
-  description: z.string().min(10, "Please provide at least a brief description").max(1000),
+  achievedOn: z.iso
+    .date("Enter a real date as YYYY-MM-DD")
+    // India time, the same day boundary the form's date picker uses.
+    .refine((v) => v <= isoDay(Date.now()), "The achievement date cannot be in the future"),
+  description: z.string().trim().min(10, "Please provide at least a brief description").max(1000),
   visibility: z.enum(["private", "institution_only", "public"] as const).default("private"),
   // Evidence attachment metadata
   evidenceFileName: z.string().max(255).optional(),

@@ -97,7 +97,7 @@ export function ApplyOpportunityModal({
         </div>
 
         {error && (
-          <div className="rounded-lg bg-danger-soft border border-danger-line p-2.5 text-xs text-danger-ink flex items-center gap-2">
+          <div role="alert" className="rounded-lg bg-danger-soft border border-danger-line p-2.5 text-xs text-danger-ink flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>

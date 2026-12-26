@@ -14,10 +14,13 @@ function Row({ department }: { department: DepartmentRow }) {
   const [name, setName] = React.useState(department.name);
   const [code, setCode] = React.useState(department.code);
   const [error, setError] = React.useState<string | null>(null);
+  const [saving, setSaving] = React.useState(false);
 
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaving(true);
     const result = await attempt(() => renameDepartmentAction({ id: department.id, name, code }));
+    setSaving(false);
     if (!result.success) return setError(result.error ?? "Could not save.");
     setError(null);
     setEditing(false);
@@ -40,7 +43,7 @@ function Row({ department }: { department: DepartmentRow }) {
       <form onSubmit={save} className="flex flex-wrap items-center gap-2">
         <Input maxLength={120} aria-label="Department name" value={name} onChange={(e) => setName(e.target.value)} />
         <Input maxLength={10} aria-label="Department code" value={code} onChange={(e) => setCode(e.target.value)} />
-        <Button size="sm" type="submit">Save</Button>
+        <Button size="sm" type="submit" disabled={saving}>Save</Button>
         <Button size="sm" type="button" variant="secondary" onClick={() => setEditing(false)}>Cancel</Button>
         {error && <span role="alert" className="w-full text-xs text-ink">{error}</span>}
       </form>

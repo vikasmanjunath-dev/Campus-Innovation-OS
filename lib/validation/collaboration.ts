@@ -7,6 +7,7 @@ export const inviteCollaboratorSchema = z.object({
   inviteeId: idSchema("Invalid student ID"),
   contributionRole: z
     .string()
+    .trim()
     .min(2, "Contribution role must be at least 2 characters")
     .max(60, "Role cannot exceed 60 characters"),
   message: z.string().max(500, "Message cannot exceed 500 characters").optional().or(z.literal("")),
@@ -21,10 +22,12 @@ export const publishOpportunitySchema = z.object({
   projectId: idSchema("Invalid project ID"),
   title: z
     .string()
+    .trim()
     .min(3, "Title must be at least 3 characters")
     .max(120, "Title cannot exceed 120 characters"),
   description: z
     .string()
+    .trim()
     .min(20, "Please provide a detailed description (minimum 20 characters)")
     .max(1500, "Description cannot exceed 1500 characters"),
   requiredSkills: z
@@ -38,6 +41,7 @@ export const publishOpportunitySchema = z.object({
     .max(10, "Cannot exceed 10 spots per posting"),
   expectedContribution: z
     .string()
+    .trim()
     .min(10, "Describe expected contribution (minimum 10 characters)")
     .max(600, "Contribution description cannot exceed 600 characters"),
 });
@@ -46,6 +50,7 @@ export const applyOpportunitySchema = z.object({
   opportunityId: idSchema("Invalid opportunity ID"),
   statement: z
     .string()
+    .trim()
     .min(20, "Statement of interest must be at least 20 characters")
     .max(1000, "Statement cannot exceed 1000 characters"),
 });

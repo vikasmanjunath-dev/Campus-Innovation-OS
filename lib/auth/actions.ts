@@ -24,14 +24,14 @@ async function getVerifiedUserRole(userId: string): Promise<{
 }> {
   const supabase = createClient();
 
-  const { data: membership, error } = await supabase
+  const { data: memberships, error } = await supabase
     .from("memberships")
     .select("role, department_id, status")
     .eq("user_id", userId)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .order("created_at", { ascending: false });
 
+  // An approved membership wins over a newer pending or rejected request.
+  const membership = memberships?.find((m) => m.status === "active") ?? memberships?.[0];
   if (error || !membership) {
     return { role: null, departmentId: null, status: null };
   }
