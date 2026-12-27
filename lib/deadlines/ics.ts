@@ -21,3 +21,19 @@ export function foldLine(line: string): string {
   }
   return [...out, current].join("\r\n");
 }
+
+const compact = (day: string) => day.replace(/-/g, "");
+
+/** An all-day event. DTEND is the following day because the end is exclusive. */
+export function toEvent(item: Deadline, stamp: Date): string[] {
+  return [
+    "BEGIN:VEVENT",
+    `UID:${item.id}@campus-innovation-os`,
+    `DTSTAMP:${stamp.toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
+    `DTSTART;VALUE=DATE:${compact(item.due_on)}`,
+    `DTEND;VALUE=DATE:${compact(addDays(item.due_on, 1))}`,
+    `SUMMARY:${escapeText(item.title)}`,
+    `DESCRIPTION:${escapeText(`Project: ${item.project_title}`)}`,
+    "END:VEVENT",
+  ];
+}
