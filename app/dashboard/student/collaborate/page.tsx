@@ -55,7 +55,6 @@ export default function CollaborationHubPage() {
   const [feedback, setFeedback] = useFlash(3000);
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     const [opps, invs, apps, applied, mine] = await Promise.all([
       getOpportunitiesAction(),
       getMyPendingInvitationsAction(),
@@ -82,11 +81,15 @@ export default function CollaborationHubPage() {
   }, [opportunities]);
 
   // Handle invitation response
+  const [responding, setResponding] = React.useState<string | null>(null);
   const handleRespondInvitation = async (
     invitationId: string,
     decision: "accepted" | "declined"
   ) => {
+    // One answer per invitation: a second click would be refused and hide the first result.
+    setResponding(invitationId);
     const result = await attempt(() => respondToInvitationAction({ invitationId, decision }));
+    if (!result.success) setResponding(null);
     if (!result.success) {
       setFeedback(result.error || "Could not record your response.", { sticky: true });
       return;
@@ -249,6 +252,7 @@ export default function CollaborationHubPage() {
                   <Button
                     size="sm"
                     variant="secondary"
+                    disabled={responding === inv.id}
                     onClick={() => handleRespondInvitation(inv.id, "declined")}
                     className="h-8 text-xs text-ink-2 hover:text-danger-ink gap-1"
                   >
@@ -257,6 +261,7 @@ export default function CollaborationHubPage() {
                   </Button>
                   <Button
                     size="sm"
+                    disabled={responding === inv.id}
                     onClick={() => handleRespondInvitation(inv.id, "accepted")}
                     className="h-8 text-xs bg-success hover:bg-success text-black gap-1 font-semibold"
                   >
