@@ -80,7 +80,6 @@ export default function ProjectWorkspacePage() {
   const [showTransitionModal, setShowTransitionModal] = React.useState(false);
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     const [details, pts] = await Promise.all([
       getProjectWorkspaceDetails(projectId),
       getProjectPointsAction(projectId),
@@ -92,7 +91,8 @@ export default function ProjectWorkspacePage() {
 
   useLoad(loadData);
 
-  if (loading) {
+  // The skeleton is for opening a project; a reload after a save keeps the page and its panels in place.
+  if (loading || (data.project && data.project.id !== projectId)) {
     return (
       <div className="py-16 text-center text-xs text-ink-2">
         Loading project workspace details...

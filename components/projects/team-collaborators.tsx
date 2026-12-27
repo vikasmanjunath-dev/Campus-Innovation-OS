@@ -148,7 +148,8 @@ export function TeamCollaborators({
           </CardDescription>
         </div>
 
-        {isOwner && (
+        {/* Only the team can invite; a mentor or administrator looking on is not offered it. */}
+        {isOwner && members.some((m) => m.user_id === me) && (
           <Button
             size="sm"
             onClick={() => setShowInviteModal(true)}
