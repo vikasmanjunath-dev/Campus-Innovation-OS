@@ -15,9 +15,12 @@ export function AddDepartment() {
   const [code, setCode] = React.useState("");
   const [message, setMessage] = React.useState<string | null>(null);
 
+  const [busy, setBusy] = React.useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setBusy(true);
     const result = await attempt(() => createDepartmentAction({ name, code }));
+    setBusy(false);
     setMessage(result.success ? "Department added." : result.error ?? "Could not add the department.");
     if (result.success) {
       setName("");
@@ -38,7 +41,7 @@ export function AddDepartment() {
     <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
       <Input maxLength={120} aria-label="Department name" placeholder="Department name" value={name} onChange={(e) => setName(e.target.value)} />
       <Input maxLength={10} aria-label="Department code" placeholder="Code, e.g. ECE" value={code} onChange={(e) => setCode(e.target.value)} />
-      <Button size="sm" type="submit">Save</Button>
+      <Button size="sm" type="submit" loading={busy}>Save</Button>
       <Button size="sm" type="button" variant="secondary" onClick={() => setOpen(false)}>Close</Button>
       {message && <span role="status" className="text-xs text-ink-2">{message}</span>}
     </form>
