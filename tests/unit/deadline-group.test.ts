@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { bucketOf, sortDeadlines } from "@/lib/deadlines/group";
+import { bucketOf, sortDeadlines, groupByBucket } from "@/lib/deadlines/group";
 
 const at = (due_on: string, id = due_on, project_id = "p1") => ({ id, title: `Task ${id}`, due_on, project_id, project_title: project_id === "p1" ? "AeroMesh" : "SoilSense" });
 
@@ -16,5 +16,14 @@ describe("sortDeadlines", () => {
     const items = [at("2027-01-02"), at("2027-01-01", "b", "p2"), at("2027-01-01", "a")];
     expect(sortDeadlines(items).map((i) => i.id)).toEqual(["a", "b", "2027-01-02"]);
     expect(items[0]!.id).toBe("2027-01-02");
+  });
+});
+
+describe("groupByBucket", () => {
+  it("fills all four keys, sorted inside each", () => {
+    const g = groupByBucket([at("2027-03-01"), at("2026-12-01"), at("2027-02-01")], "2026-12-28");
+    expect(g.overdue).toHaveLength(1);
+    expect(g.today).toEqual([]);
+    expect(g.later.map((i) => i.id)).toEqual(["2027-02-01", "2027-03-01"]);
   });
 });
