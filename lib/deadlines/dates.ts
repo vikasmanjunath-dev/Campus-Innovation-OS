@@ -28,3 +28,14 @@ export function shiftMonth(month: string, count: number): string {
   date.setUTCMonth(date.getUTCMonth() + count);
   return date.toISOString().slice(0, 7);
 }
+
+/** Weeks of a month, Monday first. Days outside the month are null. */
+export function monthGrid(month: string): (string | null)[][] {
+  const first = `${month}-01`;
+  const lead = (new Date(`${first}T00:00:00Z`).getUTCDay() + 6) % 7;
+  const length = daysBetween(first, `${shiftMonth(month, 1)}-01`);
+  const cells: (string | null)[] = Array.from({ length: Math.ceil((lead + length) / 7) * 7 }, (_, i) =>
+    i < lead || i >= lead + length ? null : addDays(first, i - lead)
+  );
+  return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
+}
