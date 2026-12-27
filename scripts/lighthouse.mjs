@@ -9,6 +9,8 @@ const PORT = process.env.LH_PORT ?? "3131";
 const BASE = `http://localhost:${PORT}`;
 const PAGES = ["/login", "/signup", "/privacy", "/u/aarav-sharma"];
 // Performance varies with the machine; the other three do not.
+// Draft legal pages are noindex on purpose; every other SEO audit still applies to them.
+const NOINDEX = ["/privacy"];
 const FLOORS = { performance: 85, accessibility: 100, "best-practices": 95, seo: 100 };
 
 const chrome = process.env.CHROME_PATH ?? (await import("@playwright/test")).chromium.executablePath();
@@ -26,7 +28,7 @@ const out = mkdtempSync(join(tmpdir(), "lh-"));
 let failed = 0;
 for (const path of PAGES) {
   const file = join(out, `${path.replace(/\W+/g, "_")}.json`);
-  const run = spawnSync("node", ["node_modules/lighthouse/cli/index.js", BASE + path, "--quiet", "--only-categories=" + Object.keys(FLOORS).join(","), "--output=json", `--output-path=${file}`, `--chrome-flags=--headless=new --no-sandbox`], { env: { ...process.env, CHROME_PATH: chrome }, stdio: "ignore" });
+  const run = spawnSync("node", ["node_modules/lighthouse/cli/index.js", BASE + path, "--quiet", "--only-categories=" + Object.keys(FLOORS).join(","), "--output=json", `--output-path=${file}`, ...(NOINDEX.includes(path) ? ["--skip-audits=is-crawlable"] : []), `--chrome-flags=--headless=new --no-sandbox`], { env: { ...process.env, CHROME_PATH: chrome }, stdio: "ignore" });
   let line;
   try {
     const { categories, audits } = JSON.parse(readFileSync(file, "utf8"));

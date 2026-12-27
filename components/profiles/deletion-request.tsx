@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import { formatDate } from "@/lib/format";
 import * as React from "react";
 import { attempt } from "@/lib/attempt";
@@ -9,9 +10,10 @@ import { getMyDeletionRequestAction, setDeletionRequestAction } from "@/lib/prof
 
 export function DeletionRequest() {
   const [since, setSince] = React.useState<string | null | undefined>(undefined);
+  const fail = useThrowAsync();
   const load = React.useCallback(() => {
-    getMyDeletionRequestAction().then(setSince);
-  }, []);
+    getMyDeletionRequestAction().then(setSince, fail);
+  }, [fail]);
   React.useEffect(load, [load]);
   const [error, setError] = React.useState<string | null>(null);
   const withdraw = async () => {

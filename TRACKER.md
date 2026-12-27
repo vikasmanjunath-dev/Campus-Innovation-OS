@@ -188,17 +188,17 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-223 | tests for create-project-modal | P2 | ⬜ | happy, empty and error paths |
 | T-224 | tests for team-collaborators | P2 | ⬜ | happy, empty and error paths |
 | T-225 | tests for stage-transition-modal | P2 | ⬜ | happy, empty and error paths |
-| T-226 | tests for command-palette | P2 | ⬜ | happy, empty and error paths |
-| T-227 | tests for publish-opportunity-modal | P2 | ⬜ | happy, empty and error paths |
+| T-226 | tests for command-palette | P2 | ✅ | happy, empty and error paths |
+| T-227 | tests for publish-opportunity-modal | P2 | ✅ | happy, empty and error paths |
 | T-228 | tests for profile-editor | P2 | ⬜ | happy, empty and error paths |
 | T-229 | tests for achievement-modal | P2 | ⬜ | happy, empty and error paths |
-| T-230 | tests for theme-provider | P2 | ⬜ | happy, empty and error paths |
+| T-230 | tests for theme-provider | P2 | ✅ | happy, empty and error paths |
 | T-231 | tests for membership-roster | P2 | ✅ | happy, empty and error paths |
 | T-232 | tests for mentor achievements actions | P2 | ⬜ | happy, empty and error paths |
 | T-233 | tests for user-menu | P2 | ✅ | happy, empty and error paths |
 | T-234 | tests for password actions | P2 | ⬜ | happy, empty and error paths |
 | T-235 | tests for achievement-review-list | P2 | ✅ | happy, empty and error paths |
-| T-236 | tests for review-decision-modal | P2 | ⬜ | happy, empty and error paths |
+| T-236 | tests for review-decision-modal | P2 | ✅ | happy, empty and error paths |
 | T-237 | tests for notification-bell | P2 | ✅ | happy, empty and error paths |
 | T-238 | tests for department requirements actions | P2 | ⬜ | happy, empty and error paths |
 | T-239 | tests for waitlist-form | P2 | ✅ | happy, empty and error paths |
@@ -211,17 +211,17 @@ Status: ⬜ todo · 🟦 doing · ✅ done · 🟥 blocked · ⏸ parked.
 | T-246 | tests for department actions (live paths) | P2 | ⬜ | happy, empty and error paths |
 | T-247 | tests for admin actions (live paths) | P2 | ⬜ | happy, empty and error paths |
 | T-248 | tests for auth actions (live paths) | P2 | ⬜ | happy, empty and error paths |
-| T-249 | coverage floor in CI | P2 | ⬜ | fails if line coverage drops |
+| T-249 | coverage floor in CI | P2 | ✅ | fails if line coverage drops |
 | | **Type strictness (noUncheckedIndexedAccess, 284 errors)** | | | |
-| T-250 | index safety in lib/department | P3 | ⬜ | 0 errors in that area |
-| T-251 | index safety in lib/project | P3 | ⬜ | 0 errors in that area |
-| T-252 | index safety in lib/collaboration and lib/profile | P3 | ⬜ | 0 errors in that area |
-| T-253 | index safety in lib/demo and remaining lib | P3 | ⬜ | 0 errors in that area |
-| T-254 | index safety in components | P3 | ⬜ | 0 errors in that area |
-| T-255 | index safety in app | P3 | ⬜ | 0 errors in that area |
-| T-256 | index safety in components/landing scene | P3 | ⬜ | 0 errors in that area |
-| T-257 | index safety in tests and scripts | P3 | ⬜ | 0 errors in that area |
-| T-258 | turn on noUncheckedIndexedAccess | P3 | ⬜ | tsc clean |
+| T-250 | index safety in lib/department | P3 | ✅ | 0 errors in that area |
+| T-251 | index safety in lib/project | P3 | ✅ | 0 errors in that area |
+| T-252 | index safety in lib/collaboration and lib/profile | P3 | ✅ | 0 errors in that area |
+| T-253 | index safety in lib/demo and remaining lib | P3 | ✅ | 0 errors in that area |
+| T-254 | index safety in components | P3 | ✅ | 0 errors in that area |
+| T-255 | index safety in app | P3 | ✅ | 0 errors in that area |
+| T-256 | index safety in components/landing scene | P3 | ✅ | 0 errors in that area |
+| T-257 | index safety in tests and scripts | P3 | ✅ | 0 errors in that area |
+| T-258 | turn on noUncheckedIndexedAccess | P3 | ✅ | tsc clean |
 | | **Remove any (29)** | | | |
 | T-259 | replace any in lib actions | P3 | ⬜ | no any; tsc clean |
 | T-260 | replace any in lib other | P3 | ⬜ | no any; tsc clean |
