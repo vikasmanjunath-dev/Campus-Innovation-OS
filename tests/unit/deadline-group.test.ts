@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { bucketOf, sortDeadlines, groupByBucket } from "@/lib/deadlines/group";
+import { bucketOf, sortDeadlines, groupByBucket, relativeLabel } from "@/lib/deadlines/group";
 
 const at = (due_on: string, id = due_on, project_id = "p1") => ({ id, title: `Task ${id}`, due_on, project_id, project_title: project_id === "p1" ? "AeroMesh" : "SoilSense" });
 
@@ -25,5 +25,13 @@ describe("groupByBucket", () => {
     expect(g.overdue).toHaveLength(1);
     expect(g.today).toEqual([]);
     expect(g.later.map((i) => i.id)).toEqual(["2027-02-01", "2027-03-01"]);
+  });
+});
+
+describe("relativeLabel", () => {
+  it("handles past, today, tomorrow and further out", () => {
+    const today = "2026-12-28";
+    expect(["2026-12-27", "2026-12-25", today, "2026-12-29", "2027-01-02"].map((d) => relativeLabel(d, today)))
+      .toEqual(["1 day overdue", "3 days overdue", "Today", "Tomorrow", "In 5 days"]);
   });
 });
