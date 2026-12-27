@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { escapeText, foldLine } from "@/lib/deadlines/ics";
+import { escapeText, foldLine, toEvent } from "@/lib/deadlines/ics";
 
 const item = { id: "m1", title: "Field test; round 2", due_on: "2026-12-31", project_id: "p1", project_title: "AeroMesh" };
 
@@ -17,5 +17,16 @@ describe("foldLine", () => {
     const folded = foldLine(line);
     for (const part of folded.split("\r\n")) expect(new TextEncoder().encode(part).length).toBeLessThanOrEqual(75);
     expect(folded.replace(/\r\n /g, "")).toBe(line);
+  });
+});
+
+describe("toEvent", () => {
+  it("writes an all-day event with an exclusive end and a stable UID", () => {
+    const lines = toEvent(item, new Date("2026-12-28T10:00:00Z"));
+    expect(lines).toContain("DTSTART;VALUE=DATE:20261231");
+    expect(lines).toContain("DTEND;VALUE=DATE:20270101");
+    expect(lines).toContain("DTSTAMP:20261228T100000Z");
+    expect(lines).toContain("UID:m1@campus-innovation-os");
+    expect(lines).toContain("SUMMARY:Field test\\; round 2");
   });
 });
