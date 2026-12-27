@@ -25,6 +25,11 @@ const ROLE_OPTIONS = [
   { value: "mentor" as const, title: "Faculty mentor", hint: "Needs HOD approval" },
 ];
 
+/** A handle within the 30 character limit, never ending in a hyphen. */
+function handleFrom(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 30).replace(/(^-|-$)/g, "");
+}
+
 export default function SignUpPage() {
   const router = useRouter();
   const [serverError, setServerError] = React.useState<string | null>(null);
@@ -64,7 +69,7 @@ export default function SignUpPage() {
   // Suggest a handle from the name, but never overwrite one the user typed themselves.
   React.useEffect(() => {
     if (!displayName || slugTouched) return;
-    const generated = displayName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    const generated = handleFrom(displayName);
     setValue("slug", generated, { shouldValidate: false });
   }, [displayName, slugTouched, setValue]);
 
@@ -76,12 +81,13 @@ export default function SignUpPage() {
       if (result.success && result.redirectTo) {
         router.push(result.redirectTo);
       } else {
+        // Success keeps the button busy until the next page takes over.
+        setIsLoading(false);
         setServerError(result.error || "We couldn’t complete your registration. Please review your details and try again.");
       }
     } catch {
-      setServerError("Something went wrong on our side. Please try again in a moment.");
-    } finally {
       setIsLoading(false);
+      setServerError("Something went wrong on our side. Please try again in a moment.");
     }
   };
 
@@ -109,7 +115,7 @@ export default function SignUpPage() {
             </Field>
 
             <Field label="Public profile handle" hint="Your public page will live at /u/your-handle." error={errors.slug?.message} required>
-              <Input maxLength={128} autoCapitalize="none" spellCheck={false} placeholder="aarav-sharma" {...register("slug")} />
+              <Input maxLength={30} autoCapitalize="none" spellCheck={false} placeholder="aarav-sharma" {...register("slug")} />
             </Field>
 
             <fieldset className="space-y-2">

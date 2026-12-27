@@ -42,12 +42,13 @@ function LoginForm() {
         const wanted = new URLSearchParams(window.location.search).get("redirectTo");
         router.push(wanted ? safeRedirectPath(wanted, result.redirectTo) : result.redirectTo);
       } else {
+        // Success keeps the button busy until the next page takes over.
+        setIsLoading(false);
         setServerError(result.error || "We couldn’t sign you in. Check your email and password and try again.");
       }
     } catch {
-      setServerError("Something went wrong on our side. Please try again in a moment.");
-    } finally {
       setIsLoading(false);
+      setServerError("Something went wrong on our side. Please try again in a moment.");
     }
   };
 

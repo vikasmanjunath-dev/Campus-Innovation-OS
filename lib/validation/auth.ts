@@ -25,9 +25,9 @@ export const signupSchema = z.object({
   departmentId: z.guid("Please select a valid academic department"),
   slug: z
     .string()
-    .min(3, "Slug must be at least 3 characters")
-    .max(30)
-    .regex(/^[a-z0-9-]+$/, "Slug must only contain lowercase letters, numbers, and hyphens"),
+    .min(3, "Handle must be at least 3 characters")
+    .max(30, "Handle must be 30 characters or fewer")
+    .regex(/^[a-z0-9-]+$/, "Handle can only use lowercase letters, numbers and hyphens"),
 });
 
 export const membershipReviewSchema = z.object({
