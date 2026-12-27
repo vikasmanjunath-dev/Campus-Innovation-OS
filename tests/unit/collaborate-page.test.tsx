@@ -34,4 +34,14 @@ describe("collaboration hub", () => {
     expect(screen.getByText(/you have joined the project team/i)).toBeTruthy();
     expect(screen.queryByRole("button", { name: /accept & join/i })).toBeNull();
   });
+
+  it("keeps the invitation answerable when the answer is refused", async () => {
+    api.invites.mockReset().mockResolvedValue([invite]);
+    api.respond.mockReset().mockResolvedValue({ success: false, error: "This invitation was withdrawn." });
+    render(<Page />);
+    await act(async () => {});
+    await act(async () => fireEvent.click(screen.getByRole("button", { name: /accept & join/i })));
+    expect(screen.getByText("This invitation was withdrawn.")).toBeTruthy();
+    expect((screen.getByRole("button", { name: /decline/i }) as HTMLButtonElement).disabled).toBe(false);
+  });
 });

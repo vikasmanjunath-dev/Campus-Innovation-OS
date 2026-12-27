@@ -11,7 +11,10 @@ const profile = {
 };
 const save = () => act(async () => { fireEvent.submit(document.querySelector("form")!); });
 
-beforeEach(() => api.update.mockReset().mockResolvedValue({ success: true }));
+// Braces matter: a function returned from beforeEach is run by Vitest as a cleanup.
+beforeEach(() => {
+  api.update.mockReset().mockResolvedValue({ success: true });
+});
 
 describe("profile editor", () => {
   it("saves a skill and an interest that were typed but not added", async () => {
@@ -29,5 +32,15 @@ describe("profile editor", () => {
     await save();
     expect(screen.getByText("That profile address is taken.")).toBeTruthy();
     expect(screen.getByText("IoT")).toBeTruthy();
+  });
+
+  it("says so and frees the button when the save request itself fails", async () => {
+    api.update.mockImplementation(async () => {
+      throw new Error("offline");
+    });
+    render(<ProfileEditor initialProfile={profile} />);
+    await save();
+    expect(screen.getByText("An unexpected error occurred.")).toBeTruthy();
+    expect((screen.getByRole("button", { name: /save/i }) as HTMLButtonElement).disabled).toBe(false);
   });
 });

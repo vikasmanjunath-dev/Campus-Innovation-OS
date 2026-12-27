@@ -1,3 +1,4 @@
+import * as React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Page from "@/app/dashboard/student/projects/[id]/page";
@@ -21,6 +22,16 @@ const details = (title: string) => ({
   members: [], history: [], activeRequest: null, evidenceFiles: [],
 });
 
+class Boundary extends React.Component<{ children: React.ReactNode }, { error?: Error }> {
+  state: { error?: Error } = {};
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  render() {
+    return this.state.error ? <p>caught {this.state.error.message}</p> : this.props.children;
+  }
+}
+
 describe("project workspace", () => {
   it("keeps the page on screen while reloading after a change", async () => {
     let finish: (v: unknown) => void = () => {};
@@ -31,5 +42,14 @@ describe("project workspace", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Before" })).toBeTruthy();
     await act(async () => finish(details("After")));
     expect(screen.getByRole("heading", { level: 1, name: "After" })).toBeTruthy();
+  });
+
+  it("hands a failed load to the error screen instead of showing an empty project", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    api.details.mockReset().mockRejectedValue(new Error("offline"));
+    await act(async () => {
+      render(<Boundary><Page /></Boundary>);
+    });
+    expect(screen.getByText("caught offline")).toBeTruthy();
   });
 });
