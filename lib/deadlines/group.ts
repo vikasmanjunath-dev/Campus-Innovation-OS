@@ -38,3 +38,9 @@ export function relativeLabel(due: string, today: string): string {
   if (delta === 0) return "Today";
   return delta === 1 ? "Tomorrow" : `In ${days(delta)}`;
 }
+
+/** The projects that appear, once each, by name. */
+export function projectsIn(items: Deadline[]): { id: string; title: string }[] {
+  const seen = new Map(items.map((i) => [i.project_id, i.project_title]));
+  return [...seen].map(([id, title]) => ({ id, title })).sort((a, b) => a.title.localeCompare(b.title));
+}
