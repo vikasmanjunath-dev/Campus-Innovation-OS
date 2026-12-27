@@ -37,3 +37,16 @@ export function toEvent(item: Deadline, stamp: Date): string[] {
     "END:VEVENT",
   ];
 }
+
+/** A complete .ics document. Items with an invalid date are left out. */
+export function toCalendar(items: Deadline[], stamp: Date = new Date()): string {
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Campus Innovation OS//Deadlines//EN",
+    "CALSCALE:GREGORIAN",
+    ...items.filter((i) => isDay(i.due_on)).flatMap((i) => toEvent(i, stamp)),
+    "END:VCALENDAR",
+  ];
+  return `${lines.map(foldLine).join("\r\n")}\r\n`;
+}
