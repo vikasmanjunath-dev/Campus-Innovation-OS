@@ -9,3 +9,9 @@ export const BUCKETS: { id: Bucket; label: string }[] = [
   { id: "week", label: "Next 7 days" },
   { id: "later", label: "Later" },
 ];
+
+export function bucketOf(due: string, today: string): Bucket {
+  if (due < today) return "overdue";
+  if (due === today) return "today";
+  return due <= addDays(today, 7) ? "week" : "later";
+}
