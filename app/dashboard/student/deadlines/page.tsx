@@ -5,6 +5,7 @@ import { useLoad } from "@/lib/hooks";
 import { getDeadlinesAction } from "@/lib/deadlines/actions";
 import { filterDeadlines, groupByBucket, projectsIn } from "@/lib/deadlines/group";
 import { isoDay } from "@/lib/format";
+import { ExportCalendar } from "@/components/deadlines/export-button";
 import { DeadlineList } from "@/components/deadlines/list";
 import { DeadlineCalendar } from "@/components/deadlines/calendar";
 import { DeadlineSummary } from "@/components/deadlines/summary";
@@ -39,6 +40,7 @@ export default function DeadlinesPage() {
             <input type="search" maxLength={100} aria-label="Search deadlines" placeholder="Search deadlines" value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="min-h-[36px] w-full max-w-xs rounded-lg border border-hairline bg-surface px-3 text-sm text-ink" />
+            <ExportCalendar items={shown} />
           </div>
           {shown.length === 0 && <p role="status" className="text-sm text-ink-2">Nothing matches these filters.</p>}
           <DeadlineSummary groups={groupByBucket(shown, today)} />
