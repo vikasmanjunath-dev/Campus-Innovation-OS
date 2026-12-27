@@ -92,14 +92,11 @@ export function AchievementModal({ onSuccess, onCancel }: AchievementModalProps)
       const evidenceStoragePath = picked.current
         ? await upload(picked.current)
         : data.evidenceStoragePath;
-      const extraEvidence = await Promise.all(
-        extra.map(async (f) => ({
-          name: f.name,
-          mimeType: f.type as EvidenceMime,
-          size: f.size,
-          path: await upload(f),
-        }))
-      );
+      // One at a time: if one fails, everything already stored is known and can be removed.
+      const extraEvidence = [];
+      for (const f of extra) {
+        extraEvidence.push({ name: f.name, mimeType: f.type as EvidenceMime, size: f.size, path: await upload(f) });
+      }
       const res = await submitAchievementAction({ ...data, evidenceStoragePath, extraEvidence });
       if (res.success) {
         toast({

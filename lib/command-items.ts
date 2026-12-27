@@ -1,3 +1,5 @@
+import { isDemoMode } from "@/lib/site";
+
 export type CommandKind = "Page" | "Project" | "Person" | "Action";
 
 export interface CommandItem {
@@ -12,7 +14,15 @@ export interface CommandItem {
   keywords?: string;
 }
 
-/** Pages are real routes. Projects/people mirror the demo workspace data. */
+/** Sample projects and people of the demo workspace. Live accounts must never see them. */
+const DEMO_ITEMS: CommandItem[] = [
+  { id: "proj-aero", kind: "Project", title: "AeroMesh: Decentralized Drone Telemetry Network", subtitle: "Prototype · Team of 3", href: "/dashboard/student/projects/mock-project-aeromesh" },
+  { id: "pe-aarav", kind: "Person", title: "Aarav Sharma", subtitle: "Student · B.Tech CSE", href: "/u/aarav-sharma" },
+  { id: "pe-radhika", kind: "Person", title: "Dr. Radhika Nair", subtitle: "Faculty mentor · IoT & Networking", href: "/dashboard/mentor" },
+  { id: "pe-verma", kind: "Person", title: "Prof. K. Verma", subtitle: "Faculty mentor · Embedded Systems", href: "/dashboard/mentor" },
+];
+
+/** Pages are real routes. */
 export const COMMAND_ITEMS: CommandItem[] = [
   { id: "p-student", kind: "Page", title: "Builders Profile", subtitle: "Student", href: "/dashboard/student", keywords: "home profile overview" },
   { id: "p-projects", kind: "Page", title: "Idea-to-Impact Tracker", subtitle: "Student", href: "/dashboard/student/projects", keywords: "projects stages journey" },
@@ -30,10 +40,7 @@ export const COMMAND_ITEMS: CommandItem[] = [
   { id: "p-admin", kind: "Page", title: "Institutions & Departments", subtitle: "Admin", href: "/dashboard/admin" },
   { id: "p-users", kind: "Page", title: "Users & Roles", subtitle: "Admin", href: "/dashboard/admin/users" },
   { id: "p-audit", kind: "Page", title: "Security & Audit", subtitle: "Admin", href: "/dashboard/admin/audit", keywords: "log" },
-  { id: "proj-aero", kind: "Project", title: "AeroMesh: Decentralized Drone Telemetry Network", subtitle: "Prototype · Team of 3", href: "/dashboard/student/projects/mock-project-aeromesh" },
-  { id: "pe-aarav", kind: "Person", title: "Aarav Sharma", subtitle: "Student · B.Tech CSE", href: "/u/aarav-sharma" },
-  { id: "pe-radhika", kind: "Person", title: "Dr. Radhika Nair", subtitle: "Faculty mentor · IoT & Networking", href: "/dashboard/mentor" },
-  { id: "pe-verma", kind: "Person", title: "Prof. K. Verma", subtitle: "Faculty mentor · Embedded Systems", href: "/dashboard/mentor" },
+  ...(isDemoMode ? DEMO_ITEMS : []),
   { id: "a-new", kind: "Action", title: "Create new project", action: "new-project", keywords: "start idea" },
   { id: "a-theme", kind: "Action", title: "Toggle light / dark theme", action: "toggle-theme", keywords: "appearance mode" },
   { id: "a-signout", kind: "Action", title: "Sign out", action: "sign-out", keywords: "logout" },

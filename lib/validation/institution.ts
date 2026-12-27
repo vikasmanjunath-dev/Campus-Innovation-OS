@@ -1,5 +1,6 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
+import "@/lib/validation/messages";
 import { idSchema } from "@/lib/validation/id";
 
 const DOMAIN = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
