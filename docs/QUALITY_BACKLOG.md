@@ -6,13 +6,13 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 |---|---|---|---|---|---|
 | Q-001 | create project (`components/projects/create-project-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
 | Q-002 | create project (`components/projects/create-project-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
-| Q-003 | create project (`components/projects/create-project-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
+| Q-003 | create project (`components/projects/create-project-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark; keyboard order not hand-tested |
 | Q-004 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | team-collaborators.test.tsx; stuck submit, stale auto-close, duplicate offer fixed |
 | Q-005 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | double submit, stale state and lost input | P1 | ✅ | team-collaborators.test.tsx; stuck submit, stale auto-close, duplicate offer fixed |
-| Q-006 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
+| Q-006 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | labelled controls, page passes axe; keyboard order not hand-tested |
 | Q-007 | request a stage change (`components/projects/stage-transition-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
 | Q-008 | request a stage change (`components/projects/stage-transition-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
-| Q-009 | request a stage change (`components/projects/stage-transition-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
+| Q-009 | request a stage change (`components/projects/stage-transition-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark; keyboard order not hand-tested |
 | Q-010 | command palette (`components/command/command-palette.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
 | Q-011 | command palette (`components/command/command-palette.tsx`) | double submit, stale state and lost input | P1 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
 | Q-012 | command palette (`components/command/command-palette.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
@@ -22,12 +22,12 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-016 | submit an achievement (`components/profiles/achievement-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | achievement-modal.test.tsx; orphaned uploads and bad dates fixed |
 | Q-017 | submit an achievement (`components/profiles/achievement-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | achievement-modal.test.tsx; orphaned uploads and bad dates fixed |
 | Q-018 | submit an achievement (`components/profiles/achievement-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
-| Q-019 | edit profile (`components/profiles/profile-editor.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
+| Q-019 | edit profile (`components/profiles/profile-editor.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | profile-editor.test.tsx: saved, refused and failed |
 | Q-020 | edit profile (`components/profiles/profile-editor.tsx`) | double submit, stale state and lost input | P1 | ✅ | profile-editor.test.tsx: typed entries saved; button disabled while saving |
 | Q-021 | edit profile (`components/profiles/profile-editor.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
 | Q-022 | light/dark theme (`components/theme/theme-provider.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | theme-provider.test.tsx |
-| Q-023 | light/dark theme (`components/theme/theme-provider.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
-| Q-024 | light/dark theme (`components/theme/theme-provider.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
+| Q-023 | light/dark theme (`components/theme/theme-provider.tsx`) | double submit, stale state and lost input | P1 | ➖ | the theme is a local setting; nothing is submitted |
+| Q-024 | light/dark theme (`components/theme/theme-provider.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark; keyboard order not hand-tested |
 | Q-025 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | collaborate-page.test.tsx: accepted and refused answers |
 | Q-026 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | collaborate-page.test.tsx: one answer per invitation |
 | Q-027 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
