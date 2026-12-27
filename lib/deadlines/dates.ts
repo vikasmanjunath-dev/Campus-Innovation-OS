@@ -18,3 +18,6 @@ export function addDays(day: string, count: number): string {
 export function daysBetween(from: string, to: string): number {
   return Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86_400_000);
 }
+
+/** "2026-12" for any day in December 2026. */
+export const monthOf = (day: string): string => day.slice(0, 7);
