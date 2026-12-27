@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { bucketOf, sortDeadlines, groupByBucket, relativeLabel, projectsIn, filterDeadlines } from "@/lib/deadlines/group";
+import { bucketOf, sortDeadlines, groupByBucket, relativeLabel, projectsIn, filterDeadlines, byDay } from "@/lib/deadlines/group";
 
 const at = (due_on: string, id = due_on, project_id = "p1") => ({ id, title: `Task ${id}`, due_on, project_id, project_title: project_id === "p1" ? "AeroMesh" : "SoilSense" });
 
@@ -49,5 +49,13 @@ describe("filterDeadlines", () => {
   it("combines project and text, ignoring case", () => {
     expect(filterDeadlines(items, "p2", "SOIL").map((i) => i.id)).toEqual(["b"]);
     expect(filterDeadlines(items, "p1", "soil")).toEqual([]);
+  });
+});
+
+describe("byDay", () => {
+  it("collects same-day items together", () => {
+    const map = byDay([at("2027-01-01", "a"), at("2027-01-01", "b"), at("2027-01-02")]);
+    expect(map.get("2027-01-01")!.map((i) => i.id)).toEqual(["a", "b"]);
+    expect(map.size).toBe(2);
   });
 });
