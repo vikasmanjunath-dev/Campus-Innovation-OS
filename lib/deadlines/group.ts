@@ -15,3 +15,10 @@ export function bucketOf(due: string, today: string): Bucket {
   if (due === today) return "today";
   return due <= addDays(today, 7) ? "week" : "later";
 }
+
+/** Soonest first; ties by project then title, so the order never shuffles between loads. */
+export function sortDeadlines(items: Deadline[]): Deadline[] {
+  return [...items].sort((a, b) =>
+    a.due_on.localeCompare(b.due_on) || a.project_title.localeCompare(b.project_title) || a.title.localeCompare(b.title)
+  );
+}
