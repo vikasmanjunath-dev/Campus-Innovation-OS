@@ -16,11 +16,13 @@ export interface ExploreProject {
   technology_stack: string[];
 }
 
+// Demo rows carry more than a visitor may see; return the listed fields only.
+const pick = ({ id, title, problem_statement, current_stage, technology_stack }: ExploreProject): ExploreProject => ({
+  id, title, problem_statement, current_stage, technology_stack,
+});
+
 /** Projects others in your department have chosen to share. Row security applies on top of these filters. */
 export async function exploreProjectsAction(): Promise<ExploreProject[]> {
-  const pick = ({ id, title, problem_statement, current_stage, technology_stack }: ExploreProject): ExploreProject => ({
-    id, title, problem_statement, current_stage, technology_stack,
-  });
   if (isDemoMode) {
     return demo.projects.filter((p) => p.visibility !== "private" && p.status !== "draft" && p.status !== "archived").map(pick);
   }
