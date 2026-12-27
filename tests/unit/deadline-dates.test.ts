@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isDay, addDays, daysBetween } from "@/lib/deadlines/dates";
+import { isDay, addDays, daysBetween, monthOf } from "@/lib/deadlines/dates";
 
 describe("isDay", () => {
   it("accepts real days, including a leap day", () => {
@@ -24,4 +24,8 @@ describe("daysBetween", () => {
     expect(daysBetween("2026-12-04", "2026-12-01")).toBe(-3);
     expect(daysBetween("2026-12-01", "2026-12-01")).toBe(0);
   });
+});
+
+describe("monthOf", () => {
+  it("keeps year and month", () => expect(monthOf("2026-12-09")).toBe("2026-12"));
 });
