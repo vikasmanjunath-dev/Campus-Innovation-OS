@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isDay, addDays, daysBetween, monthOf, shiftMonth } from "@/lib/deadlines/dates";
+import { isDay, addDays, daysBetween, monthOf, shiftMonth, monthGrid } from "@/lib/deadlines/dates";
 
 describe("isDay", () => {
   it("accepts real days, including a leap day", () => {
@@ -35,5 +35,17 @@ describe("shiftMonth", () => {
     expect(shiftMonth("2026-12", 1)).toBe("2027-01");
     expect(shiftMonth("2027-01", -1)).toBe("2026-12");
     expect(shiftMonth("2027-01", 14)).toBe("2028-03");
+  });
+});
+
+describe("monthGrid", () => {
+  it("starts on Monday and holds every day once", () => {
+    const weeks = monthGrid("2026-12");
+    expect(weeks[0]).toEqual([null, "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]);
+    expect(weeks.flat().filter(Boolean)).toHaveLength(31);
+    expect(weeks.every((w) => w.length === 7)).toBe(true);
+  });
+  it("needs no padding for a four-week February", () => {
+    expect(monthGrid("2027-02")).toHaveLength(4);
   });
 });
