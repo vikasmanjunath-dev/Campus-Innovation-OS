@@ -39,3 +39,8 @@ export function monthGrid(month: string): (string | null)[][] {
   );
   return Array.from({ length: cells.length / 7 }, (_, w) => cells.slice(w * 7, w * 7 + 7));
 }
+
+const MONTH = new Intl.DateTimeFormat("en-IN", { month: "long", year: "numeric", timeZone: "UTC" });
+
+/** "December 2026" */
+export const monthLabel = (month: string): string => MONTH.format(new Date(`${month}-01T00:00:00Z`));
