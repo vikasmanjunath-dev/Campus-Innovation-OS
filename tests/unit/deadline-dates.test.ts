@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isDay, addDays } from "@/lib/deadlines/dates";
+import { isDay, addDays, daysBetween } from "@/lib/deadlines/dates";
 
 describe("isDay", () => {
   it("accepts real days, including a leap day", () => {
@@ -15,5 +15,13 @@ describe("addDays", () => {
   it("crosses month and year ends in both directions", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
     expect(addDays("2027-03-01", -1)).toBe("2027-02-28");
+  });
+});
+
+describe("daysBetween", () => {
+  it("is signed and zero for the same day", () => {
+    expect(daysBetween("2026-12-01", "2026-12-04")).toBe(3);
+    expect(daysBetween("2026-12-04", "2026-12-01")).toBe(-3);
+    expect(daysBetween("2026-12-01", "2026-12-01")).toBe(0);
   });
 });
