@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import { formatDate } from "@/lib/format";
 import * as React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -14,9 +15,10 @@ export function ProjectFeedback({ projectId, canWrite = false }: { projectId: st
   const [busy, setBusy] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
 
+  const fail = useThrowAsync();
   React.useEffect(() => {
-    getProjectFeedbackAction(projectId).then(setItems);
-  }, [projectId]);
+    getProjectFeedbackAction(projectId).then(setItems, fail);
+  }, [projectId, fail]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();

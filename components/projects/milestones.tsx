@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import * as React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -14,17 +15,10 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
   const [error, setError] = React.useState<string | null>(null);
 
   const [adding, setAdding] = React.useState(false);
-  const [loadFailed, setLoadFailed] = React.useState(false);
-
+  const fail = useThrowAsync();
   const load = React.useCallback(() => {
-    getMilestonesAction(projectId).then(
-      (list) => {
-        setItems(list);
-        setLoadFailed(false);
-      },
-      () => setLoadFailed(true)
-    );
-  }, [projectId]);
+    getMilestonesAction(projectId).then(setItems, fail);
+  }, [projectId, fail]);
   React.useEffect(load, [load]);
 
   const run = async (action: () => Promise<{ success: boolean; error?: string }>) => {
@@ -58,8 +52,7 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3">
-        {loadFailed && <p role="alert" className="text-xs text-ink">Could not load milestones. Reload the page to try again.</p>}
-        {!loadFailed && items.length === 0 && <p className="text-xs text-ink-2">No milestones yet.</p>}
+        {items.length === 0 && <p className="text-xs text-ink-2">No milestones yet.</p>}
         <ul className="space-y-1.5">
           {items.map((m) => (
             <li key={m.id}>

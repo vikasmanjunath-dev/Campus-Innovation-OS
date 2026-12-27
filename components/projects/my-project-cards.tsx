@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import * as React from "react";
 import Link from "next/link";
 import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -12,9 +13,10 @@ type Mine = Awaited<ReturnType<typeof getMyProjectsAction>>;
 /** The signed-in student's latest projects, for the live dashboard. */
 export function MyProjectCards() {
   const [projects, setProjects] = React.useState<Mine | null>(null);
+  const fail = useThrowAsync();
   React.useEffect(() => {
-    getMyProjectsAction().then(setProjects);
-  }, []);
+    getMyProjectsAction().then(setProjects, fail);
+  }, [fail]);
 
   if (!projects) return <p className="text-xs text-ink-2">Loading projects…</p>;
   if (!projects.length) {

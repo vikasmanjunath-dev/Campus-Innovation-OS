@@ -23,7 +23,7 @@ jobs:
       - run: node scripts/review-pack.mjs --check
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      - run: npm run test:coverage
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:claims

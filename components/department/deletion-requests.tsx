@@ -1,5 +1,6 @@
 "use client";
 
+import { useThrowAsync } from "@/components/department/use-load";
 import { formatDate } from "@/lib/format";
 import * as React from "react";
 import { listDeletionRequestsAction } from "@/lib/profile/deletion";
@@ -7,9 +8,10 @@ import { listDeletionRequestsAction } from "@/lib/profile/deletion";
 /** Account deletion requests awaiting a manual decision. */
 export function DeletionRequests() {
   const [rows, setRows] = React.useState<{ name: string; created_at: string }[]>([]);
+  const fail = useThrowAsync();
   React.useEffect(() => {
-    listDeletionRequestsAction().then(setRows);
-  }, []);
+    listDeletionRequestsAction().then(setRows, fail);
+  }, [fail]);
   if (!rows.length) return null;
   return (
     <section aria-labelledby="del-req" className="rounded-xl border border-hairline bg-surface p-4">
