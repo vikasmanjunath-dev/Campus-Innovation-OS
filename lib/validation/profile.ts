@@ -1,7 +1,8 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
-import { Profile } from "@/types";
 import { isoDay } from "@/lib/format";
+import "@/lib/validation/messages";
+import { Profile } from "@/types";
 
 // z.url() alone accepts "javascript:" and "data:", which would run script from a public profile.
 const webUrl = z
@@ -32,6 +33,12 @@ export const profileEditSchema = z.object({
   websiteUrl: webUrl.optional().or(z.literal("")),
 });
 
+/** Rejects strings shaped like a date that are not one, such as 2026-02-30. */
+function isRealDay(day: string): boolean {
+  const time = Date.parse(`${day}T00:00:00Z`);
+  return !Number.isNaN(time) && new Date(time).toISOString().startsWith(day);
+}
+
 export const achievementSubmissionSchema = z.object({
   title: z.string().trim().min(3, "Title must be at least 3 characters").max(120),
   achievementType: z.enum([
@@ -43,10 +50,11 @@ export const achievementSubmissionSchema = z.object({
     "patent",
     "other",
   ]),
-  achievedOn: z.iso
-    .date("Enter a real date as YYYY-MM-DD")
-    // India time, the same day boundary the form's date picker uses.
-    .refine((v) => v <= isoDay(Date.now()), "The achievement date cannot be in the future"),
+  achievedOn: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD")
+    .refine(isRealDay, "That date does not exist")
+    .refine((day) => day <= isoDay(new Date()), "Choose today or an earlier date"),
   description: z.string().trim().min(10, "Please provide at least a brief description").max(1000),
   visibility: z.enum(["private", "institution_only", "public"] as const).default("private"),
   // Evidence attachment metadata

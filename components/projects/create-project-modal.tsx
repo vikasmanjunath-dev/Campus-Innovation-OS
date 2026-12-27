@@ -12,6 +12,8 @@ import { Field, FormError } from "@/components/ui/field";
 import { Input, Select, Textarea } from "@/components/ui/input";
 import { useToast } from "@/components/ui/toast";
 import { Check, Plus, X } from "lucide-react";
+import { getMyUserIdAction } from "@/lib/project/team";
+import { readDraft, writeDraft, removeDraft } from "@/lib/project/draft";
 
 interface CreateProjectModalProps {
   onSuccess?: (projectId: string) => void;
@@ -20,7 +22,6 @@ interface CreateProjectModalProps {
 
 const PILOT_INSTITUTION_ID = "a0000000-0000-0000-0000-000000000001";
 const PILOT_DEPARTMENT_ID = "b0000000-0000-0000-0000-000000000001";
-const DRAFT_KEY = "campus_project_draft_v1";
 
 const STEPS = [
   { title: "The idea", fields: ["title", "problemStatement"] as const },
@@ -40,15 +41,6 @@ const DEFAULTS: ProjectCreationInput = {
   institutionId: PILOT_INSTITUTION_ID,
   mentorId: "",
 };
-
-function loadDraft(): ProjectCreationInput {
-  try {
-    const raw = localStorage.getItem(DRAFT_KEY);
-    return raw ? { ...DEFAULTS, ...JSON.parse(raw) } : DEFAULTS;
-  } catch {
-    return DEFAULTS;
-  }
-}
 
 /** Mount to open; unmount (via onCancel / onSuccess) to close. */
 export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalProps) {
@@ -76,10 +68,24 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
     defaultValues: DEFAULTS,
   });
 
-  // Restore a draft after mount (localStorage is unavailable during SSR).
+  // Restore this account's draft. Without an account id nothing is read or saved.
+  const owner = React.useRef<string | null>(null);
   React.useEffect(() => {
-    reset(loadDraft());
-  }, [reset]);
+    let live = true;
+    getMyUserIdAction()
+      .then((id) => {
+        if (!live || !id) return;
+        owner.current = id;
+        const draft = readDraft(id);
+        // Anything typed while the account was being looked up wins over the older draft.
+        const { title, problemStatement } = getValues();
+        if (draft && !title && !problemStatement) reset({ ...DEFAULTS, ...draft });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [reset, getValues]);
 
   React.useEffect(() => {
     getMyDepartmentIdAction()
@@ -95,12 +101,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
       setSaved("saving");
       clearTimeout(timer);
       timer = setTimeout(() => {
-        try {
-          localStorage.setItem(DRAFT_KEY, JSON.stringify(getValues()));
-          setSaved("saved");
-        } catch {
-          setSaved("idle");
-        }
+        setSaved(owner.current && writeDraft(owner.current, getValues()) ? "saved" : "idle");
       }, 600);
     } });
     return () => {
@@ -135,11 +136,7 @@ export function CreateProjectModal({ onSuccess, onCancel }: CreateProjectModalPr
     try {
       const res = await createProjectAction(data);
       if (res.success && res.projectId) {
-        try {
-          localStorage.removeItem(DRAFT_KEY);
-        } catch {
-          /* storage blocked */
-        }
+        if (owner.current) removeDraft(owner.current);
         toast(
           data.status === "draft"
             ? { tone: "success", title: "Draft saved", description: "Submit it from the project page when ready." }

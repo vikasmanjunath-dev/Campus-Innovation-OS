@@ -11,6 +11,7 @@ import { searchCommands, type CommandItem, type CommandKind } from "@/lib/comman
 import { useFocusTrap } from "@/components/ui/modal";
 import { useTheme } from "@/components/theme/theme-provider";
 import { signOutAction } from "@/lib/auth/actions";
+import { clearDrafts } from "@/lib/project/draft";
 
 const KIND_ICON: Record<CommandKind, LucideIcon> = {
   Page: FileText,
@@ -50,11 +51,10 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
       else if (item.action === "toggle-theme") setTheme(resolved === "dark" ? "light" : "dark");
       else if (item.action === "new-project") router.push("/dashboard/student/projects?new=1");
       else if (item.action === "sign-out") {
-        try {
-          await signOutAction();
-        } finally {
-          router.push("/login");
-        }
+        // Leave only once signed out; a failure is shown by the load-failure notice.
+        await signOutAction();
+        clearDrafts();
+        router.push("/login");
       }
     },
     [onClose, resolved, router, setTheme]

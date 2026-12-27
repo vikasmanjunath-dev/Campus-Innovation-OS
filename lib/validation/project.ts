@@ -1,5 +1,6 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
+import "@/lib/validation/messages";
 import { idSchema } from "@/lib/validation/id";
 import { LifecycleStage } from "@/types";
 
@@ -73,7 +74,10 @@ export const stageTransitionRequestSchema = z.object({
     .max(2000),
   studentNotes: z.string().max(1000).optional().or(z.literal("")),
   // Supporting evidence
-  evidenceFileName: z.string().min(1, "Evidence file attachment is required for stage transition").max(255),
+  evidenceFileName: z
+    .string({ error: "Attach a file that shows your work" })
+    .min(1, "Attach a file that shows your work")
+    .max(255),
   evidenceMimeType: z.enum(["application/pdf", "image/png", "image/jpeg", "image/webp"]),
   evidenceFileSize: z.number().max(10485760, "Evidence file cannot exceed 10MB"),
   evidenceStoragePath: z.string().min(1).max(512),

@@ -9,6 +9,7 @@ import { signOutAction } from "@/lib/auth/actions";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import type { RoleConfig } from "./nav-config";
+import { clearDrafts } from "@/lib/project/draft";
 
 /** Avatar button + popover menu (Esc / outside-click closes, focus returns to the button). */
 export function UserMenu({ name, role }: { name: string; role: RoleConfig }) {
@@ -42,6 +43,7 @@ export function UserMenu({ name, role }: { name: string; role: RoleConfig }) {
     setBusy(true);
     try {
       await signOutAction();
+      clearDrafts();
       router.push("/login");
     } catch {
       toast({ tone: "error", title: "Couldn’t sign out", description: "Check your connection and try again." });

@@ -13,6 +13,7 @@ import { isDemoMode, SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { isActive, roleFromPath, ROLES } from "./nav-config";
 import { RoleSwitcher } from "./role-switcher";
+import { clearDrafts } from "@/lib/project/draft";
 
 /** Phone menu: every destination, role preview (demo), theme, sign out. */
 export function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -31,6 +32,7 @@ export function MenuSheet({ open, onClose }: { open: boolean; onClose: () => voi
     setBusy(true);
     try {
       await signOutAction();
+      clearDrafts();
     } finally {
       router.push("/login");
     }

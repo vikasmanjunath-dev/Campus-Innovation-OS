@@ -56,6 +56,10 @@ export function TeamCollaborators({
   const [submitting, setSubmitting] = React.useState(false);
   const [feedback, setFeedback] = React.useState<{ error?: string; success?: string } | null>(null);
 
+  // Closing or reopening the panel cancels the pending auto-close from the last invitation.
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  React.useEffect(() => () => clearTimeout(closeTimer.current), [showInviteModal]);
+
   const [me, setMe] = React.useState<string | null>(null);
   React.useEffect(() => {
     getMyUserIdAction().then(setMe).catch(() => {});
@@ -76,8 +80,11 @@ export function TeamCollaborators({
       try {
         const results = await searchStudentsAction(searchQuery.trim() ? searchQuery : "");
         // Exclude users already members or already invited
-        const memberIds = new Set(members.map((m) => m.user_id));
-        setSearchResults(results.filter((s) => s.id && !memberIds.has(s.id)));
+        const taken = new Set([
+          ...members.map((m) => m.user_id),
+          ...invitations.filter((i) => i.status === "pending").map((i) => i.invitee_id),
+        ]);
+        setSearchResults(results.filter((s) => s.id && !taken.has(s.id)));
       } catch {
         setFeedback({ error: "Student search is unavailable right now. Try again later." });
       }
@@ -86,7 +93,7 @@ export function TeamCollaborators({
     // Wait for a pause in typing: each search counts toward the hourly limit.
     const timer = setTimeout(doSearch, 300);
     return () => clearTimeout(timer);
-  }, [searchQuery, showInviteModal, members]);
+  }, [searchQuery, showInviteModal, members, invitations]);
 
   const handleSendInvite = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -112,9 +119,8 @@ export function TeamCollaborators({
       return;
     }
 
-    // Refresh invitations
-    const updated = await getProjectInvitationsAction(projectId);
-    setInvitations(updated);
+    // The invitation is sent; a failed refresh must not leave the form stuck or look like a failed send.
+    await getProjectInvitationsAction(projectId).then(setInvitations).catch(() => {});
 
     setFeedback({ success: `Invitation sent to ${selectedStudent.display_name}!` });
     setSelectedStudent(null);
@@ -122,7 +128,8 @@ export function TeamCollaborators({
     setMessageInput("");
     setSubmitting(false);
 
-    setTimeout(() => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => {
       setShowInviteModal(false);
       setFeedback(null);
     }, 1500);
@@ -293,6 +300,7 @@ export function TeamCollaborators({
                 <div className="relative">
                   <Search className="h-3.5 w-3.5 absolute left-3 top-3 text-ink-2" />
                   <Input maxLength={100}
+                    aria-label="Search students"
                     placeholder="Search students by skill (e.g. Next.js, LoRa, Python) or name..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
@@ -353,10 +361,12 @@ export function TeamCollaborators({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-ink">
+                  <label htmlFor="invite-role" className="text-xs font-bold text-ink">
                     Contribution Role *
                   </label>
-                  <Input maxLength={60}
+                  <Input
+                    id="invite-role"
+                    maxLength={60}
                     placeholder="e.g., Firmware Engineer / UI Designer / Benchmarking Lead"
                     value={roleInput}
                     onChange={(e) => setRoleInput(e.target.value)}
@@ -366,10 +376,12 @@ export function TeamCollaborators({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-ink">
+                  <label htmlFor="invite-message" className="text-xs font-bold text-ink">
                     Personalized Invitation Message
                   </label>
-                  <textarea maxLength={500}
+                  <textarea
+                    id="invite-message"
+                    maxLength={500}
                     rows={2}
                     placeholder="Explain why their skill is key to advancing the next stage..."
                     value={messageInput}

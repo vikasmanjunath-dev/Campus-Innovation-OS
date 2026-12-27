@@ -1,5 +1,6 @@
 import "@/lib/validation/zod-config";
 import { z } from "zod";
+import "@/lib/validation/messages";
 
 export const departmentFilterSchema = z.object({
   departmentId: z.guid("Invalid department ID").optional(),
