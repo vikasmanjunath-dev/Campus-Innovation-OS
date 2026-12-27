@@ -158,31 +158,31 @@ Question answered: what is left, in order, and how far did it get? Status: DONE,
 ## J. Feature quality (2026-12-26)
 | # | Task | Status |
 | --- | --- | --- |
-| 113 | Reject impossible achievement dates (2026-02-30) on the server | OPEN |
-| 114 | Reject achievement dates in the future (India time) | OPEN |
-| 115 | Reject impossible milestone dates and give a correct error | OPEN |
-| 116 | Trim required text so blank titles and descriptions are refused | OPEN |
-| 117 | Demo: a cancelled or answered invitation cannot be accepted | OPEN |
-| 118 | Demo: unknown invitation or application returns an error, not success | OPEN |
-| 119 | Demo: refuse a second application to the same opportunity | OPEN |
-| 120 | Demo: refuse applications to a closed opportunity | OPEN |
-| 121 | Demo: refuse stage requests on archived projects | OPEN |
-| 122 | Demo: unique ids for milestones, feedback, invitations | OPEN |
-| 123 | Profile update: refresh the old public address after a handle change | OPEN |
-| 124 | Remove dead demo fallback inside live public-profile read | OPEN |
-| 125 | Do not return raw storage errors from evidence links | OPEN |
+| 113 | Reject impossible achievement dates (2026-02-30) on the server | DONE (dev/docs-suite) |
+| 114 | Reject achievement dates in the future (India time) | DONE (dev/docs-suite) |
+| 115 | Reject impossible milestone dates and give a correct error | DONE (dev/docs-suite) |
+| 116 | Trim required text so blank titles and descriptions are refused | DONE (dev/docs-suite) |
+| 117 | Demo: a cancelled or answered invitation cannot be accepted | DONE (dev/docs-suite) |
+| 118 | Demo: unknown invitation or application returns an error, not success | DONE (dev/docs-suite) |
+| 119 | Demo: refuse a second application to the same opportunity | DONE (dev/docs-suite) |
+| 120 | Demo: refuse applications to a closed opportunity | DONE (dev/docs-suite) |
+| 121 | Demo: refuse stage requests on archived projects | DONE (dev/docs-suite) |
+| 122 | Demo: unique ids for milestones, feedback, invitations | DONE (dev/docs-suite) |
+| 123 | Profile update: refresh the old public address after a handle change | DONE (dev/docs-suite) |
+| 124 | Remove dead demo fallback inside live public-profile read | DONE (dev/docs-suite) |
+| 125 | Do not return raw storage errors from evidence links | DONE (dev/docs-suite) |
 | 126 | Remove unused evidence-link action or cover it | OPEN |
-| 127 | SQL assertion: decision notifies the student | OPEN |
-| 128 | SQL assertion: stage request notifies the mentor | OPEN |
-| 129 | Audit admin actions | OPEN |
-| 130 | Audit department actions | OPEN |
+| 127 | SQL assertion: decision notifies the student | OWNED by the quality session (dev/quality) |
+| 128 | SQL assertion: stage request notifies the mentor | OWNED by the quality session (dev/quality) |
+| 129 | Audit admin actions | OWNED by the quality session (dev/quality) |
+| 130 | Audit department actions | OWNED by the quality session (dev/quality) |
 | 131 | Audit auth and password actions | OPEN |
 | 132 | Audit waitlist and API routes | OPEN |
 | 133 | Audit upload helper and safe redirect | OPEN |
 | 134 | Audit forms: submit buttons disabled while saving | OPEN |
 | 135 | Audit dialogs: errors announced to screen readers | OPEN |
 | 136 | Audit empty and error states per dashboard page | OPEN |
-| 137 | Audit date displays use India time | OPEN |
+| 137 | Audit date displays use India time | DONE (dev/docs-suite) |
 | 138 | Coverage floor in CI (T-249) | OPEN |
 | 139 | Root loading state (T-269) | OPEN |
 | 140 | Narrow select * queries (T-272) | OPEN |
@@ -190,8 +190,16 @@ Question answered: what is left, in order, and how far did it get? Status: DONE,
 | 142 | Tests for dialogs without tests (T-223..T-230) | OPEN |
 | 143 | Tests for live action paths (T-243..T-248) | OPEN |
 | 144 | CHANGELOG entries for every fix | OPEN |
-| 145 | BUGS.md rows for every fix | OPEN |
+| 145 | BUGS.md rows for every fix | DONE (dev/docs-suite) |
 | 146 | Restamp STATE and TASK_QUEUE after each batch | OPEN |
+
+## Lanes (2026-12-27)
+
+| Owner | Area |
+| --- | --- |
+| Theme session | `main`, merges, CI, theme tokens |
+| Quality session | `dev/quality`: screen hardening, `lib/*/actions.ts`, `lib/validation` |
+| Docs session | `dev/docs-suite`: `docs/`, API routes, auth callback, tests for unclaimed areas |
 
 ## Document control
 | Version | Date | Change |
