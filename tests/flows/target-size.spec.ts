@@ -5,7 +5,7 @@ const PAGES = [
   ...["student", "student/projects", "student/projects/mock-project-aeromesh", "student/achievements", "student/collaborate", "student/settings",
     "mentor", "mentor/queue", "mentor/projects", "mentor/history",
     "department", "department/pipeline", "department/achievements", "department/reports", "department/members",
-    "admin", "admin/users", "admin/audit", "notifications", "student/explore"].map((p) => `/dashboard/${p}`),
+    "admin", "admin/users", "admin/audit", "notifications", "student/explore", "student/deadlines"].map((p) => `/dashboard/${p}`),
 ];
 
 // WCAG 2.2 criterion 2.5.8: pointer targets are at least 24 x 24 CSS px. Links inside running text are exempt.

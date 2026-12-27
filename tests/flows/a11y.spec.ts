@@ -5,7 +5,7 @@ const PAGES = [
   ...["student", "student/projects", "student/projects/mock-project-aeromesh", "student/achievements", "student/collaborate", "student/settings",
     "mentor", "mentor/queue", "mentor/projects", "mentor/history",
     "department", "department/pipeline", "department/achievements", "department/reports", "department/members",
-    "admin", "admin/users", "admin/audit", "notifications", "student/explore"].map((p) => `/dashboard/${p}`),
+    "admin", "admin/users", "admin/audit", "notifications", "student/explore", "student/deadlines"].map((p) => `/dashboard/${p}`),
 ];
 
 // Basics that need no extra library: names on controls, alt text, one main heading, no duplicate ids.
