@@ -8,7 +8,12 @@ async function saved(text: string, type: string) {
   URL.revokeObjectURL = vi.fn();
   vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
   downloadText("f", text, type);
-  return new Uint8Array(await blob!.arrayBuffer());
+  // jsdom's Blob has no arrayBuffer(); FileReader reads it.
+  return new Promise<Uint8Array>((resolve) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(new Uint8Array(reader.result as ArrayBuffer));
+    reader.readAsArrayBuffer(blob!);
+  });
 }
 const BOM = [0xef, 0xbb, 0xbf];
 
