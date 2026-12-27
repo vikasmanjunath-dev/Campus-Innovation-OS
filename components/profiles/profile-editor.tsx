@@ -9,7 +9,8 @@ import {
   calculateProfileCompleteness,
   type ProfileEditInput,
 } from "@/lib/validation/profile";
-import { updateProfileAction } from "@/lib/profile/actions";
+import { getMyAchievementsAction, updateProfileAction } from "@/lib/profile/actions";
+import { isDemoMode } from "@/lib/site";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -78,6 +79,12 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
   const watchedVisibility = useWatch({ control, name: "visibility" });
   const currentValues = useWatch({ control });
 
+  // Live mode counts the person's own records; the demo profile ships with sample achievements.
+  const [achievementCount, setAchievementCount] = React.useState(isDemoMode ? 1 : 0);
+  React.useEffect(() => {
+    if (!isDemoMode) getMyAchievementsAction().then((r) => setAchievementCount(r.items.length)).catch(() => {});
+  }, []);
+
   const completeness = calculateProfileCompleteness(
     {
       display_name: currentValues.displayName,
@@ -89,7 +96,7 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
       linkedin_url: currentValues.linkedinUrl,
       website_url: currentValues.websiteUrl,
     },
-    1 // existing achievement
+    achievementCount
   );
 
   const addSkill = () => {
@@ -188,7 +195,14 @@ export function ProfileEditor({ initialProfile }: ProfileEditorProps) {
           </div>
         )}
 
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+        <form
+          onSubmit={(e) => {
+            // A skill or interest typed but not yet added is still meant to be saved.
+            addSkill();
+            addInterest();
+            void handleSubmit(onSubmit)(e);
+          }}
+          className="space-y-6">
           {/* Section 1: Core Details */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1">
