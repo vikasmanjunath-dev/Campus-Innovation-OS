@@ -263,7 +263,8 @@ export async function reassignMentorAction(input: { projectId: string; mentorId:
   }
   if (isDemoMode) {
     const project = demo.projects.find((p) => p.id === projectId);
-    if (project) project.mentor_id = mentorId;
+    if (!project) return { success: false, error: "Project not found" };
+    project.mentor_id = mentorId;
     return { success: true };
   }
   const { error } = await createClient().rpc("reassign_mentor", { p_project_id: projectId, p_mentor_id: mentorId });

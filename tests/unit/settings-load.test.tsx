@@ -8,7 +8,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: vi.fn(), push: 
 vi.mock("@/components/ui/toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("@/components/profiles/export-data", () => ({ ExportData: () => null }));
 vi.mock("@/components/profiles/deletion-request", () => ({ DeletionRequest: () => null }));
-vi.mock("@/lib/profile/actions", () => ({ getDemoStateAction: load, updateProfileAction: vi.fn() }));
+vi.mock("@/lib/profile/actions", () => ({ getDemoStateAction: load, updateProfileAction: vi.fn(), getMyAchievementsAction: vi.fn(async () => ({ live: true, items: [] })) }));
 
 const saved = { displayName: "Asha Rao", slug: "asha-rao", bio: "", programme: "", studyYear: 2, skills: [], interests: [], visibility: "private", githubUrl: "", linkedinUrl: "", websiteUrl: "" };
 

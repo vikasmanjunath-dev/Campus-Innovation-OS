@@ -148,7 +148,8 @@ export function TeamCollaborators({
           </CardDescription>
         </div>
 
-        {isOwner && (
+        {/* Only the team can invite; a mentor or administrator looking on is not offered it. */}
+        {isOwner && members.some((m) => m.user_id === me) && (
           <Button
             size="sm"
             onClick={() => setShowInviteModal(true)}
@@ -282,13 +283,13 @@ export function TeamCollaborators({
             </div>
 
             {feedback?.error && (
-              <div className="rounded-lg bg-danger-soft border border-danger-line p-2 text-xs text-danger-ink flex items-center gap-1.5">
+              <div role="alert" className="rounded-lg bg-danger-soft border border-danger-line p-2 text-xs text-danger-ink flex items-center gap-1.5">
                 <ShieldAlert className="h-4 w-4 shrink-0" />
                 <span>{feedback.error}</span>
               </div>
             )}
             {feedback?.success && (
-              <div className="rounded-lg bg-success-soft border border-success-line p-2 text-xs text-success-ink flex items-center gap-1.5">
+              <div role="status" className="rounded-lg bg-success-soft border border-success-line p-2 text-xs text-success-ink flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
                 <span>{feedback.success}</span>
               </div>
