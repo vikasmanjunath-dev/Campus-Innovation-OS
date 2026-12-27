@@ -36,6 +36,12 @@ describe("health check", () => {
     expect(rpc).toHaveBeenCalledTimes(1);
   });
 
+  it("shares one read between calls that arrive together", async () => {
+    rpc.mockResolvedValue({ error: null });
+    await Promise.all([GET(), GET(), GET()]);
+    expect(rpc).toHaveBeenCalledTimes(1);
+  });
+
   it("answers 503 when the database never replies", async () => {
     vi.useFakeTimers();
     rpc.mockReturnValueOnce(new Promise(() => {}));

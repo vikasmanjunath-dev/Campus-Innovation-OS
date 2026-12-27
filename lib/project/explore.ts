@@ -45,7 +45,7 @@ export async function exploreProjectsAction(): Promise<ExploreProject[]> {
 export async function publicProjectsAction(slug: string): Promise<ExploreProject[]> {
   if (isDemoMode) {
     if (slug !== "aarav-sharma" || !adminDemo.institution.public_profiles_allowed) return [];
-    return demo.projects.filter((p) => p.created_by === DEMO_USER && p.visibility === "public" && p.status === "active");
+    return demo.projects.filter((p) => p.created_by === DEMO_USER && p.visibility === "public" && p.status === "active").map(pick);
   }
   const supabase = createClient();
   const profile = orThrow(await supabase.from("profiles").select("id").eq("slug", slug).eq("visibility", "public").maybeSingle());

@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 const TIMEOUT_MS = 5000;
 /** Anyone can call this, so the database is asked at most once per interval and server instance. */
 const REUSE_MS = 5000;
-let last: { ok: boolean; at: number } | null = null;
+let last: { ok: Promise<boolean>; at: number } | null = null;
 
 /** For uptime monitors: 200 when the app can reach its database, 503 when it cannot. No details. */
 async function reachable(): Promise<boolean> {
@@ -28,7 +28,8 @@ async function reachable(): Promise<boolean> {
 }
 
 export async function GET() {
-  if (!last || Date.now() - last.at >= REUSE_MS) last = { ok: await reachable(), at: Date.now() };
-  const { ok } = last;
+  // The promise is shared, so calls arriving while the database is still answering wait for that one read.
+  if (!last || Date.now() - last.at >= REUSE_MS) last = { ok: reachable(), at: Date.now() };
+  const ok = await last.ok;
   return NextResponse.json({ ok }, { status: ok ? 200 : 503, headers: { "cache-control": "no-store" } });
 }
