@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { escapeText, foldLine, toEvent } from "@/lib/deadlines/ics";
+import { escapeText, foldLine, toEvent, toCalendar } from "@/lib/deadlines/ics";
 
 const item = { id: "m1", title: "Field test; round 2", due_on: "2026-12-31", project_id: "p1", project_title: "AeroMesh" };
 
@@ -28,5 +28,14 @@ describe("toEvent", () => {
     expect(lines).toContain("DTSTAMP:20261228T100000Z");
     expect(lines).toContain("UID:m1@campus-innovation-os");
     expect(lines).toContain("SUMMARY:Field test\\; round 2");
+  });
+});
+
+describe("toCalendar", () => {
+  it("wraps events, uses CRLF and skips bad dates", () => {
+    const text = toCalendar([item, { ...item, id: "m2", due_on: "soon" }], new Date(0));
+    expect(text.startsWith("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n")).toBe(true);
+    expect(text.endsWith("END:VCALENDAR\r\n")).toBe(true);
+    expect(text.match(/BEGIN:VEVENT/g)).toHaveLength(1);
   });
 });
