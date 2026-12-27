@@ -28,3 +28,13 @@ export function groupByBucket(items: Deadline[], today: string): Record<Bucket, 
   for (const item of sortDeadlines(items)) groups[bucketOf(item.due_on, today)].push(item);
   return groups;
 }
+
+const days = (n: number) => `${n} day${n === 1 ? "" : "s"}`;
+
+/** "3 days overdue", "Today", "Tomorrow", "In 5 days". */
+export function relativeLabel(due: string, today: string): string {
+  const delta = daysBetween(today, due);
+  if (delta < 0) return `${days(-delta)} overdue`;
+  if (delta === 0) return "Today";
+  return delta === 1 ? "Tomorrow" : `In ${days(delta)}`;
+}
