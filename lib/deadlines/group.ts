@@ -52,3 +52,10 @@ export function filterDeadlines(items: Deadline[], projectId: string, query: str
     (i) => (!projectId || i.project_id === projectId) && `${i.title} ${i.project_title}`.toLowerCase().includes(q)
   );
 }
+
+/** Deadlines keyed by their day, for calendar cells. */
+export function byDay(items: Deadline[]): Map<string, Deadline[]> {
+  const days = new Map<string, Deadline[]>();
+  for (const item of sortDeadlines(items)) days.set(item.due_on, [...(days.get(item.due_on) ?? []), item]);
+  return days;
+}
