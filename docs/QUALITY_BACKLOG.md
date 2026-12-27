@@ -6,13 +6,13 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 |---|---|---|---|---|---|
 | Q-001 | create project (`components/projects/create-project-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
 | Q-002 | create project (`components/projects/create-project-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | create-project-modal.test.tsx; drafts keyed per account |
-| Q-003 | create project (`components/projects/create-project-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark; keyboard order not hand-tested |
+| Q-003 | create project (`components/projects/create-project-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | dialogs-a11y.spec.ts: axe in light and dark, focus stays inside, Escape closes |
 | Q-004 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | team-collaborators.test.tsx; stuck submit, stale auto-close, duplicate offer fixed |
 | Q-005 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | double submit, stale state and lost input | P1 | ✅ | team-collaborators.test.tsx; stuck submit, stale auto-close, duplicate offer fixed |
 | Q-006 | invite and remove teammates (`components/projects/team-collaborators.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | labelled controls, page passes axe; keyboard order not hand-tested |
 | Q-007 | request a stage change (`components/projects/stage-transition-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
 | Q-008 | request a stage change (`components/projects/stage-transition-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | stage-transition-modal.test.tsx; missing and empty file messages fixed |
-| Q-009 | request a stage change (`components/projects/stage-transition-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark; keyboard order not hand-tested |
+| Q-009 | request a stage change (`components/projects/stage-transition-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | dialogs-a11y.spec.ts: axe in light and dark, focus stays inside, Escape closes |
 | Q-010 | command palette (`components/command/command-palette.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
 | Q-011 | command palette (`components/command/command-palette.tsx`) | double submit, stale state and lost input | P1 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
 | Q-012 | command palette (`components/command/command-palette.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | command-palette.test.tsx; sample people hidden in live mode, sign-out fixed |
@@ -21,7 +21,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-015 | publish an opening (`components/collaboration/publish-opportunity-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
 | Q-016 | submit an achievement (`components/profiles/achievement-modal.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | achievement-modal.test.tsx; orphaned uploads and bad dates fixed |
 | Q-017 | submit an achievement (`components/profiles/achievement-modal.tsx`) | double submit, stale state and lost input | P1 | ✅ | achievement-modal.test.tsx; orphaned uploads and bad dates fixed |
-| Q-018 | submit an achievement (`components/profiles/achievement-modal.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
+| Q-018 | submit an achievement (`components/profiles/achievement-modal.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | dialogs-a11y.spec.ts: axe in light and dark, focus stays inside, Escape closes |
 | Q-019 | edit profile (`components/profiles/profile-editor.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | profile-editor.test.tsx: saved, refused and failed |
 | Q-020 | edit profile (`components/profiles/profile-editor.tsx`) | double submit, stale state and lost input | P1 | ✅ | profile-editor.test.tsx: typed entries saved; button disabled while saving |
 | Q-021 | edit profile (`components/profiles/profile-editor.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
@@ -39,7 +39,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-033 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
 | Q-034 | mentor overview (`app/dashboard/mentor/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | mentor-overview-page.test.tsx: failed queue load |
 | Q-035 | mentor overview (`app/dashboard/mentor/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | mentor queue kept during reload; decision buttons disabled while pending |
-| Q-036 | mentor overview (`app/dashboard/mentor/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
+| Q-036 | mentor overview (`app/dashboard/mentor/page.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | dialogs-a11y.spec.ts: axe in light and dark, focus stays inside, Escape closes |
 | Q-037 | sign up (`app/(auth)/signup/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | signup-login.test.tsx: refusal and request failure |
 | Q-038 | sign up (`app/(auth)/signup/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | signup-login.test.tsx: busy until the next page; handle limit |
 | Q-039 | sign up (`app/(auth)/signup/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
