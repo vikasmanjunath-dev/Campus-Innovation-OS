@@ -44,3 +44,11 @@ export function projectsIn(items: Deadline[]): { id: string; title: string }[] {
   const seen = new Map(items.map((i) => [i.project_id, i.project_title]));
   return [...seen].map(([id, title]) => ({ id, title })).sort((a, b) => a.title.localeCompare(b.title));
 }
+
+/** Narrows by project ("" means all) and by words in the milestone or project title. */
+export function filterDeadlines(items: Deadline[], projectId: string, query: string): Deadline[] {
+  const q = query.trim().toLowerCase();
+  return items.filter(
+    (i) => (!projectId || i.project_id === projectId) && `${i.title} ${i.project_title}`.toLowerCase().includes(q)
+  );
+}
