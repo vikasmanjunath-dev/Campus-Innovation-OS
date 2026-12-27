@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isDay, addDays, daysBetween, monthOf } from "@/lib/deadlines/dates";
+import { isDay, addDays, daysBetween, monthOf, shiftMonth } from "@/lib/deadlines/dates";
 
 describe("isDay", () => {
   it("accepts real days, including a leap day", () => {
@@ -28,4 +28,12 @@ describe("daysBetween", () => {
 
 describe("monthOf", () => {
   it("keeps year and month", () => expect(monthOf("2026-12-09")).toBe("2026-12"));
+});
+
+describe("shiftMonth", () => {
+  it("steps across years", () => {
+    expect(shiftMonth("2026-12", 1)).toBe("2027-01");
+    expect(shiftMonth("2027-01", -1)).toBe("2026-12");
+    expect(shiftMonth("2027-01", 14)).toBe("2028-03");
+  });
 });
