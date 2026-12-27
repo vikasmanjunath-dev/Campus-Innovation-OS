@@ -39,7 +39,6 @@ export default function MentorDashboardPage() {
   const [feedbackBanner, setFeedbackBanner] = useFlash(5000);
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     const [q, proj, hist] = await Promise.all([
       getMentorQueueAction().catch(() => {
         setFeedbackBanner("Could not load the review queue. Refresh to try again.", { sticky: true });

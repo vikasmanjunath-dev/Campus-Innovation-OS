@@ -31,7 +31,6 @@ export default function MentorQueuePage() {
   const [banner, setBanner] = useFlash(4000);
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     try {
       setQueue(await getMentorQueueAction());
     } catch {
@@ -108,6 +107,7 @@ export default function MentorQueuePage() {
             <button
               key={stage}
               onClick={() => setFilterStage(stage)}
+              aria-pressed={filterStage === stage}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
                 filterStage === stage
                   ? "bg-action text-on-action shadow-xs"

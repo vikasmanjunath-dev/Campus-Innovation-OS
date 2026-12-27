@@ -284,6 +284,7 @@ export default function CollaborationHubPage() {
               <button
                 key={stage}
                 onClick={() => setSelectedStage(stage)}
+                aria-pressed={selectedStage === stage}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
                   selectedStage === stage
                     ? "bg-action text-on-action shadow-xs"
@@ -317,6 +318,7 @@ export default function CollaborationHubPage() {
             </span>
             <button
               onClick={() => setSelectedSkill("all")}
+              aria-pressed={selectedSkill === "all"}
               className={`rounded-md px-2 py-1 text-xs font-medium transition-all ${
                 selectedSkill === "all"
                   ? "bg-inverse text-on-inverse"
@@ -329,6 +331,7 @@ export default function CollaborationHubPage() {
               <button
                 key={sk}
                 onClick={() => setSelectedSkill(selectedSkill === sk ? "all" : sk)}
+                aria-pressed={selectedSkill === sk}
                 className={`rounded-md px-2 py-1 text-xs font-medium transition-all shrink-0 ${
                   selectedSkill === sk
                     ? "bg-action text-on-action"
