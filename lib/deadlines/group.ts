@@ -22,3 +22,9 @@ export function sortDeadlines(items: Deadline[]): Deadline[] {
     a.due_on.localeCompare(b.due_on) || a.project_title.localeCompare(b.project_title) || a.title.localeCompare(b.title)
   );
 }
+
+export function groupByBucket(items: Deadline[], today: string): Record<Bucket, Deadline[]> {
+  const groups: Record<Bucket, Deadline[]> = { overdue: [], today: [], week: [], later: [] };
+  for (const item of sortDeadlines(items)) groups[bucketOf(item.due_on, today)].push(item);
+  return groups;
+}
