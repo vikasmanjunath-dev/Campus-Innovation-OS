@@ -1,7 +1,7 @@
 import {
   User, FolderGit2, Layers, Award, Settings, ClipboardCheck, History, BarChart3,
   FileSpreadsheet, Building, Shield, GraduationCap, Users, Building2, ShieldCheck,
-  type LucideIcon,
+  CalendarDays, type LucideIcon,
 } from "lucide-react";
 
 export type RoleKey = "student" | "mentor" | "department" | "admin";
@@ -41,6 +41,7 @@ export const ROLES: RoleConfig[] = [
       { title: "Idea-to-Impact Tracker", short: "Projects", href: "/dashboard/student/projects", icon: FolderGit2 },
       { title: "Collaboration Hub", short: "Collab", href: "/dashboard/student/collaborate", icon: Layers },
       { title: "Achievements & Evidence", short: "Evidence", href: "/dashboard/student/achievements", icon: Award },
+      { title: "Deadlines", short: "Due", href: "/dashboard/student/deadlines", icon: CalendarDays },
       { title: "Explore Projects", short: "Explore", href: "/dashboard/student/explore", icon: Layers },
       { title: "Settings & Visibility", short: "Settings", href: "/dashboard/student/settings", icon: Settings },
     ],
