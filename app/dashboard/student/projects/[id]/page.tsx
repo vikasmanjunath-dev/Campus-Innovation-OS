@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { getProjectWorkspaceDetails } from "@/lib/project/actions";
-import { getAuthorizedEvidenceSignedUrl } from "@/lib/profile/actions";
+import { openEvidence } from "@/lib/open-evidence";
 import { getProjectPointsAction } from "@/lib/points/actions";
 import { StageProgressTracker } from "@/components/projects/stage-progress-tracker";
 import { StageTransitionModal } from "@/components/projects/stage-transition-modal";
@@ -103,9 +103,8 @@ export default function ProjectWorkspacePage() {
   const { project, members, history, activeRequest, evidenceFiles, lastDecision, mentorName } = data;
 
   const viewEvidence = async (fileId: string) => {
-    const res = await getAuthorizedEvidenceSignedUrl(fileId);
-    if (res.signedUrl) window.open(res.signedUrl, "_blank", "noopener");
-    else window.alert(res.error || "Could not open the file.");
+    const error = await openEvidence(fileId);
+    if (error) window.alert(error);
   };
 
   if (!project) {
