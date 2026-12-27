@@ -5,6 +5,7 @@ import * as React from "react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { attempt } from "@/lib/attempt";
 import { addMilestoneAction, getMilestonesAction, setMilestoneDoneAction, type Milestone } from "@/lib/project/milestones";
 
 export function Milestones({ projectId, readOnly = false }: { projectId: string; readOnly?: boolean }) {
@@ -13,14 +14,15 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
   const [dueOn, setDueOn] = React.useState("");
   const [error, setError] = React.useState<string | null>(null);
 
+  const [adding, setAdding] = React.useState(false);
   const fail = useThrowAsync();
   const load = React.useCallback(() => {
     getMilestonesAction(projectId).then(setItems, fail);
   }, [projectId, fail]);
   React.useEffect(load, [load]);
 
-  const run = async (action: Promise<{ success: boolean; error?: string }>) => {
-    const result = await action;
+  const run = async (action: () => Promise<{ success: boolean; error?: string }>) => {
+    const result = await attempt(action);
     setError(result.success ? null : result.error ?? "Could not save.");
     load();
     return result.success;
@@ -29,15 +31,17 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
   // Tick at once; reloading afterwards undoes it if the save failed.
   const toggle = (milestoneId: string, done: boolean) => {
     setItems((all) => all.map((m) => (m.id === milestoneId ? { ...m, done_at: done ? new Date().toISOString() : null } : m)));
-    run(setMilestoneDoneAction({ projectId, milestoneId, done }));
+    run(() => setMilestoneDoneAction({ projectId, milestoneId, done }));
   };
 
   const add = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (await run(addMilestoneAction({ projectId, title, dueOn }))) {
+    setAdding(true);
+    if (await run(() => addMilestoneAction({ projectId, title, dueOn }))) {
       setTitle("");
       setDueOn("");
     }
+    setAdding(false);
   };
 
   return (
@@ -72,7 +76,7 @@ export function Milestones({ projectId, readOnly = false }: { projectId: string;
           <Input maxLength={120} aria-label="New milestone" placeholder="New milestone" value={title} onChange={(e) => setTitle(e.target.value)} />
           <div className="flex gap-2">
             <Input aria-label="Due date" type="date" value={dueOn} onChange={(e) => setDueOn(e.target.value)} />
-            <Button type="submit" size="sm" disabled={!title.trim()}>Add</Button>
+            <Button type="submit" size="sm" disabled={adding || !title.trim()}>Add</Button>
           </div>
           {error && <p role="alert" className="text-xs text-ink">{error}</p>}
         </form>}

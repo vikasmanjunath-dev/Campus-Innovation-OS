@@ -7,7 +7,7 @@ import { z } from "zod";
 import { isDemoMode } from "@/lib/site";
 import { createClient } from "@/lib/supabase/server";
 import { idSchema } from "@/lib/validation/id";
-import { demo } from "@/lib/demo/store";
+import { demo, demoId } from "@/lib/demo/store";
 
 export interface Milestone {
   id: string;
@@ -24,7 +24,7 @@ const demoList = (projectId: string) => ((g.__ciosMilestones ??= {})[projectId] 
 const addSchema = z.object({
   projectId: idSchema("Invalid project ID"),
   title: z.string().trim().min(3, "Milestone needs at least 3 characters").max(120),
-  dueOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD").or(z.literal("")).optional(),
+  dueOn: z.iso.date("Enter a real date as YYYY-MM-DD").or(z.literal("")).optional(),
 });
 
 export async function getMilestonesAction(projectId: string): Promise<Milestone[]> {
@@ -43,7 +43,7 @@ export async function addMilestoneAction(input: { projectId: string; title: stri
   if (!parsed.success) return { success: false, error: parsed.error.issues[0]?.message };
   const { projectId, title, dueOn } = parsed.data;
   if (isDemoMode) {
-    demoList(projectId).push({ id: `ms-${Date.now()}`, title, due_on: dueOn || null, done_at: null });
+    demoList(projectId).push({ id: demoId("ms"), title, due_on: dueOn || null, done_at: null });
   } else {
     const { error } = await createClient().from("project_milestones").insert({ project_id: projectId, title, due_on: dueOn || null });
     if (error) return { success: false, error: "Only the project team can add milestones." };

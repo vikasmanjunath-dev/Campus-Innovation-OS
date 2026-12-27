@@ -173,6 +173,7 @@ export async function requestStageTransitionAction(
   if (isDemoMode) {
     const project = demoProject(projectId);
     if (!project) return { success: false, error: "Project not found." };
+    if (project.status === "archived") return { success: false, error: "Restore the project before requesting a stage." };
     if (project.status === "draft") return { success: false, error: "Submit the project before requesting a stage." };
     if (project.current_stage !== fromStage) return { success: false, error: "Stage mismatch: refresh the page." };
     if (demo.requests.some((r) => r.project_id === projectId && isPending(r))) {

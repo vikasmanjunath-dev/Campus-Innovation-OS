@@ -156,40 +156,8 @@ export async function getPublicProfile(slug: string): Promise<{
     .eq("slug", slug)
     .maybeSingle();
 
-  if (!isDemoMode) orThrow({ data: profile, error });
-  if (error || !profile) {
-    // Check fallback for mock demo
-    if (isDemoMode && slug === "aarav-sharma") {
-      return {
-        profile: {
-          display_name: "Aarav Sharma",
-          slug: "aarav-sharma",
-          bio: "Building autonomous drone telemetry and distributed sensor meshes. Passionate about IoT and edge AI systems.",
-          programme: "B.Tech Computer Science & Engineering",
-          study_year: 3,
-          skills: ["IoT Systems", "Embedded C++", "LoRaWAN", "Distributed Systems"],
-          interests: ["Robotics", "Edge Computing", "Aviation"],
-          visibility: "public",
-          github_url: "https://github.com",
-          linkedin_url: "https://linkedin.com",
-          website_url: "https://aarav.dev",
-        },
-        achievements: [
-          {
-            id: "ach-1",
-            title: "Smart India Hackathon Finalist",
-            achievement_type: "hackathon",
-            description: "National round finalist in IoT & Hardware track.",
-            achieved_on: "2025-10-15",
-            verification_status: "verified",
-            visibility: "public",
-          },
-        ],
-        isPrivate: false,
-      };
-    }
-    return { profile: null, achievements: [], isPrivate: false };
-  }
+  orThrow({ data: profile, error });
+  if (!profile) return { profile: null, achievements: [], isPrivate: false };
 
   // Check privacy boundary
   if (profile.visibility !== "public") {
@@ -363,7 +331,7 @@ export async function getAuthorizedEvidenceSignedUrl(
     .createSignedUrl(file.storage_path, 60);
 
   if (signError || !signedData?.signedUrl) {
-    return { error: signError?.message || "Failed to generate signed URL" };
+    return { error: "You cannot open this file." };
   }
 
   return { signedUrl: signedData.signedUrl };

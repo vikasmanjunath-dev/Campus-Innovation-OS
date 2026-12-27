@@ -16,11 +16,13 @@ export interface ExploreProject {
   technology_stack: string[];
 }
 
+// Demo rows carry more than a visitor may see; return the listed fields only.
+const pick = ({ id, title, problem_statement, current_stage, technology_stack }: ExploreProject): ExploreProject => ({
+  id, title, problem_statement, current_stage, technology_stack,
+});
+
 /** Projects others in your department have chosen to share. Row security applies on top of these filters. */
 export async function exploreProjectsAction(): Promise<ExploreProject[]> {
-  const pick = ({ id, title, problem_statement, current_stage, technology_stack }: ExploreProject): ExploreProject => ({
-    id, title, problem_statement, current_stage, technology_stack,
-  });
   if (isDemoMode) {
     return demo.projects.filter((p) => p.visibility !== "private" && p.status !== "draft" && p.status !== "archived").map(pick);
   }
@@ -45,7 +47,7 @@ export async function exploreProjectsAction(): Promise<ExploreProject[]> {
 export async function publicProjectsAction(slug: string): Promise<ExploreProject[]> {
   if (isDemoMode) {
     if (slug !== "aarav-sharma" || !adminDemo.institution.public_profiles_allowed) return [];
-    return demo.projects.filter((p) => p.created_by === DEMO_USER && p.visibility === "public" && p.status === "active");
+    return demo.projects.filter((p) => p.created_by === DEMO_USER && p.visibility === "public" && p.status === "active").map(pick);
   }
   const supabase = createClient();
   const profile = orThrow(await supabase.from("profiles").select("id").eq("slug", slug).eq("visibility", "public").maybeSingle());

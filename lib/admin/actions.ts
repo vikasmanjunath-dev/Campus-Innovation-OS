@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import { idSchema } from "@/lib/validation/id";
 import { csvCell } from "@/lib/department/metrics";
 import { fetchAll } from "@/lib/supabase/fetch-all";
+import { demoId } from "@/lib/demo/store";
 import { adminDemo } from "./store";
 
 export interface MembershipRow {
@@ -60,7 +61,7 @@ export async function decideMembershipAction(input: {
     if (!m) return { success: false, error: "Membership not found" };
     m.status = decision;
     adminDemo.audit.unshift({
-      id: `a-${Date.now()}`,
+      id: demoId("a"),
       action: `MEMBERSHIP_${decision.toUpperCase()}`,
       actor: "Demo administrator",
       target: `${m.display_name} (${m.role})`,
@@ -178,7 +179,7 @@ export async function setMemberRoleAction(input: z.input<typeof roleSchema>): Pr
   if (isDemoMode) {
     const m = adminDemo.members.find((x) => x.id === membershipId);
     if (!m) return { success: false, error: "Membership not found" };
-    adminDemo.audit.unshift({ id: `a-${Date.now()}`, action: "MEMBERSHIP_ROLE_ASSIGNED", actor: "Demo administrator", target: `${m.display_name}: ${m.role} to ${role}`, created_at: new Date().toISOString() });
+    adminDemo.audit.unshift({ id: demoId("a"), action: "MEMBERSHIP_ROLE_ASSIGNED", actor: "Demo administrator", target: `${m.display_name}: ${m.role} to ${role}`, created_at: new Date().toISOString() });
     m.role = role;
   } else {
     const { error } = await createClient().rpc("set_member_role", { p_membership_id: membershipId, p_role: role });

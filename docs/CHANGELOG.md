@@ -257,3 +257,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tailwind CSS configuration with institutional brand tokens, color palette, and stage badges.
 - Core UI component library.
 - Responsive institutional application shell.
+
+### 2026-12-26: action and form fixes
+- Achievement and milestone dates must be real dates; achievement dates cannot be in the future (India time).
+- Required text is trimmed, so blank titles and descriptions are refused.
+- Demo mode refuses to accept answered or cancelled invitations, duplicate or closed-opportunity applications, unknown ids and stage requests on archived projects.
+- Sign-in routes by an approved membership even when a newer request is pending.
+- Milestones show load and save failures; department and milestone forms cannot be double submitted; dialog errors are announced to screen readers.
+- Evidence link failures no longer show raw storage errors.
