@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { isDay, addDays, daysBetween, monthOf, shiftMonth, monthGrid } from "@/lib/deadlines/dates";
+import { isDay, addDays, daysBetween, monthOf, shiftMonth, monthGrid, monthLabel } from "@/lib/deadlines/dates";
 
 describe("isDay", () => {
   it("accepts real days, including a leap day", () => {
@@ -48,4 +48,8 @@ describe("monthGrid", () => {
   it("needs no padding for a four-week February", () => {
     expect(monthGrid("2027-02")).toHaveLength(4);
   });
+});
+
+describe("monthLabel", () => {
+  it("names the month and year", () => expect(monthLabel("2026-12")).toBe("December 2026"));
 });
