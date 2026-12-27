@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Students: a deadline planner with urgency groups, a month calendar, project and text filters and calendar-file (.ics) export.
 - Student project page shows lifecycle progress: step number, completion percentage, a labelled progress bar and the evidence the next stage asks for.
 - Tests: direct unit tests for utilities, the capped body reader, password actions, evidence paths, command palette search, motion tokens, the scene store, capability detection and masks, monthly trend, and the avatar, progress ring, segmented control, show-more, password input, skeleton, empty state, CSV export, stage tracker and points display.
 - Student project page: a quiet-project nudge after 30 days without activity, matching the department's stalled rule.
