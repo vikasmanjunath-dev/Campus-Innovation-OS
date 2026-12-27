@@ -21,3 +21,10 @@ export function daysBetween(from: string, to: string): number {
 
 /** "2026-12" for any day in December 2026. */
 export const monthOf = (day: string): string => day.slice(0, 7);
+
+/** The month key `count` months away. */
+export function shiftMonth(month: string, count: number): string {
+  const date = new Date(`${month}-01T00:00:00Z`);
+  date.setUTCMonth(date.getUTCMonth() + count);
+  return date.toISOString().slice(0, 7);
+}
