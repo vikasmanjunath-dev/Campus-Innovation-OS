@@ -28,19 +28,19 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-022 | light/dark theme (`components/theme/theme-provider.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | theme-provider.test.tsx |
 | Q-023 | light/dark theme (`components/theme/theme-provider.tsx`) | double submit, stale state and lost input | P1 | ⬜ | |
 | Q-024 | light/dark theme (`components/theme/theme-provider.tsx`) | keyboard, focus and screen-reader names | P2 | ⬜ | |
-| Q-025 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
+| Q-025 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | collaborate-page.test.tsx: accepted and refused answers |
 | Q-026 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | collaborate-page.test.tsx: one answer per invitation |
 | Q-027 | openings, applications, invitations (`app/dashboard/student/collaborate/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
 | Q-028 | project list and filters (`app/dashboard/student/projects/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | student-projects-page.test.tsx, my-projects-live.test.ts; live counts and list states fixed |
 | Q-029 | project list and filters (`app/dashboard/student/projects/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | student-projects-page.test.tsx, my-projects-live.test.ts; live counts and list states fixed |
 | Q-030 | project list and filters (`app/dashboard/student/projects/page.tsx`) | keyboard, focus and screen-reader names | P2 | ✅ | student-projects-page.test.tsx, my-projects-live.test.ts; live counts and list states fixed |
-| Q-031 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
+| Q-031 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | project-workspace-page.test.tsx: reload and failed load |
 | Q-032 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | project-workspace-page.test.tsx: page kept during reload |
 | Q-033 | project workspace (`app/dashboard/student/projects/[id]/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
-| Q-034 | mentor overview (`app/dashboard/mentor/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
+| Q-034 | mentor overview (`app/dashboard/mentor/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | mentor-overview-page.test.tsx: failed queue load |
 | Q-035 | mentor overview (`app/dashboard/mentor/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | mentor queue kept during reload; decision buttons disabled while pending |
 | Q-036 | mentor overview (`app/dashboard/mentor/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
-| Q-037 | sign up (`app/(auth)/signup/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ⬜ | |
+| Q-037 | sign up (`app/(auth)/signup/page.tsx`) | behaviour tests: happy, refusal and network failure | P1 | ✅ | signup-login.test.tsx: refusal and request failure |
 | Q-038 | sign up (`app/(auth)/signup/page.tsx`) | double submit, stale state and lost input | P1 | ✅ | signup-login.test.tsx: busy until the next page; handle limit |
 | Q-039 | sign up (`app/(auth)/signup/page.tsx`) | keyboard, focus and screen-reader names | P2 | 🟡 | axe passes in light and dark (ui-audit, dialogs-a11y); keyboard order not hand-tested |
 | Q-040 | collaboration server actions, live (`lib/collaboration/actions.ts`) | behaviour tests: happy, refusal and network failure | P1 | ➖ | owned by the documentation session (server actions and validation) |
@@ -57,7 +57,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-051 | sign-in server actions, live (`lib/auth/actions.ts`) | double submit, stale state and lost input | P1 | ➖ | owned by the documentation session (server actions and validation) |
 | Q-052 | whole app | coverage floor in CI so it cannot fall | P2 | ✅ | CI runs test:coverage with a line threshold |
 | Q-053 | whole app | full browser and axe sweep on the final build | P2 | ✅ | 121 browser and axe tests, 54 journeys passed on cae4191 |
-| Q-054 | whole app | Lighthouse on every page | P2 | ⬜ | |
+| Q-054 | whole app | Lighthouse on every page | P2 | 🟡 | the 4 pages in scripts/lighthouse.mjs pass; other pages not measured |
 | Q-055 | whole app | dependency audit | P2 | ✅ | npm audit: 0 vulnerabilities |
 | Q-056 | whole app | bundle size per route | P2 | ⬜ | |
 | Q-057 | whole app | remove tests that only read source text once behaviour tests exist | P2 | ⬜ | |

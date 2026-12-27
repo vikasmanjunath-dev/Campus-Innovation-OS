@@ -35,4 +35,17 @@ describe("sign up and sign in", () => {
     expect(api.push).toHaveBeenCalledWith("/dashboard/student");
     expect(button.disabled).toBe(true);
   });
+
+  it("shows why sign up was refused, and a plain message if the request itself fails", async () => {
+    api.signUp.mockResolvedValueOnce({ success: false, error: "That handle is taken." }).mockRejectedValueOnce(new Error("offline"));
+    render(<SignUpPage />);
+    type(/full name/i, "Asha Rao");
+    type(/email/i, "asha@college.edu");
+    fireEvent.change(document.querySelector('input[autocomplete="new-password"]')!, { target: { value: "password-123" } });
+    await submit();
+    expect(screen.getByText("That handle is taken.")).toBeTruthy();
+    await submit();
+    expect(screen.getByText(/something went wrong on our side/i)).toBeTruthy();
+    expect((screen.getByRole("button", { name: /create account/i }) as HTMLButtonElement).disabled).toBe(false);
+  });
 });
