@@ -6,6 +6,7 @@ import { getDeadlinesAction } from "@/lib/deadlines/actions";
 import { groupByBucket } from "@/lib/deadlines/group";
 import { isoDay } from "@/lib/format";
 import { DeadlineList } from "@/components/deadlines/list";
+import { DeadlineCalendar } from "@/components/deadlines/calendar";
 import { DeadlineSummary } from "@/components/deadlines/summary";
 import type { Deadline } from "@/lib/deadlines/types";
 
@@ -28,6 +29,7 @@ export default function DeadlinesPage() {
         <>
           <DeadlineSummary groups={groupByBucket(items, today)} />
           <DeadlineList items={items} today={today} />
+          <DeadlineCalendar items={items} today={today} />
         </>
       )}
     </div>
