@@ -6,13 +6,12 @@ import { MonthlyTrend } from "@/components/department/monthly-trend";
 import { MyDepartment } from "@/components/navigation/identity";
 import { useThrowAsync } from "@/components/department/use-load";
 import * as React from "react";
+import dynamic from "next/dynamic";
 import {
   getDepartmentAnalyticsAction,
   exportDepartmentPulseCSVAction,
   DepartmentMetrics,
 } from "@/lib/department/actions";
-import { StageDistributionChart } from "@/components/department/stage-distribution-chart";
-import { AchievementCategoryChart } from "@/components/department/achievement-category-chart";
 import { MentorActivityTable } from "@/components/department/mentor-activity-table";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +33,11 @@ import {
 import { OverdueReviews } from "@/components/department/overdue-reviews";
 import { DepartmentFilterInput, DATE_RANGE_LABELS } from "@/lib/validation/department";
 import { useLoad } from "@/lib/hooks";
+
+// The charting library is large; load it when the charts are drawn, not with the page.
+const chartLoading = () => <Skeleton className="h-64 w-full" />;
+const StageDistributionChart = dynamic(() => import("@/components/department/stage-distribution-chart").then((m) => m.StageDistributionChart), { ssr: false, loading: chartLoading });
+const AchievementCategoryChart = dynamic(() => import("@/components/department/achievement-category-chart").then((m) => m.AchievementCategoryChart), { ssr: false, loading: chartLoading });
 
 export default function DepartmentPulsePage() {
   const [dateRange, setDateRange] = React.useState<DepartmentFilterInput["dateRange"]>("academic_year");

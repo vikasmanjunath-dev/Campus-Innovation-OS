@@ -59,7 +59,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-053 | whole app | full browser and axe sweep on the final build | P2 | ✅ | 121 browser and axe tests, 54 journeys passed on cae4191 |
 | Q-054 | whole app | Lighthouse on every page | P2 | 🟡 | the 4 pages in scripts/lighthouse.mjs pass; other pages not measured |
 | Q-055 | whole app | dependency audit | P2 | ✅ | npm audit: 0 vulnerabilities |
-| Q-056 | whole app | bundle size per route | P2 | ⬜ | |
+| Q-056 | whole app | bundle size per route | P2 | ✅ | measured per page (gzip JS): 208-354 KB; department charts now load on demand, 450 to 324 KB |
 | Q-057 | whole app | remove tests that only read source text once behaviour tests exist | P2 | ⬜ | |
 | Q-058 | invitations, department and admin forms | double submit and cancelled edits | P1 | ✅ | department-forms.test.tsx |
 | Q-059 | sign up and sign in | handle within 30 characters; no early re-enable | P1 | ✅ | signup-login.test.tsx |
