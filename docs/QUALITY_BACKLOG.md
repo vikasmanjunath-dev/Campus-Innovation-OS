@@ -68,3 +68,5 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-062 | profile completeness | counts only the person's own achievements | P1 | ✅ | profile-editor.tsx |
 | Q-063 | CSV downloads | every spreadsheet opens as UTF-8 | P2 | ✅ | download.test.ts |
 | Q-064 | department monthly trend | buckets by UTC month while dates show India time (owner decision) | P3 | ⬜ | |
+| Q-065 | evidence files, live | project teammates were refused each other's evidence | P0 | ✅ | live-evidence-access.test.ts |
+| Q-066 | team, stage requirement and achievement review actions, live | behaviour tests: happy, refusal and failed read | P1 | ✅ | live-team-requirements-achievements.test.ts |
