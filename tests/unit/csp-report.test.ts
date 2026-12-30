@@ -7,7 +7,7 @@ const post = (body: BodyInit) => POST(new Request("http://x/api/csp-report", { m
 describe("CSP report endpoint", () => {
   it("logs a report without its query string", async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
-    const res = await post(JSON.stringify({ "csp-report": { "violated-directive": "img-src", "blocked-uri": "https://a.test/p?token=1" } }));
+    const res = await post(JSON.stringify({ "csp-report": { "violated-directive": "img-src", "blocked-uri": "https://a.test/p#access_token=2?token=1" } }));
     expect(res.status).toBe(204);
     expect(warn.mock.calls[0]![1]).not.toContain("token");
     warn.mockRestore();
