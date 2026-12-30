@@ -55,7 +55,6 @@ export default function CollaborationHubPage() {
   const [feedback, setFeedback] = useFlash(3000);
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     const [opps, invs, apps, applied, mine] = await Promise.all([
       getOpportunitiesAction(),
       getMyPendingInvitationsAction(),
@@ -82,11 +81,15 @@ export default function CollaborationHubPage() {
   }, [opportunities]);
 
   // Handle invitation response
+  const [responding, setResponding] = React.useState<string | null>(null);
   const handleRespondInvitation = async (
     invitationId: string,
     decision: "accepted" | "declined"
   ) => {
+    // One answer per invitation: a second click would be refused and hide the first result.
+    setResponding(invitationId);
     const result = await attempt(() => respondToInvitationAction({ invitationId, decision }));
+    if (!result.success) setResponding(null);
     if (!result.success) {
       setFeedback(result.error || "Could not record your response.", { sticky: true });
       return;
@@ -249,6 +252,7 @@ export default function CollaborationHubPage() {
                   <Button
                     size="sm"
                     variant="secondary"
+                    disabled={responding === inv.id}
                     onClick={() => handleRespondInvitation(inv.id, "declined")}
                     className="h-8 text-xs text-ink-2 hover:text-danger-ink gap-1"
                   >
@@ -257,6 +261,7 @@ export default function CollaborationHubPage() {
                   </Button>
                   <Button
                     size="sm"
+                    disabled={responding === inv.id}
                     onClick={() => handleRespondInvitation(inv.id, "accepted")}
                     className="h-8 text-xs bg-success hover:bg-success text-black gap-1 font-semibold"
                   >
@@ -279,6 +284,7 @@ export default function CollaborationHubPage() {
               <button
                 key={stage}
                 onClick={() => setSelectedStage(stage)}
+                aria-pressed={selectedStage === stage}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold capitalize transition-all whitespace-nowrap ${
                   selectedStage === stage
                     ? "bg-action text-on-action shadow-xs"
@@ -312,6 +318,7 @@ export default function CollaborationHubPage() {
             </span>
             <button
               onClick={() => setSelectedSkill("all")}
+              aria-pressed={selectedSkill === "all"}
               className={`rounded-md px-2 py-1 text-xs font-medium transition-all ${
                 selectedSkill === "all"
                   ? "bg-inverse text-on-inverse"
@@ -324,6 +331,7 @@ export default function CollaborationHubPage() {
               <button
                 key={sk}
                 onClick={() => setSelectedSkill(selectedSkill === sk ? "all" : sk)}
+                aria-pressed={selectedSkill === sk}
                 className={`rounded-md px-2 py-1 text-xs font-medium transition-all shrink-0 ${
                   selectedSkill === sk
                     ? "bg-action text-on-action"

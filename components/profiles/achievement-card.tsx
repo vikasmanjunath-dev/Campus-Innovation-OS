@@ -4,7 +4,7 @@ import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Achievement } from "@/types";
-import { getAuthorizedEvidenceSignedUrl } from "@/lib/profile/actions";
+import { openEvidence } from "@/lib/open-evidence";
 import {
   CheckCircle2,
   Clock,
@@ -78,24 +78,8 @@ export function AchievementCard({
     if (!fileId) return;
     setDownloading(true);
     setDownloadError(null);
-    // Open the tab during the click; browsers block windows opened after waiting.
-    const tab = window.open("", "_blank");
-    if (tab) tab.opener = null;
-    try {
-      const res = await getAuthorizedEvidenceSignedUrl(fileId);
-      if (res.signedUrl) {
-        if (tab) tab.location.href = res.signedUrl;
-        else window.location.assign(res.signedUrl);
-      } else {
-        tab?.close();
-        setDownloadError(res.error || "Could not retrieve file.");
-      }
-    } catch {
-      tab?.close();
-      setDownloadError("Failed to fetch evidence URL.");
-    } finally {
-      setDownloading(false);
-    }
+    setDownloadError(await openEvidence(fileId));
+    setDownloading(false);
   };
 
   return (

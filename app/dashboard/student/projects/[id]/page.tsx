@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { getProjectWorkspaceDetails } from "@/lib/project/actions";
-import { getAuthorizedEvidenceSignedUrl } from "@/lib/profile/actions";
+import { openEvidence } from "@/lib/open-evidence";
 import { getProjectPointsAction } from "@/lib/points/actions";
 import { StageProgressTracker } from "@/components/projects/stage-progress-tracker";
 import { StageTransitionModal } from "@/components/projects/stage-transition-modal";
@@ -80,7 +80,6 @@ export default function ProjectWorkspacePage() {
   const [showTransitionModal, setShowTransitionModal] = React.useState(false);
 
   const loadData = React.useCallback(async () => {
-    setLoading(true);
     const [details, pts] = await Promise.all([
       getProjectWorkspaceDetails(projectId),
       getProjectPointsAction(projectId),
@@ -92,7 +91,8 @@ export default function ProjectWorkspacePage() {
 
   useLoad(loadData);
 
-  if (loading) {
+  // The skeleton is for opening a project; a reload after a save keeps the page and its panels in place.
+  if (loading || (data.project && data.project.id !== projectId)) {
     return (
       <div className="py-16 text-center text-xs text-ink-2">
         Loading project workspace details...
@@ -103,9 +103,8 @@ export default function ProjectWorkspacePage() {
   const { project, members, history, activeRequest, evidenceFiles, lastDecision, mentorName } = data;
 
   const viewEvidence = async (fileId: string) => {
-    const res = await getAuthorizedEvidenceSignedUrl(fileId);
-    if (res.signedUrl) window.open(res.signedUrl, "_blank", "noopener");
-    else window.alert(res.error || "Could not open the file.");
+    const error = await openEvidence(fileId);
+    if (error) window.alert(error);
   };
 
   if (!project) {

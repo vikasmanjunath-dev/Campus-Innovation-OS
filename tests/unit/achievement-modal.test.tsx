@@ -44,8 +44,8 @@ describe("achievement date", () => {
     return r.success ? [] : r.error.issues.map((i) => i.message);
   };
   it("must be a real day that has happened", () => {
-    expect(issues("2026-02-30")).toContain("That date does not exist");
-    expect(issues("2999-01-01")).toContain("Choose today or an earlier date");
+    expect(issues("2026-02-30")).toContain("Enter a real date as YYYY-MM-DD");
+    expect(issues("2999-01-01")).toContain("The achievement date cannot be in the future");
     expect(issues(isoDay(new Date()))).toEqual([]);
     expect(issues("2024-02-29")).toEqual([]);
   });

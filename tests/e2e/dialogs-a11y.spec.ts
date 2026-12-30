@@ -86,3 +86,22 @@ for (const [name, path, open] of DIALOGS) {
     expect(wide).toEqual([]);
   });
 }
+
+for (const [name, path, open] of DIALOGS.filter(([n]) => !INLINE.includes(n))) {
+  test(`${name} dialog keeps the keyboard inside and closes on Escape`, async ({ page }) => {
+    await page.goto(path);
+    await open(page);
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    // Wait for the dialog to take focus before moving it.
+    await expect.poll(() => dialog.evaluate((el) => el.contains(document.activeElement))).toBe(true);
+    for (let i = 0; i < 25; i++) {
+      await page.keyboard.press(i % 5 === 4 ? "Shift+Tab" : "Tab");
+      expect(await dialog.evaluate((el) => el.contains(document.activeElement)), `focus left after ${i + 1} presses`).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    // Focus returns to the page rather than being lost with the dialog.
+    await expect.poll(() => page.evaluate(() => !!document.activeElement?.isConnected)).toBe(true);
+  });
+}
