@@ -265,3 +265,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sign-in routes by an approved membership even when a newer request is pending.
 - Milestones show load and save failures; department and milestone forms cannot be double submitted; dialog errors are announced to screen readers.
 - Evidence link failures no longer show raw storage errors.
+
+### 2026-12-27: service routes and public profile
+- The health check asks the database once even when calls arrive together.
+- CSP violation logs drop URL fragments as well as query strings.
+- Demo public profiles list only the public project fields.
+- Added tests for the sign-in link callback and public profile visibility.
