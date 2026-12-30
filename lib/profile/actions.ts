@@ -280,7 +280,7 @@ export async function submitAchievementAction(
 
 /**
  * Generates an authorized, time-limited signed URL for private evidence files.
- * Verifies that the requester is the file owner, project member, or department faculty mentor.
+ * The database and storage policies decide who may read it.
  */
 export async function getAuthorizedEvidenceSignedUrl(
   evidenceFileId: string
@@ -296,33 +296,17 @@ export async function getAuthorizedEvidenceSignedUrl(
     return { error: "Unauthenticated request" };
   }
 
-  // Fetch file metadata
+  // Row security decides who sees the file record (owner, project team, mentor or department
+  // reviewer), and storage applies the same rule to the link. A second role check here would
+  // wrongly refuse teammates.
   const { data: file, error } = await supabase
     .from("evidence_files")
-    .select("storage_path, owner_user_id, achievement_id, project_id")
+    .select("storage_path")
     .eq("id", evidenceFileId)
     .maybeSingle();
 
   if (error || !file) {
     return { error: "Evidence file not found" };
-  }
-
-  // Check authorization: Owner or Faculty/Mentor
-  const isOwner = file.owner_user_id === user.id;
-
-  if (!isOwner) {
-    const { data: isMentor } = await supabase
-      .from("memberships")
-      .select("id")
-      .eq("user_id", user.id)
-      .in("role", ["mentor", "department_admin", "platform_admin"])
-      .eq("status", "active")
-      .limit(1)
-      .maybeSingle();
-
-    if (!isMentor) {
-      return { error: "Unauthorized access: You cannot view this private evidence." };
-    }
   }
 
   // Generate short-lived signed URL (60 seconds expiry)
