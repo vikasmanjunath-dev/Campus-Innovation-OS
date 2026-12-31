@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { inviteCollaboratorSchema } from "@/lib/validation/collaboration";
+
+const base = { projectId: "11111111-1111-4111-8111-111111111111", inviteeId: "11111111-1111-4111-8111-111111111111", contributionRole: "Designer" };
+const failed = (patch: object) => inviteCollaboratorSchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("inviteCollaboratorSchema: contributionRole rejects 1 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ contributionRole: "a".repeat(1) })).toContain("contributionRole"));
+});
