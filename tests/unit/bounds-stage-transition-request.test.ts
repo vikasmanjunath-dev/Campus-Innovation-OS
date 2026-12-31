@@ -47,3 +47,7 @@ describe("stageTransitionRequestSchema: evidenceFileName rejects 256 characters"
 describe("stageTransitionRequestSchema: evidenceFileSize accepts 10485760", () => {
   it("accepts at the maximum edge", () => expect(failed({ evidenceFileSize: 10485760 })).toEqual([]));
 });
+
+describe("stageTransitionRequestSchema: evidenceFileSize rejects 10485761", () => {
+  it("rejects at the maximum edge", () => expect(failed({ evidenceFileSize: 10485761 })).toContain("evidenceFileSize"));
+});
