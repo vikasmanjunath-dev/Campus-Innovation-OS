@@ -43,3 +43,7 @@ describe("signupSchema: slug rejects 2 characters", () => {
 describe("signupSchema: slug accepts 3 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ slug: "a".repeat(3) })).toEqual([]));
 });
+
+describe("signupSchema: slug accepts 30 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ slug: "a".repeat(30) })).toEqual([]));
+});
