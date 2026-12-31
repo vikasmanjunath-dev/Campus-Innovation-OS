@@ -71,3 +71,7 @@ describe("publishOpportunitySchema: spotsAvailable rejects 11", () => {
 describe("publishOpportunitySchema: expectedContribution rejects 9 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ expectedContribution: "a".repeat(9) })).toContain("expectedContribution"));
 });
+
+describe("publishOpportunitySchema: expectedContribution accepts 10 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ expectedContribution: "a".repeat(10) })).toEqual([]));
+});
