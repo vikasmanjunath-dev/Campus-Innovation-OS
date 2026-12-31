@@ -7,3 +7,7 @@ const failed = (patch: object) => profileEditSchema.safeParse({ ...base, ...patc
 describe("profileEditSchema: displayName rejects 1 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ displayName: "a".repeat(1) })).toContain("displayName"));
 });
+
+describe("profileEditSchema: displayName accepts 2 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ displayName: "a".repeat(2) })).toEqual([]));
+});
