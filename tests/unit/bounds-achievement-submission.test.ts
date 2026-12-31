@@ -55,3 +55,7 @@ describe("achievementSubmissionSchema: evidenceFileSize rejects 10485761", () =>
 describe("achievementSubmissionSchema: evidenceStoragePath accepts 512 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ evidenceStoragePath: "a".repeat(512) })).toEqual([]));
 });
+
+describe("achievementSubmissionSchema: evidenceStoragePath rejects 513 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ evidenceStoragePath: "a".repeat(513) })).toContain("evidenceStoragePath"));
+});
