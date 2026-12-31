@@ -7,3 +7,7 @@ const failed = (patch: object) => publishOpportunitySchema.safeParse({ ...base, 
 describe("publishOpportunitySchema: title rejects 2 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ title: "a".repeat(2) })).toContain("title"));
 });
+
+describe("publishOpportunitySchema: title accepts 3 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ title: "a".repeat(3) })).toEqual([]));
+});
