@@ -196,7 +196,10 @@ export default function MentorQueuePage() {
         {more}
         </>
       )}
-      <AchievementReviewList />
+      {/* Mounted at once so it loads alongside the queue, shown after it so the queue cannot push it down. */}
+      <div className={loading ? "hidden" : undefined}>
+        <AchievementReviewList />
+      </div>
     </div>
   );
 }

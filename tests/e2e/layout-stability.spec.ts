@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 /** Content that arrives late must not push down what a person is already reading. */
-const PAGES = ["/dashboard/student/collaborate", "/dashboard/student/settings", "/dashboard/mentor", "/dashboard/department", "/dashboard/department/members"];
+const PAGES = ["/dashboard/student/collaborate", "/dashboard/student/settings", "/dashboard/mentor", "/dashboard/mentor/queue", "/dashboard/department", "/dashboard/department/members"];
 
 for (const path of PAGES) {
   test(`${path} does not jump while loading on a phone`, async ({ page }) => {
