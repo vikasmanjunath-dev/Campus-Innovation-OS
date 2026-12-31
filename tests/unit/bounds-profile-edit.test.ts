@@ -51,3 +51,7 @@ describe("profileEditSchema: programme accepts 100 characters", () => {
 describe("profileEditSchema: programme rejects 101 characters", () => {
   it("rejects at the maximum edge", () => expect(failed({ programme: "a".repeat(101) })).toContain("programme"));
 });
+
+describe("profileEditSchema: studyYear rejects 0", () => {
+  it("rejects at the minimum edge", () => expect(failed({ studyYear: 0 })).toContain("studyYear"));
+});
