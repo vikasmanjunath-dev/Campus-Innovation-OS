@@ -11,3 +11,7 @@ describe("inviteCollaboratorSchema: contributionRole rejects 1 characters", () =
 describe("inviteCollaboratorSchema: contributionRole accepts 2 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ contributionRole: "a".repeat(2) })).toEqual([]));
 });
+
+describe("inviteCollaboratorSchema: contributionRole accepts 60 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ contributionRole: "a".repeat(60) })).toEqual([]));
+});
