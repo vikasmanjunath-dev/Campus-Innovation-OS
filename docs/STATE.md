@@ -1,14 +1,14 @@
 # STATE: what is true today
 
 Version: 1.0 | Status: Draft | Owner: Manjunath | Reader: anyone quoting a count | Classification: internal
-Current as of: fcf16cc plus the uncommitted changes in `dev/docs-suite`, 2026-12-25
+Current as of: 8d8f689 (main), 2026-12-31
 
 This is the one place for counts, versions and run results. Other documents link here and do not copy these numbers.
 
 ## Build and tests
 | Item | Value | Command that produced it | Date |
 | --- | --- | --- | --- |
-| Unit tests | 301 passed | `npm test` (vitest run) | 2026-12-25 |
+| Unit tests | 664 passed in 132 files | CI on 8d8f689 (`npm test`) | 2026-12-31 |
 | Types | 0 errors | `npm run typecheck` | 2026-12-20 |
 | Lint | no output (clean) | `npm run lint` | 2026-12-20 |
 | Coverage | NOT MEASURED | n/a | n/a |
@@ -18,7 +18,7 @@ This is the one place for counts, versions and run results. Other documents link
 | Command | Result |
 | --- | --- |
 | `npm run typecheck`, `lint`, `build`, `test:claims`, `test:contrast`, `test:sql` | exit 0 |
-| `npm test` | 301 passed (needs `public/.well-known/security.txt`) |
+| `npm test` | 664 passed in CI; some tests time out locally when the machine is overloaded |
 | `npm run test:e2e` (port 3211) | 121 passed, after the avatar contrast fix (26 failed before it) |
 | `npm run test:flows` (port 3212) | 49 passed |
 | `npm audit --audit-level=high` | FAILS: parse5 (high, denial of service), pulled in by `jsdom@26` (development only) |
@@ -37,7 +37,7 @@ At 685c1bb (another session's commits) plus this branch: `npm test` 329 passed; 
 | Supabase JS | ^2.48.1 | no hosted project yet; hosting accounts deferred 2026-12-09 (TRACKER Q3) |
 
 ## Counts that other documents quote
-Pages (`app/**/page.tsx`) 30 | Route handlers (`app/**/route.ts`) 4 | Migrations 38 | Tables created in migrations 23 | Unit test files 51 | RLS policy statements 84 | `security definer` occurrences 56 | Storage buckets 1 | Server-action files 21, exported async functions 88 (counts from `grep` on 2026-12-25)
+Pages (`app/**/page.tsx`) 30 | Route handlers (`app/**/route.ts`) 4 | Migrations 38 | Tables created in migrations 23 | Unit test files 132 | RLS policy statements 84 | `security definer` occurrences 56 | Storage buckets 1 | Server-action files 21, exported async functions 88 (pages, routes, migrations and test files counted 2026-12-31; other counts from `grep` on 2026-12-25)
 
 "Route" in older documents (24 in `blueprint.md`) is not defined; use the counts above until GLOSSARY and a recount settle it.
 
