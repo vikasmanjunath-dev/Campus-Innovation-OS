@@ -15,3 +15,7 @@ describe("institutionSchema: name accepts 2 characters", () => {
 describe("institutionSchema: name accepts 120 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ name: "a".repeat(120) })).toEqual([]));
 });
+
+describe("institutionSchema: name rejects 121 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ name: "a".repeat(121) })).toContain("name"));
+});
