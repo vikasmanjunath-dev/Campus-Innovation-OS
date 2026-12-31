@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { signupSchema } from "@/lib/validation/auth";
+
+const base = { email: "a@college.edu", password: "password1", displayName: "Asha Rao", role: "student", institutionId: "11111111-1111-4111-8111-111111111111", departmentId: "11111111-1111-4111-8111-111111111111", slug: "asha-rao" };
+const failed = (patch: object) => signupSchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("signupSchema: password rejects 7 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ password: "a".repeat(7) })).toContain("password"));
+});
