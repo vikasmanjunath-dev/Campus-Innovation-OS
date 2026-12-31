@@ -39,3 +39,7 @@ describe("profileEditSchema: slug rejects 31 characters", () => {
 describe("profileEditSchema: bio accepts 500 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ bio: "a".repeat(500) })).toEqual([]));
 });
+
+describe("profileEditSchema: bio rejects 501 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ bio: "a".repeat(501) })).toContain("bio"));
+});
