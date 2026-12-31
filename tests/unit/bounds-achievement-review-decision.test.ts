@@ -11,3 +11,7 @@ describe("achievementReviewDecisionSchema: feedback rejects 4 characters", () =>
 describe("achievementReviewDecisionSchema: feedback accepts 5 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ feedback: "a".repeat(5) })).toEqual([]));
 });
+
+describe("achievementReviewDecisionSchema: feedback accepts 1000 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ feedback: "a".repeat(1000) })).toEqual([]));
+});
