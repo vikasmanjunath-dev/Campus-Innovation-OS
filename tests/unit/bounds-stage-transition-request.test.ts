@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { stageTransitionRequestSchema } from "@/lib/validation/project";
+
+const base = { projectId: "11111111-1111-4111-8111-111111111111", fromStage: "idea", toStage: "prototype", progressDescription: "p".repeat(40), evidenceFileName: "a.pdf", evidenceMimeType: "application/pdf", evidenceFileSize: 100, evidenceStoragePath: "u/a.pdf" };
+const failed = (patch: object) => stageTransitionRequestSchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("stageTransitionRequestSchema: progressDescription rejects 19 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ progressDescription: "a".repeat(19) })).toContain("progressDescription"));
+});
