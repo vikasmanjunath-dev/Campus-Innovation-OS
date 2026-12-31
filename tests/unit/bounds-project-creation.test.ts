@@ -59,3 +59,7 @@ describe("projectCreationSchema: expectedOutcome accepts 1000 characters", () =>
 describe("projectCreationSchema: expectedOutcome rejects 1001 characters", () => {
   it("rejects at the maximum edge", () => expect(failed({ expectedOutcome: "a".repeat(1001) })).toContain("expectedOutcome"));
 });
+
+describe("projectCreationSchema: technologyStack rejects 0 items", () => {
+  it("rejects at the minimum edge", () => expect(failed({ technologyStack: Array(0).fill("x") })).toContain("technologyStack"));
+});
