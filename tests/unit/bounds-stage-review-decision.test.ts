@@ -7,3 +7,7 @@ const failed = (patch: object) => stageReviewDecisionSchema.safeParse({ ...base,
 describe("stageReviewDecisionSchema: feedback rejects 9 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ feedback: "a".repeat(9) })).toContain("feedback"));
 });
+
+describe("stageReviewDecisionSchema: feedback accepts 10 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ feedback: "a".repeat(10) })).toEqual([]));
+});
