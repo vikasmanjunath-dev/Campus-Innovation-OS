@@ -11,3 +11,7 @@ describe("signupSchema: password rejects 7 characters", () => {
 describe("signupSchema: password accepts 8 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ password: "a".repeat(8) })).toEqual([]));
 });
+
+describe("signupSchema: password accepts 128 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ password: "a".repeat(128) })).toEqual([]));
+});
