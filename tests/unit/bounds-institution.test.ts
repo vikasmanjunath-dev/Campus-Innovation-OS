@@ -7,3 +7,7 @@ const failed = (patch: object) => institutionSchema.safeParse({ ...base, ...patc
 describe("institutionSchema: name rejects 1 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ name: "a".repeat(1) })).toContain("name"));
 });
+
+describe("institutionSchema: name accepts 2 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ name: "a".repeat(2) })).toEqual([]));
+});
