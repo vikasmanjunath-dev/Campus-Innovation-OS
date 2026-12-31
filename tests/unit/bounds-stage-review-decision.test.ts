@@ -15,3 +15,7 @@ describe("stageReviewDecisionSchema: feedback accepts 10 characters", () => {
 describe("stageReviewDecisionSchema: feedback accepts 2000 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ feedback: "a".repeat(2000) })).toEqual([]));
 });
+
+describe("stageReviewDecisionSchema: feedback rejects 2001 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ feedback: "a".repeat(2001) })).toContain("feedback"));
+});
