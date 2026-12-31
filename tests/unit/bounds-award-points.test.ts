@@ -23,3 +23,7 @@ describe("awardPointsSchema: reason rejects 201 characters", () => {
 describe("awardPointsSchema: points rejects 0", () => {
   it("rejects at the minimum edge", () => expect(failed({ points: 0 })).toContain("points"));
 });
+
+describe("awardPointsSchema: points accepts 1", () => {
+  it("accepts at the minimum edge", () => expect(failed({ points: 1 })).toEqual([]));
+});
