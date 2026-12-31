@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { publishOpportunitySchema } from "@/lib/validation/collaboration";
+
+const base = { projectId: "11111111-1111-4111-8111-111111111111", title: "Firmware help", description: "d".repeat(40), requiredSkills: ["C"], spotsAvailable: 2, expectedContribution: "c".repeat(20) };
+const failed = (patch: object) => publishOpportunitySchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("publishOpportunitySchema: title rejects 2 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ title: "a".repeat(2) })).toContain("title"));
+});
