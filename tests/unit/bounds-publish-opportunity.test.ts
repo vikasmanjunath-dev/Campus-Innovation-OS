@@ -47,3 +47,7 @@ describe("publishOpportunitySchema: requiredSkills accepts 1 items", () => {
 describe("publishOpportunitySchema: requiredSkills accepts 10 items", () => {
   it("accepts at the maximum edge", () => expect(failed({ requiredSkills: Array(10).fill("x") })).toEqual([]));
 });
+
+describe("publishOpportunitySchema: requiredSkills rejects 11 items", () => {
+  it("rejects at the maximum edge", () => expect(failed({ requiredSkills: Array(11).fill("x") })).toContain("requiredSkills"));
+});
