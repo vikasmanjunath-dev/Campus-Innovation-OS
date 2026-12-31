@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { applyOpportunitySchema } from "@/lib/validation/collaboration";
+
+const base = { opportunityId: "11111111-1111-4111-8111-111111111111", statement: "s".repeat(40) };
+const failed = (patch: object) => applyOpportunitySchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("applyOpportunitySchema: statement rejects 19 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ statement: "a".repeat(19) })).toContain("statement"));
+});
