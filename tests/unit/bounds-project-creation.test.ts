@@ -47,3 +47,7 @@ describe("projectCreationSchema: solutionDescription accepts 20 characters", () 
 describe("projectCreationSchema: solutionDescription accepts 2000 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ solutionDescription: "a".repeat(2000) })).toEqual([]));
 });
+
+describe("projectCreationSchema: solutionDescription rejects 2001 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ solutionDescription: "a".repeat(2001) })).toContain("solutionDescription"));
+});
