@@ -27,3 +27,7 @@ describe("stageTransitionRequestSchema: studentNotes accepts 1000 characters", (
 describe("stageTransitionRequestSchema: studentNotes rejects 1001 characters", () => {
   it("rejects at the maximum edge", () => expect(failed({ studentNotes: "a".repeat(1001) })).toContain("studentNotes"));
 });
+
+describe("stageTransitionRequestSchema: evidenceFileName rejects 0 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ evidenceFileName: "a".repeat(0) })).toContain("evidenceFileName"));
+});
