@@ -79,3 +79,7 @@ describe("publishOpportunitySchema: expectedContribution accepts 10 characters",
 describe("publishOpportunitySchema: expectedContribution accepts 600 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ expectedContribution: "a".repeat(600) })).toEqual([]));
 });
+
+describe("publishOpportunitySchema: expectedContribution rejects 601 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ expectedContribution: "a".repeat(601) })).toContain("expectedContribution"));
+});
