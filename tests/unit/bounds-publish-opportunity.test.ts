@@ -39,3 +39,7 @@ describe("publishOpportunitySchema: description rejects 1501 characters", () => 
 describe("publishOpportunitySchema: requiredSkills rejects 0 items", () => {
   it("rejects at the minimum edge", () => expect(failed({ requiredSkills: Array(0).fill("x") })).toContain("requiredSkills"));
 });
+
+describe("publishOpportunitySchema: requiredSkills accepts 1 items", () => {
+  it("accepts at the minimum edge", () => expect(failed({ requiredSkills: Array(1).fill("x") })).toEqual([]));
+});
