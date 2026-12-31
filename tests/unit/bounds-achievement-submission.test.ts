@@ -7,3 +7,7 @@ const failed = (patch: object) => achievementSubmissionSchema.safeParse({ ...bas
 describe("achievementSubmissionSchema: title rejects 2 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ title: "a".repeat(2) })).toContain("title"));
 });
+
+describe("achievementSubmissionSchema: title accepts 3 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ title: "a".repeat(3) })).toEqual([]));
+});
