@@ -23,3 +23,7 @@ describe("stageTransitionRequestSchema: progressDescription rejects 2001 charact
 describe("stageTransitionRequestSchema: studentNotes accepts 1000 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ studentNotes: "a".repeat(1000) })).toEqual([]));
 });
+
+describe("stageTransitionRequestSchema: studentNotes rejects 1001 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ studentNotes: "a".repeat(1001) })).toContain("studentNotes"));
+});
