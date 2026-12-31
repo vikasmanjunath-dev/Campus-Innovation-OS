@@ -11,3 +11,7 @@ describe("stageTransitionRequestSchema: progressDescription rejects 19 character
 describe("stageTransitionRequestSchema: progressDescription accepts 20 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ progressDescription: "a".repeat(20) })).toEqual([]));
 });
+
+describe("stageTransitionRequestSchema: progressDescription accepts 2000 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ progressDescription: "a".repeat(2000) })).toEqual([]));
+});
