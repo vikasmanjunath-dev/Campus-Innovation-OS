@@ -63,3 +63,7 @@ describe("projectCreationSchema: expectedOutcome rejects 1001 characters", () =>
 describe("projectCreationSchema: technologyStack rejects 0 items", () => {
   it("rejects at the minimum edge", () => expect(failed({ technologyStack: Array(0).fill("x") })).toContain("technologyStack"));
 });
+
+describe("projectCreationSchema: technologyStack accepts 1 items", () => {
+  it("accepts at the minimum edge", () => expect(failed({ technologyStack: Array(1).fill("x") })).toEqual([]));
+});
