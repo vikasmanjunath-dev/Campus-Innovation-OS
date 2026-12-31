@@ -7,3 +7,7 @@ const failed = (patch: object) => applyOpportunitySchema.safeParse({ ...base, ..
 describe("applyOpportunitySchema: statement rejects 19 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ statement: "a".repeat(19) })).toContain("statement"));
 });
+
+describe("applyOpportunitySchema: statement accepts 20 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ statement: "a".repeat(20) })).toEqual([]));
+});
