@@ -59,3 +59,7 @@ describe("publishOpportunitySchema: spotsAvailable rejects 0", () => {
 describe("publishOpportunitySchema: spotsAvailable accepts 1", () => {
   it("accepts at the minimum edge", () => expect(failed({ spotsAvailable: 1 })).toEqual([]));
 });
+
+describe("publishOpportunitySchema: spotsAvailable accepts 10", () => {
+  it("accepts at the maximum edge", () => expect(failed({ spotsAvailable: 10 })).toEqual([]));
+});
