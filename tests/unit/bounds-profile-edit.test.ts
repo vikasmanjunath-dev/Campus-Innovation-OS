@@ -15,3 +15,7 @@ describe("profileEditSchema: displayName accepts 2 characters", () => {
 describe("profileEditSchema: displayName accepts 60 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ displayName: "a".repeat(60) })).toEqual([]));
 });
+
+describe("profileEditSchema: displayName rejects 61 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ displayName: "a".repeat(61) })).toContain("displayName"));
+});
