@@ -67,3 +67,7 @@ describe("profileEditSchema: studyYear accepts 5", () => {
 describe("profileEditSchema: studyYear rejects 6", () => {
   it("rejects at the maximum edge", () => expect(failed({ studyYear: 6 })).toContain("studyYear"));
 });
+
+describe("profileEditSchema: skills accepts 30 items", () => {
+  it("accepts at the maximum edge", () => expect(failed({ skills: Array(30).fill("x") })).toEqual([]));
+});
