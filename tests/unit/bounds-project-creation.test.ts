@@ -51,3 +51,7 @@ describe("projectCreationSchema: solutionDescription accepts 2000 characters", (
 describe("projectCreationSchema: solutionDescription rejects 2001 characters", () => {
   it("rejects at the maximum edge", () => expect(failed({ solutionDescription: "a".repeat(2001) })).toContain("solutionDescription"));
 });
+
+describe("projectCreationSchema: expectedOutcome accepts 1000 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ expectedOutcome: "a".repeat(1000) })).toEqual([]));
+});
