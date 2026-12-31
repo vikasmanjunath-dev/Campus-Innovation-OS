@@ -7,3 +7,7 @@ const failed = (patch: object) => projectCreationSchema.safeParse({ ...base, ...
 describe("projectCreationSchema: title rejects 2 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ title: "a".repeat(2) })).toContain("title"));
 });
+
+describe("projectCreationSchema: title accepts 3 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ title: "a".repeat(3) })).toEqual([]));
+});
