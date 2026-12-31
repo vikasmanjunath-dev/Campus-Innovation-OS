@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { loginSchema } from "@/lib/validation/auth";
+
+const base = { email: "a@college.edu", password: "secret1" };
+const failed = (patch: object) => loginSchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("loginSchema: password rejects 5 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ password: "a".repeat(5) })).toContain("password"));
+});
