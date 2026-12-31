@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { projectCreationSchema } from "@/lib/validation/project";
+
+const base = { title: "AeroMesh", problemStatement: "p".repeat(40), solutionDescription: "s".repeat(40), technologyStack: ["LoRa"], departmentId: "11111111-1111-4111-8111-111111111111", institutionId: "11111111-1111-4111-8111-111111111111" };
+const failed = (patch: object) => projectCreationSchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("projectCreationSchema: title rejects 2 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ title: "a".repeat(2) })).toContain("title"));
+});
