@@ -7,3 +7,7 @@ const failed = (patch: object) => achievementReviewDecisionSchema.safeParse({ ..
 describe("achievementReviewDecisionSchema: feedback rejects 4 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ feedback: "a".repeat(4) })).toContain("feedback"));
 });
+
+describe("achievementReviewDecisionSchema: feedback accepts 5 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ feedback: "a".repeat(5) })).toEqual([]));
+});
