@@ -224,7 +224,7 @@ export default function MentorDashboardPage() {
         )}
 
         {/* Assigned Projects Table Preview */}
-        <div className="mt-8 space-y-3">
+        <div className={loading ? "hidden" : "mt-8 space-y-3"}>
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-ink flex items-center gap-2">
               <FolderGit2 className="h-4 w-4 text-link" />

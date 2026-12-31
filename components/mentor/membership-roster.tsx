@@ -64,7 +64,9 @@ export function MembershipRoster({ platform = false }: { platform?: boolean }) {
           {rows === null ? "Loading…" : `${rows.length} total, ${pending} awaiting approval`}
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      {/* Holds the space the list will need, so the panels below do not jump. */}
+      {rows === null && !error && <div aria-hidden className="min-h-[30rem]" />}
+      <CardContent className={rows === null && !error ? "hidden" : undefined}>
         {error && <p role="alert" className="mb-3 text-xs text-ink">{error}</p>}
         {rows?.length === 0 && !error && <p className="text-xs text-ink-2">No memberships to manage.</p>}
         <div className="mb-3 flex flex-wrap gap-2">

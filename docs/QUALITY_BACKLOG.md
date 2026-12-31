@@ -57,7 +57,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-051 | sign-in server actions, live (`lib/auth/actions.ts`) | double submit, stale state and lost input | P1 | ➖ | owned by the documentation session (server actions and validation) |
 | Q-052 | whole app | coverage floor in CI so it cannot fall | P2 | ✅ | CI runs test:coverage with a line threshold |
 | Q-053 | whole app | full browser and axe sweep on the final build | P2 | ✅ | 121 browser and axe tests, 54 journeys passed on cae4191 |
-| Q-054 | whole app | Lighthouse on every page | P2 | 🟡 | the 4 pages in scripts/lighthouse.mjs pass; other pages not measured |
+| Q-054 | whole app | Lighthouse on every page | P2 | 🟡 | all main pages measured once by hand; layout shift fixed; dashboard LCP 3.5 to 4.6 s on throttled mobile |
 | Q-055 | whole app | dependency audit | P2 | ✅ | npm audit: 0 vulnerabilities |
 | Q-056 | whole app | bundle size per route | P2 | ✅ | measured per page (gzip JS): 208-354 KB; department charts now load on demand, 450 to 324 KB |
 | Q-057 | whole app | remove tests that only read source text once behaviour tests exist | P2 | ⬜ | |
@@ -70,3 +70,4 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-064 | department monthly trend | buckets by UTC month while dates show India time (owner decision) | P3 | ⬜ | |
 | Q-065 | evidence files, live | project teammates were refused each other's evidence | P0 | ✅ | live-evidence-access.test.ts |
 | Q-066 | team, stage requirement and achievement review actions, live | behaviour tests: happy, refusal and failed read | P1 | ✅ | live-team-requirements-achievements.test.ts |
+| Q-067 | pages while loading | late content pushed the page down (layout shift up to 0.69) | P1 | ✅ | layout-stability.spec.ts; now 0.013 or less |
