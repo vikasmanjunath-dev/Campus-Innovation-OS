@@ -7,3 +7,7 @@ const failed = (patch: object) => inviteCollaboratorSchema.safeParse({ ...base, 
 describe("inviteCollaboratorSchema: contributionRole rejects 1 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ contributionRole: "a".repeat(1) })).toContain("contributionRole"));
 });
+
+describe("inviteCollaboratorSchema: contributionRole accepts 2 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ contributionRole: "a".repeat(2) })).toEqual([]));
+});
