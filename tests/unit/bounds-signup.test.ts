@@ -7,3 +7,7 @@ const failed = (patch: object) => signupSchema.safeParse({ ...base, ...patch }).
 describe("signupSchema: password rejects 7 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ password: "a".repeat(7) })).toContain("password"));
 });
+
+describe("signupSchema: password accepts 8 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ password: "a".repeat(8) })).toEqual([]));
+});
