@@ -31,3 +31,7 @@ describe("stageTransitionRequestSchema: studentNotes rejects 1001 characters", (
 describe("stageTransitionRequestSchema: evidenceFileName rejects 0 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ evidenceFileName: "a".repeat(0) })).toContain("evidenceFileName"));
 });
+
+describe("stageTransitionRequestSchema: evidenceFileName accepts 1 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ evidenceFileName: "a".repeat(1) })).toEqual([]));
+});
