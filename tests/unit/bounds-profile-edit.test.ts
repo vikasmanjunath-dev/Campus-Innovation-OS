@@ -79,3 +79,7 @@ describe("profileEditSchema: skills rejects 31 items", () => {
 describe("profileEditSchema: interests accepts 30 items", () => {
   it("accepts at the maximum edge", () => expect(failed({ interests: Array(30).fill("x") })).toEqual([]));
 });
+
+describe("profileEditSchema: interests rejects 31 items", () => {
+  it("rejects at the maximum edge", () => expect(failed({ interests: Array(31).fill("x") })).toContain("interests"));
+});
