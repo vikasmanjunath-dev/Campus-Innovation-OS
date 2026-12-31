@@ -55,3 +55,7 @@ describe("stageTransitionRequestSchema: evidenceFileSize rejects 10485761", () =
 describe("stageTransitionRequestSchema: evidenceStoragePath rejects 0 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ evidenceStoragePath: "a".repeat(0) })).toContain("evidenceStoragePath"));
 });
+
+describe("stageTransitionRequestSchema: evidenceStoragePath accepts 1 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ evidenceStoragePath: "a".repeat(1) })).toEqual([]));
+});
