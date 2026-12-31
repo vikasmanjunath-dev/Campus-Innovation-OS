@@ -15,3 +15,7 @@ describe("publishOpportunitySchema: title accepts 3 characters", () => {
 describe("publishOpportunitySchema: title accepts 120 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ title: "a".repeat(120) })).toEqual([]));
 });
+
+describe("publishOpportunitySchema: title rejects 121 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ title: "a".repeat(121) })).toContain("title"));
+});
