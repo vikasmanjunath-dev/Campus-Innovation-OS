@@ -47,3 +47,7 @@ describe("profileEditSchema: bio rejects 501 characters", () => {
 describe("profileEditSchema: programme accepts 100 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ programme: "a".repeat(100) })).toEqual([]));
 });
+
+describe("profileEditSchema: programme rejects 101 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ programme: "a".repeat(101) })).toContain("programme"));
+});
