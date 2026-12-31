@@ -15,3 +15,7 @@ describe("awardPointsSchema: reason accepts 3 characters", () => {
 describe("awardPointsSchema: reason accepts 200 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ reason: "a".repeat(200) })).toEqual([]));
 });
+
+describe("awardPointsSchema: reason rejects 201 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ reason: "a".repeat(201) })).toContain("reason"));
+});
