@@ -11,3 +11,7 @@ describe("projectCreationSchema: title rejects 2 characters", () => {
 describe("projectCreationSchema: title accepts 3 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ title: "a".repeat(3) })).toEqual([]));
 });
+
+describe("projectCreationSchema: title accepts 120 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ title: "a".repeat(120) })).toEqual([]));
+});
