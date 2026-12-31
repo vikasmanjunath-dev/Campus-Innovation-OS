@@ -11,3 +11,7 @@ describe("applyOpportunitySchema: statement rejects 19 characters", () => {
 describe("applyOpportunitySchema: statement accepts 20 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ statement: "a".repeat(20) })).toEqual([]));
 });
+
+describe("applyOpportunitySchema: statement accepts 1000 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ statement: "a".repeat(1000) })).toEqual([]));
+});
