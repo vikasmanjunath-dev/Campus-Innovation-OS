@@ -31,3 +31,7 @@ describe("achievementSubmissionSchema: description accepts 10 characters", () =>
 describe("achievementSubmissionSchema: description accepts 1000 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ description: "a".repeat(1000) })).toEqual([]));
 });
+
+describe("achievementSubmissionSchema: description rejects 1001 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ description: "a".repeat(1001) })).toContain("description"));
+});
