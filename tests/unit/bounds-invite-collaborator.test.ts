@@ -23,3 +23,7 @@ describe("inviteCollaboratorSchema: contributionRole rejects 61 characters", () 
 describe("inviteCollaboratorSchema: message accepts 500 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ message: "a".repeat(500) })).toEqual([]));
 });
+
+describe("inviteCollaboratorSchema: message rejects 501 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ message: "a".repeat(501) })).toContain("message"));
+});
