@@ -35,3 +35,7 @@ describe("signupSchema: displayName accepts 60 characters", () => {
 describe("signupSchema: displayName rejects 61 characters", () => {
   it("rejects at the maximum edge", () => expect(failed({ displayName: "a".repeat(61) })).toContain("displayName"));
 });
+
+describe("signupSchema: slug rejects 2 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ slug: "a".repeat(2) })).toContain("slug"));
+});
