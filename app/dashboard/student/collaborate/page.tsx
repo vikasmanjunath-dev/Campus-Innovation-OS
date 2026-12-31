@@ -55,17 +55,18 @@ export default function CollaborationHubPage() {
   const [feedback, setFeedback] = useFlash(3000);
 
   const loadData = React.useCallback(async () => {
-    const [opps, invs, apps, applied, mine] = await Promise.all([
+    const [opps, invs, apps, applied, mine, openings] = await Promise.all([
       getOpportunitiesAction(),
       getMyPendingInvitationsAction(),
       getApplicationsToReviewAction(),
       getMyAppliedIdsAction(),
       getMyProjectsAction(),
+      getMyOpportunitiesAction(),
     ]);
     setApplications(apps);
     setAppliedIds(applied);
     setProjects(mine);
-    setPublished(await getMyOpportunitiesAction());
+    setPublished(openings);
     setOpportunities(opps);
     setInvitations(invs);
     setLoading(false);
@@ -192,7 +193,7 @@ export default function CollaborationHubPage() {
         </div>
       )}
 
-      {published.length > 0 && (
+      {!loading && published.length > 0 && (
         <section aria-labelledby="mine-open" className="rounded-xl border border-hairline bg-surface p-4">
           <h2 id="mine-open" className="text-sm font-semibold text-ink">Your open opportunities</h2>
           <ul className="mt-2 divide-y divide-hairline">
@@ -206,10 +207,10 @@ export default function CollaborationHubPage() {
         </section>
       )}
 
-      <ApplicationsInbox applications={applications} onDecide={handleApplication} />
+      {!loading && <ApplicationsInbox applications={applications} onDecide={handleApplication} />}
 
       {/* Pending Invitations Received */}
-      {invitations.length > 0 && (
+      {!loading && invitations.length > 0 && (
         <Card className="border-warning-line bg-warning-soft shadow-xs">
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between">
@@ -275,8 +276,8 @@ export default function CollaborationHubPage() {
         </Card>
       )}
 
-      {/* Filter & Search Bar */}
-      <div className="space-y-3">
+      {/* Filter & Search Bar: shown with the results, so late panels above cannot push it down. */}
+      <div className={loading ? "hidden" : "space-y-3"}>
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           {/* Stage pills */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
@@ -347,7 +348,7 @@ export default function CollaborationHubPage() {
 
       {/* Opportunities Grid */}
       {loading ? (
-        <div className="py-12 text-center text-xs text-ink-2">
+        <div key="loading" className="py-12 text-center text-xs text-ink-2">
           Loading collaboration opportunities...
         </div>
       ) : filteredOpportunities.length === 0 ? (
