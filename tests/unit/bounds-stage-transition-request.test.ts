@@ -7,3 +7,7 @@ const failed = (patch: object) => stageTransitionRequestSchema.safeParse({ ...ba
 describe("stageTransitionRequestSchema: progressDescription rejects 19 characters", () => {
   it("rejects at the minimum edge", () => expect(failed({ progressDescription: "a".repeat(19) })).toContain("progressDescription"));
 });
+
+describe("stageTransitionRequestSchema: progressDescription accepts 20 characters", () => {
+  it("accepts at the minimum edge", () => expect(failed({ progressDescription: "a".repeat(20) })).toEqual([]));
+});
