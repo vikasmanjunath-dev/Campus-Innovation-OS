@@ -43,3 +43,7 @@ describe("achievementSubmissionSchema: evidenceFileName accepts 255 characters",
 describe("achievementSubmissionSchema: evidenceFileName rejects 256 characters", () => {
   it("rejects at the maximum edge", () => expect(failed({ evidenceFileName: "a".repeat(256) })).toContain("evidenceFileName"));
 });
+
+describe("achievementSubmissionSchema: evidenceFileSize accepts 10485760", () => {
+  it("accepts at the maximum edge", () => expect(failed({ evidenceFileSize: 10485760 })).toEqual([]));
+});
