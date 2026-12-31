@@ -57,7 +57,7 @@ Feature-by-feature hardening. ⬜ todo · ✅ done (test or browser evidence) ·
 | Q-051 | sign-in server actions, live (`lib/auth/actions.ts`) | double submit, stale state and lost input | P1 | ➖ | owned by the documentation session (server actions and validation) |
 | Q-052 | whole app | coverage floor in CI so it cannot fall | P2 | ✅ | CI runs test:coverage with a line threshold |
 | Q-053 | whole app | full browser and axe sweep on the final build | P2 | ✅ | 121 browser and axe tests, 54 journeys passed on cae4191 |
-| Q-054 | whole app | Lighthouse on every page | P2 | 🟡 | all main pages measured once by hand; layout shift fixed; dashboard LCP 3.5 to 4.6 s on throttled mobile |
+| Q-054 | whole app | Lighthouse on every page | P2 | 🟡 | layout shift fixed. Simulated phone LCP, demo mode: student dashboard 0.8 s; projects, mentor, openings and project workspace 3.6 to 4.4 s (0.3 to 0.8 s observed), where the main content waits for a client-side fetch |
 | Q-055 | whole app | dependency audit | P2 | ✅ | npm audit: 0 vulnerabilities |
 | Q-056 | whole app | bundle size per route | P2 | ✅ | measured per page (gzip JS): 208-354 KB; department charts now load on demand, 450 to 324 KB |
 | Q-057 | whole app | remove tests that only read source text once behaviour tests exist | P2 | ⬜ | |
