@@ -59,3 +59,7 @@ describe("stageTransitionRequestSchema: evidenceStoragePath rejects 0 characters
 describe("stageTransitionRequestSchema: evidenceStoragePath accepts 1 characters", () => {
   it("accepts at the minimum edge", () => expect(failed({ evidenceStoragePath: "a".repeat(1) })).toEqual([]));
 });
+
+describe("stageTransitionRequestSchema: evidenceStoragePath accepts 512 characters", () => {
+  it("accepts at the maximum edge", () => expect(failed({ evidenceStoragePath: "a".repeat(512) })).toEqual([]));
+});
