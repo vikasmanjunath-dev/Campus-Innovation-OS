@@ -71,3 +71,7 @@ describe("projectCreationSchema: technologyStack accepts 1 items", () => {
 describe("projectCreationSchema: technologyStack accepts 20 items", () => {
   it("accepts at the maximum edge", () => expect(failed({ technologyStack: Array(20).fill("x") })).toEqual([]));
 });
+
+describe("projectCreationSchema: technologyStack rejects 21 items", () => {
+  it("rejects at the maximum edge", () => expect(failed({ technologyStack: Array(21).fill("x") })).toContain("technologyStack"));
+});
