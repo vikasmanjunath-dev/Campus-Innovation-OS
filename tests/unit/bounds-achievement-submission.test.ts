@@ -1,0 +1,9 @@
+import { describe, it, expect } from "vitest";
+import { achievementSubmissionSchema } from "@/lib/validation/profile";
+
+const base = { title: "Hack win", achievementType: "hackathon", achievedOn: "2025-01-15", description: "d".repeat(30) };
+const failed = (patch: object) => achievementSubmissionSchema.safeParse({ ...base, ...patch }).error?.issues.map((i) => i.path[0]) ?? [];
+
+describe("achievementSubmissionSchema: title rejects 2 characters", () => {
+  it("rejects at the minimum edge", () => expect(failed({ title: "a".repeat(2) })).toContain("title"));
+});
