@@ -39,3 +39,7 @@ describe("stageTransitionRequestSchema: evidenceFileName accepts 1 characters", 
 describe("stageTransitionRequestSchema: evidenceFileName accepts 255 characters", () => {
   it("accepts at the maximum edge", () => expect(failed({ evidenceFileName: "a".repeat(255) })).toEqual([]));
 });
+
+describe("stageTransitionRequestSchema: evidenceFileName rejects 256 characters", () => {
+  it("rejects at the maximum edge", () => expect(failed({ evidenceFileName: "a".repeat(256) })).toContain("evidenceFileName"));
+});
